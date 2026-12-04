@@ -26,13 +26,13 @@
     },
     {
       "name": "lintlang",
-      "description": "Audits named agent instructions and tool definitions on demand with the native LintLang skill for GitHub Copilot CLI.",
+      "description": "Audits named agent instructions and tool definitions on demand with the Copilot skill for the LintLang 0.9.0 scanner.",
       "version": "0.1.0",
       "source": {
         "source": "url",
         "url": "https://github.com/hermes-labs-ai/lintlang.git",
-        "ref": "v0.8.2",
-        "sha": "6115fb5b86611b81e18144a9d9ec7111b68978f5",
+        "ref": "v0.9.0",
+        "sha": "8c624b1cc71d99b57efc92148ac8d3e05209e45c",
         "path": "integrations/copilot-cli"
       },
       "category": "development",
