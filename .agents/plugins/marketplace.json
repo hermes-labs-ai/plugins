@@ -98,8 +98,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/hermes-labs-ai/quick-gate-python.git",
-        "ref": "main",
-        "sha": "2e2be2574a17b23870c9122d18b06e56a6a8434a"
+        "ref": "v0.3.2",
+        "sha": "be8449b8327c33982a86345a0cf68467b6a5f56a"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -107,7 +107,7 @@
       },
       "category": "Developer Tools",
       "description": "Runs the deterministic pygate Python quality gate and reads its gate-result/v1 verdict.",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "repository": "https://github.com/hermes-labs-ai/quick-gate-python",
       "homepage": "https://github.com/hermes-labs-ai/quick-gate-python"
     },
