@@ -65,20 +65,6 @@
       "repository": "https://github.com/hermes-labs-ai/hermes-rubric"
     },
     {
-      "name": "little-canary",
-      "description": "Screens inbound prompts through a local Little Canary service before the host sends them to the main model.",
-      "version": "0.4.0",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/hermes-labs-ai/little-canary.git",
-        "ref": "v0.4.0",
-        "sha": "61855a940a66fb8319742756c3ff72c720a89160",
-        "path": "plugins/claude-code"
-      },
-      "category": "security",
-      "repository": "https://github.com/hermes-labs-ai/little-canary"
-    },
-    {
       "name": "agent-trash-guard",
       "description": "Adds a recoverable deletion skill and a native Copilot pre-tool shell deletion guard.",
       "version": "0.1.4",

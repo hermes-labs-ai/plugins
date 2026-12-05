@@ -32,7 +32,9 @@ test('the complete host inventories are mapped once per host in catalog.json', (
     assert.equal(new Set(entries.map((plugin) => plugin.id)).size, entries.length);
   }
   assert.equal(claude.plugins.length, 14);
-  assert.equal(copilot.plugins.length, 13);
+  assert.equal(copilot.plugins.length, 12);
+  assert.ok(claude.plugins.some(({ name }) => name === 'little-canary'));
+  assert.ok(!copilot.plugins.some(({ name }) => name === 'little-canary'));
   assert.deepEqual(
     claude.plugins.map((plugin) => plugin.name),
     catalog.plugins.filter((plugin) => plugin.targets.includes('claude')).map((plugin) => plugin.id),
