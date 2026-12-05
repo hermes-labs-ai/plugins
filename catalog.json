@@ -174,18 +174,17 @@
     },
     {
       "id": "little-canary",
-      "description": "Screens inbound prompts through a local Little Canary service before the host sends them to the main model.",
-      "version": "0.4.0",
+      "description": "Screens submitted prompts in Claude Code through a separately installed local Little Canary service.",
+      "version": "0.5.1",
       "category": "security",
       "repository": "https://github.com/hermes-labs-ai/little-canary",
       "source": {
         "path": "plugins/claude-code",
-        "ref": "v0.4.0",
-        "commit": "61855a940a66fb8319742756c3ff72c720a89160"
+        "ref": "v0.5.1",
+        "commit": "5587b5565e90057785c3f30a03f58337cfeadee6"
       },
       "targets": [
-        "claude",
-        "copilot"
+        "claude"
       ],
       "capabilities": [
         "hook"
@@ -193,7 +192,7 @@
       "compatibility": {
         "claude": "listed-unverified",
         "codex": "unsupported",
-        "copilot": "listed-unverified"
+        "copilot": "unsupported"
       }
     },
     {

@@ -71,12 +71,12 @@ copilot plugin marketplace remove hermes-labs-copilot
 copilot plugin marketplace add hermes-labs-ai/plugins
 ```
 
-Reinstall the recorded plugins using `copilot plugin install
+Reinstall the recorded entries that appear in the catalog using `copilot plugin install
 PLUGIN@hermes-labs-copilot`. Replace the historical `claude-trash-guard` name
 with `agent-trash-guard`, which supplies the native Copilot hook. LintLang and
-Agent Signage also resolve to native Copilot packages in this catalog. Every
-product in the former feed remains available; this catalog additionally lists
-Hermes Rubric and newer plugin revisions.
+Agent Signage also resolve to native Copilot packages in this catalog. For Little
+Canary, use the [Claude Code hook](https://github.com/hermes-labs-ai/little-canary/tree/v0.5.1/plugins/claude-code)
+with the separately installed local service.
 
 GitHub documents the [marketplace registration and removal commands](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing).
 
