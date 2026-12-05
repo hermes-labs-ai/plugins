@@ -27,8 +27,8 @@
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/hermes-labs-ai/lintlang.git",
-        "ref": "v0.8.2",
-        "sha": "6115fb5b86611b81e18144a9d9ec7111b68978f5",
+        "ref": "v0.9.0",
+        "sha": "8c624b1cc71d99b57efc92148ac8d3e05209e45c",
         "path": "integrations/claude-code"
       },
       "policy": {
@@ -37,7 +37,7 @@
       },
       "category": "Development",
       "description": "Runs the released LintLang CLI on demand as a portable audit skill, with a separate automatic post-edit hook for Claude Code.",
-      "version": "0.8.2",
+      "version": "0.9.0",
       "repository": "https://github.com/hermes-labs-ai/lintlang"
     },
     {
