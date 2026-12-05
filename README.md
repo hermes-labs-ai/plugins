@@ -60,6 +60,24 @@ copilot plugin install hermes-blind@hermes-labs-copilot
 `copilot-plugins` repository has been retired; the marketplace name remains
 `hermes-labs-copilot`.
 
+### Updating an installed LintLang plugin
+
+For Claude Code, refresh the marketplace, then update the installed plugin:
+
+```bash
+claude plugin marketplace update hermes-labs
+claude plugin update lintlang@hermes-labs
+```
+
+Restart Claude Code to load the update.
+
+For Codex, refresh the shared marketplace. Codex also updates the installed
+LintLang plugin when its version advances:
+
+```bash
+codex plugin marketplace upgrade hermes-labs
+```
+
 ### Migrating an existing Copilot marketplace
 
 Run `copilot plugin list` and record the plugins installed from
