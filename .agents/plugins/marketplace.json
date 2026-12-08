@@ -171,8 +171,8 @@
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/hermes-labs-ai/.github.git",
-        "ref": "growth/evidence-review-plugin",
-        "sha": "efd7350f52aa4cf04152f20040e2f2b6c0e81f73",
+        "ref": "main",
+        "sha": "ba1e3b940f1d6cf33871b51f3978d925829397f6",
         "path": "plugins/evidence-review"
       },
       "policy": {

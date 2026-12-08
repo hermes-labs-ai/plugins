@@ -481,8 +481,8 @@
       "homepage": "https://hermes-labs.ai/services#evidence-review-mcp",
       "source": {
         "path": "plugins/evidence-review",
-        "ref": "growth/evidence-review-plugin",
-        "commit": "efd7350f52aa4cf04152f20040e2f2b6c0e81f73"
+        "ref": "main",
+        "commit": "ba1e3b940f1d6cf33871b51f3978d925829397f6"
       },
       "targets": [
         "claude",
