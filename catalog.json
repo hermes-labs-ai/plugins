@@ -449,15 +449,15 @@
     },
     {
       "id": "supersearch",
-      "description": "Collects bounded public search evidence with a source-explicit supersearch.search.v1 receipt; returns evidence, not answers.",
-      "version": "0.12.0",
+      "description": "Search public web, code, community, and research sources. Batch several queries under one deadline and inspect which providers returned each URL.",
+      "version": "0.13.0",
       "category": "productivity",
       "repository": "https://github.com/hermes-labs-ai/supersearch",
       "homepage": "https://github.com/hermes-labs-ai/supersearch",
       "source": {
         "path": ".",
-        "ref": "v0.12.0",
-        "commit": "6a3ace2c56baa74ff182720dacb27e8532a97ffd"
+        "ref": "v0.13.0",
+        "commit": "a6c65932deea1df4345a98c9c87a22d76de312d9"
       },
       "targets": [
         "claude",
