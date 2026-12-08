@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "kind": "pilot-proof",
   "host": "claude",
-  "hostVersion": "2.1.292 (Claude Code)",
+  "hostVersion": "2.1.337 (Claude Code)",
   "marketplace": {
     "ref": "hermes-labs-ai/plugins",
-    "resolvedRef": "hermes-labs-ai/plugins@catalog/add-supersearch",
-    "sourceRef": "catalog/add-supersearch",
-    "commit": "06781b50508199e8b54931f3c75d16ec44378ce9",
+    "resolvedRef": "hermes-labs-ai/plugins@growth/evidence-review-mcp-plugin",
+    "sourceRef": "growth/evidence-review-mcp-plugin",
+    "commit": "c6a3f0f8173d39faf0dac68d8833551b672607cc",
     "name": "hermes-labs",
     "transport": "https",
     "preexisting": false
@@ -22,7 +22,12 @@
     "marketplaces": [
       "anthropic-plugin-directory"
     ],
-    "plugins": []
+    "plugins": [
+      "cc-plugin-agents-md@builtin",
+      "cc-plugin-plugin-authoring@builtin",
+      "cc-plugin-privacy@builtin",
+      "cc-plugin-telemetry@builtin"
+    ]
   },
   "finalState": {
     "ok": true,
@@ -33,20 +38,25 @@
     "marketplaces": [
       "anthropic-plugin-directory"
     ],
-    "plugins": []
+    "plugins": [
+      "cc-plugin-agents-md@builtin",
+      "cc-plugin-plugin-authoring@builtin",
+      "cc-plugin-privacy@builtin",
+      "cc-plugin-telemetry@builtin"
+    ]
   },
   "restored": true,
   "results": [
     {
       "id": "hermes-blind",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "declared": [
         "skill"
       ],
-      "compatibility": "verified",
+      "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/hermes-blind",
-        "commit": "fe351480cc6dda8933154eaaa2986dd73d390075",
+        "commit": "95dacbdc8a2135c6c0554f889d1a5c581451854c",
         "path": "claude-plugin"
       },
       "observed": {
@@ -119,7 +129,7 @@
     },
     {
       "id": "lintlang",
-      "version": "0.8.2",
+      "version": "0.9.0",
       "declared": [
         "skill",
         "hook"
@@ -127,7 +137,7 @@
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/lintlang",
-        "commit": "6115fb5b86611b81e18144a9d9ec7111b68978f5",
+        "commit": "8c624b1cc71d99b57efc92148ac8d3e05209e45c",
         "path": "integrations/claude-code"
       },
       "observed": {
@@ -363,14 +373,14 @@
     },
     {
       "id": "little-canary",
-      "version": "0.4.0",
+      "version": "0.5.1",
       "declared": [
         "hook"
       ],
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/little-canary",
-        "commit": "61855a940a66fb8319742756c3ff72c720a89160",
+        "commit": "5587b5565e90057785c3f30a03f58337cfeadee6",
         "path": "plugins/claude-code"
       },
       "observed": {
@@ -849,14 +859,14 @@
     },
     {
       "id": "quick-gate-python",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "declared": [
         "skill"
       ],
-      "compatibility": "verified",
+      "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/quick-gate-python",
-        "commit": "2e2be2574a17b23870c9122d18b06e56a6a8434a",
+        "commit": "be8449b8327c33982a86345a0cf68467b6a5f56a",
         "path": "."
       },
       "observed": {
@@ -1089,14 +1099,14 @@
     },
     {
       "id": "supersearch",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "declared": [
         "skill"
       ],
-      "compatibility": "verified",
+      "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/supersearch",
-        "commit": "475645868b6c4e00f82dde04f2b9d6cf125d19b6",
+        "commit": "6a3ace2c56baa74ff182720dacb27e8532a97ffd",
         "path": "."
       },
       "observed": {
@@ -1166,11 +1176,89 @@
         "details": 0,
         "uninstall": 0
       }
+    },
+    {
+      "id": "evidence-review",
+      "version": "1.0.0",
+      "declared": [
+        "mcp"
+      ],
+      "compatibility": "listed-unverified",
+      "source": {
+        "repository": "https://github.com/hermes-labs-ai/.github",
+        "commit": "efd7350f52aa4cf04152f20040e2f2b6c0e81f73",
+        "path": "plugins/evidence-review"
+      },
+      "observed": {
+        "inventory": {
+          "skills": {
+            "count": 0,
+            "names": []
+          },
+          "agents": {
+            "count": 0,
+            "names": []
+          },
+          "hooks": {
+            "count": 0,
+            "names": []
+          },
+          "mcpServers": {
+            "count": 1,
+            "names": [
+              "evidence-review"
+            ]
+          },
+          "lspServers": {
+            "count": 0,
+            "names": []
+          }
+        },
+        "installedTree": {
+          "resolved": true,
+          "skills": [],
+          "commands": []
+        }
+      },
+      "checks": [
+        {
+          "capability": "hook",
+          "declared": false,
+          "observed": false,
+          "status": "pass"
+        },
+        {
+          "capability": "mcp",
+          "declared": true,
+          "observed": true,
+          "status": "pass"
+        },
+        {
+          "capability": "skill",
+          "declared": false,
+          "observed": false,
+          "status": "pass",
+          "note": "host reports skills and commands in one Skills bucket; separated from the installed tree"
+        },
+        {
+          "capability": "command",
+          "declared": false,
+          "observed": false,
+          "status": "pass",
+          "note": "host reports skills and commands in one Skills bucket; separated from the installed tree"
+        }
+      ],
+      "verdict": "pass",
+      "lifecycle": {
+        "install": 0,
+        "details": 0,
+        "uninstall": 0
+      }
     }
   ],
   "summary": {
-    "total": 14,
-    "pass": 14,
+    "total": 15,
+    "pass": 15,
     "fail": 0,
     "unresolved": 0
   },
@@ -1184,7 +1272,7 @@
       "status": 0
     },
     {
-      "command": "claude plugin marketplace add hermes-labs-ai/plugins@catalog/add-supersearch",
+      "command": "claude plugin marketplace add hermes-labs-ai/plugins@growth/evidence-review-mcp-plugin",
       "status": 0
     },
     {
@@ -1357,6 +1445,18 @@
     },
     {
       "command": "claude plugin uninstall supersearch@hermes-labs",
+      "status": 0
+    },
+    {
+      "command": "claude plugin install evidence-review@hermes-labs",
+      "status": 0
+    },
+    {
+      "command": "claude plugin details evidence-review@hermes-labs",
+      "status": 0
+    },
+    {
+      "command": "claude plugin uninstall evidence-review@hermes-labs",
       "status": 0
     },
     {
