@@ -7,7 +7,7 @@
     "ref": "hermes-labs-ai/plugins",
     "resolvedRef": "hermes-labs-ai/plugins@growth/evidence-review-mcp-plugin",
     "sourceRef": "growth/evidence-review-mcp-plugin",
-    "commit": "c6a3f0f8173d39faf0dac68d8833551b672607cc",
+    "commit": "9053879f220d85a24e82d1737d90b16bbbec65e0",
     "name": "hermes-labs",
     "transport": "https",
     "preexisting": false
@@ -1186,7 +1186,7 @@
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/.github",
-        "commit": "efd7350f52aa4cf04152f20040e2f2b6c0e81f73",
+        "commit": "ba1e3b940f1d6cf33871b51f3978d925829397f6",
         "path": "plugins/evidence-review"
       },
       "observed": {
