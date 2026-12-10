@@ -3,7 +3,7 @@
 import { access, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { externalSource, json, pluginsFor, readCatalog, root } from './catalog-lib.mjs';
+import { externalSource, json, pluginsFor, readCatalog, root, skillshareHub } from './catalog-lib.mjs';
 
 const network = process.argv.includes('--network');
 const errors = [];
@@ -17,6 +17,37 @@ check(Array.isArray(catalog.plugins) && catalog.plugins.length > 0, 'catalog.plu
 check(catalog.catalog?.namespaces?.claude === 'hermes-labs', 'Claude namespace must remain hermes-labs');
 check(catalog.catalog?.namespaces?.codex === 'hermes-labs', 'Codex namespace must remain hermes-labs');
 check(catalog.catalog?.namespaces?.copilot === 'hermes-labs-copilot', 'Copilot namespace must remain hermes-labs-copilot');
+
+const configuredSkills = catalog.portableSkills;
+const sourcePattern = /^https:\/\/github\.com\/hermes-labs-ai\/([a-zA-Z0-9][a-zA-Z0-9_.-]*)\/tree\/([0-9a-f]{40})\/(skills\/[a-z0-9][a-z0-9-]*)$/;
+const portableSkills = Array.isArray(configuredSkills) ? configuredSkills.filter((skill) =>
+  skill && typeof skill === 'object' && !Array.isArray(skill)) : [];
+if (configuredSkills !== undefined) {
+  check(Array.isArray(configuredSkills) && configuredSkills.length > 0
+    && portableSkills.length === configuredSkills.length, 'portableSkills must be a non-empty array of skill objects');
+  const portableSkillNames = new Set();
+  for (const skill of portableSkills) {
+    const source = sourcePattern.exec(skill.source ?? '');
+    check(/^[a-z0-9][a-z0-9-]*$/.test(skill.name ?? ''), `${skill.name}: invalid Skillshare name`);
+    check(source?.[3] === `skills/${skill.name}`, `${skill.name}: expected a pinned Skillshare source path`);
+    check(typeof skill.description === 'string' && skill.description.length > 0 && skill.description.length <= 300,
+      `${skill.name}: Skillshare description is required and must be at most 300 characters`);
+    check(Array.isArray(skill.tags) && skill.tags.length >= 1 && skill.tags.length <= 3
+      && skill.tags.every((tag) => typeof tag === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(tag))
+      && new Set(skill.tags).size === skill.tags.length,
+      `${skill.name}: expected one to three unique Skillshare tags`);
+    check(!portableSkillNames.has(skill.name), `${skill.name}: duplicate Skillshare name`);
+    portableSkillNames.add(skill.name);
+  }
+}
+try {
+  const generatedHub = await readFile(resolve(root, 'skillshare-hub.json'), 'utf8');
+  check(configuredSkills !== undefined && generatedHub === json(skillshareHub(catalog)),
+    'skillshare-hub.json differs from catalog.json');
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+  check(configuredSkills === undefined, 'missing generated skillshare-hub.json');
+}
 
 const idsByHost = Object.fromEntries(['claude', 'codex', 'copilot'].map((host) => [host, new Set()]));
 const adapterIds = new Set();
@@ -177,6 +208,24 @@ const generate = spawnSync(process.execPath, [resolve(root, 'scripts/generate.mj
 check(generate.status === 0, `generate.mjs failed: ${generate.stderr.trim()}`);
 
 if (network) {
+  for (const skill of portableSkills) {
+    const source = sourcePattern.exec(skill.source ?? '');
+    if (!source) continue;
+    const [, repository, commit, path] = source;
+    const url = `https://raw.githubusercontent.com/hermes-labs-ai/${repository}/${commit}/${path}/SKILL.md`;
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+      check(response.ok, `${skill.name}: pinned skill returned HTTP ${response.status}`);
+      if (response.ok) {
+        const text = await response.text();
+        check(text.startsWith('---\n') && text.split('\n---', 1)[0].split('\n').includes(`name: ${skill.name}`),
+          `${skill.name}: pinned SKILL.md name does not match`);
+      }
+    } catch (error) {
+      errors.push(`${skill.name}: could not fetch pinned skill: ${error.message}`);
+    }
+  }
+
   for (const plugin of catalog.plugins) {
     const manifestName = plugin.targets.includes('claude')
       ? '.claude-plugin/plugin.json'

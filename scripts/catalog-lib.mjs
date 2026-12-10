@@ -13,6 +13,10 @@ export function json(value) {
   return `${JSON.stringify(value, null, 2)}\n`;
 }
 
+export function skillshareHub(catalog) {
+  return { schemaVersion: 1, skills: catalog.portableSkills };
+}
+
 export function gitUrl(repository) {
   return `${repository}.git`;
 }

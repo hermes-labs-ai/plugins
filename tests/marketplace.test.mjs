@@ -81,6 +81,7 @@ test('the generator is byte-for-byte deterministic', () => {
     '.claude-plugin/marketplace.json',
     '.agents/plugins/marketplace.json',
     '.github/plugin/marketplace.json',
+    'skillshare-hub.json',
   ];
   const before = paths.map(digest);
   execFileSync(process.execPath, [resolve(root, 'scripts/generate.mjs')], { cwd: root });
