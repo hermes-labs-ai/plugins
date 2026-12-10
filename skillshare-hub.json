@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "skills": [
+    {
+      "name": "lintlang",
+      "description": "Check agent instructions and tool definitions for structural problems before running an agent.",
+      "source": "https://github.com/hermes-labs-ai/lintlang/tree/da32e8ba8fbc2c1530be30158f477a4f48324cc9/skills/lintlang",
+      "tags": [
+        "ai",
+        "code-review",
+        "workflow"
+      ]
+    },
+    {
+      "name": "little-canary",
+      "description": "Screen inbound text for prompt injection and report a routing decision with explicit coverage.",
+      "source": "https://github.com/hermes-labs-ai/little-canary/tree/cdd4c1b672aa02c2db6487318b0bed620866558c/skills/little-canary",
+      "tags": [
+        "ai",
+        "security"
+      ]
+    }
+  ]
+}

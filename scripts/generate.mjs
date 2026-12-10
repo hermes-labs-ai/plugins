@@ -7,6 +7,7 @@ import {
   pluginsFor,
   readCatalog,
   root,
+  skillshareHub,
   titleCategory,
   writeGenerated,
   writeJsonFile,
@@ -100,6 +101,9 @@ if (!onlyCompat) {
     writeGenerated('.agents/plugins/marketplace.json', codex),
     writeGenerated('.github/plugin/marketplace.json', copilot),
   ]);
+  if (catalog.portableSkills !== undefined) {
+    await writeGenerated('skillshare-hub.json', skillshareHub(catalog));
+  }
 }
 
 if (compatOutput) {

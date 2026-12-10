@@ -98,6 +98,16 @@ with the separately installed local service.
 
 GitHub documents the [marketplace registration and removal commands](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing).
 
+## Skillshare
+
+Use the Hermes Labs hub to browse and install the standalone LintLang and
+Little Canary skills. The hub pins the skill directories to reviewed commits.
+Each skill documents its scanner requirements.
+
+```bash
+skillshare search --hub https://raw.githubusercontent.com/hermes-labs-ai/plugins/main/skillshare-hub.json
+```
+
 ## Antigravity
 
 Use the Hermes tools you already have in Gemini CLI with Google's native
