@@ -39,8 +39,14 @@ if (configuredSkills !== undefined) {
     check(!portableSkillNames.has(skill.name), `${skill.name}: duplicate Skillshare name`);
     portableSkillNames.add(skill.name);
   }
+}
+try {
   const generatedHub = await readFile(resolve(root, 'skillshare-hub.json'), 'utf8');
-  check(generatedHub === json(skillshareHub(catalog)), 'skillshare-hub.json differs from catalog.json');
+  check(configuredSkills !== undefined && generatedHub === json(skillshareHub(catalog)),
+    'skillshare-hub.json differs from catalog.json');
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+  check(configuredSkills === undefined, 'missing generated skillshare-hub.json');
 }
 
 const idsByHost = Object.fromEntries(['claude', 'codex', 'copilot'].map((host) => [host, new Set()]));
