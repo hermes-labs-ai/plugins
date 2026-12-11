@@ -100,12 +100,49 @@ GitHub documents the [marketplace registration and removal commands](https://doc
 
 ## Skillshare
 
-Use the Hermes Labs hub to browse and install the standalone LintLang and
-Little Canary skills. The hub pins the skill directories to reviewed commits.
-Each skill documents its scanner requirements.
+Use the [Hermes Labs Skillshare hub](https://raw.githubusercontent.com/hermes-labs-ai/plugins/main/skillshare-hub.json)
+to audit agent instructions with LintLang and try inbound screening with
+Little Canary. Both are on-demand skills. This setup requires Skillshare
+(tested with [0.38.4](https://github.com/runkids/skillshare/releases/tag/v0.38.4))
+and [uv](https://docs.astral.sh/uv/) with Python 3.10 or newer.
+
+In a fresh project, configure Codex and Claude Code as project targets. If
+only one host is needed, pass `--targets codex` or `--targets claude`.
 
 ```bash
-skillshare search --hub https://raw.githubusercontent.com/hermes-labs-ai/plugins/main/skillshare-hub.json
+skillshare init -p --targets codex,claude
+skillshare install -p --yes -T high https://github.com/hermes-labs-ai/lintlang/tree/da32e8ba8fbc2c1530be30158f477a4f48324cc9/skills/lintlang
+skillshare install -p --yes -T high https://github.com/hermes-labs-ai/little-canary/tree/cdd4c1b672aa02c2db6487318b0bed620866558c/skills/little-canary
+skillshare sync -p
+```
+
+The install URLs pin the hub's skill files by commit. The skills use the
+released [LintLang 0.9.0](https://pypi.org/project/lintlang/0.9.0/) and
+[Little Canary 0.5.1](https://pypi.org/project/little-canary/0.5.1/) CLIs. The
+first run may fetch these packages. The scan and replay run locally without
+model calls or API credentials.
+
+Paste the following prompt into a new session in that project.
+
+```text
+Use the installed lintlang and little-canary skills for a synthetic check.
+Run LintLang's documented no-checkout smoke test with the empty process_ticket
+tool description. Then run Little Canary's packaged offline analyzer replay.
+Report LintLang's exit code and finding IDs, plus Little Canary's replay
+result and routing verdicts. Limit the checks to the supplied synthetic
+inputs and the local CLI commands for those examples.
+```
+
+Expect LintLang to exit `1` with `H1.1` on the seeded input and Little Canary
+to report `REPLAY VERIFIED`, with `PASS` for the clean case and `BLOCK` for
+the recorded contrast. These are checks of the supplied examples.
+
+To remove the skills from this project, confirm the uninstall when prompted
+and then sync the change to both hosts.
+
+```bash
+skillshare uninstall -p lintlang little-canary
+skillshare sync -p
 ```
 
 ## Qlty
