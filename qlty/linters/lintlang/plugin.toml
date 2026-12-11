@@ -1,5 +1,9 @@
 config_version = "0"
 
+[[exclude]]
+plugins = ["lintlang"]
+file_patterns = ["**/.mdc", "**/.instructions.md"]
+
 [file_types.lintlang-agent-instructions]
 globs = [
   "**/AGENTS.md",
@@ -12,8 +16,8 @@ globs = [
   "**/.mcp.json",
   "**/mcp.json",
   "**/.github/copilot-instructions.md",
-  "**/.github/instructions/**/*.instructions.md",
-  "**/*.mdc",
+  "**/.github/instructions/**/?*.instructions.md",
+  "**/?*.mdc",
 ]
 
 [plugins.definitions.lintlang]
@@ -30,7 +34,7 @@ script = "lintlang scan --format sarif -- ${target}"
 success_codes = [0]
 output = "stdout"
 output_format = "sarif"
-cache_results = true
+cache_results = false
 batch = true
 suggested = "never"
 output_missing = "parse"
