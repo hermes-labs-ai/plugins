@@ -1,0 +1,36 @@
+config_version = "0"
+
+[file_types.lintlang-agent-instructions]
+globs = [
+  "**/AGENTS.md",
+  "**/CLAUDE.md",
+  "**/GEMINI.md",
+  "**/SKILL.md",
+  "**/agent.yaml",
+  "**/agent.yml",
+  "**/agent.json",
+  "**/.mcp.json",
+  "**/mcp.json",
+  "**/.github/copilot-instructions.md",
+  "**/.github/instructions/**/*.instructions.md",
+  "**/*.mdc",
+]
+
+[plugins.definitions.lintlang]
+runtime = "python"
+package = "lintlang"
+file_types = ["lintlang-agent-instructions"]
+latest_version = "0.9.0"
+known_good_version = "0.9.0"
+version_command = "lintlang --version"
+description = "Static analysis for agent instructions and tool descriptions"
+
+[plugins.definitions.lintlang.drivers.lint]
+script = "lintlang scan --format sarif -- ${target}"
+success_codes = [0]
+output = "stdout"
+output_format = "sarif"
+cache_results = true
+batch = true
+suggested = "never"
+output_missing = "parse"
