@@ -152,15 +152,25 @@ skillshare sync -p
 
 ## Qlty
 
-Add both entries to an existing `.qlty/qlty.toml` to opt in to
+Opt in to
 [LintLang 0.10.0](https://github.com/hermes-labs-ai/lintlang/releases/tag/v0.10.0)
-with Qlty 0.680.0.
+with Qlty 0.680.0. From your project root, check out this catalog at a fixed
+commit:
+
+```bash
+git clone https://github.com/hermes-labs-ai/plugins .qlty/hermes-plugins
+git -C .qlty/hermes-plugins checkout --detach b1f4345244c1043959b96792e2f5bcf894f3235b
+printf '\n.qlty/hermes-plugins/\n' >> .gitignore
+(cd .qlty/hermes-plugins && pwd)
+```
+
+Add both entries to an existing `.qlty/qlty.toml`, using the path the last
+command printed as `directory`:
 
 ```toml
 [[source]]
 name = "hermes"
-repository = "https://github.com/hermes-labs-ai/plugins"
-tag = "qlty-lintlang-v0.10.0-r2"
+directory = '/absolute/path/to/your-project/.qlty/hermes-plugins'
 
 [[plugin]]
 name = "lintlang"
@@ -171,6 +181,9 @@ version = "0.10.0"
 qlty sources fetch
 qlty check --all --filter=lintlang
 ```
+
+The path must be absolute: Qlty 0.680.0 crashes on a relative one. Each machine
+or CI job therefore needs the same checkout and its own path.
 
 Qlty installs the pinned Python package and reads its SARIF findings. This
 [plugin](qlty/linters/lintlang/plugin.toml) selects recognized
