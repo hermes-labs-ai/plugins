@@ -93,6 +93,20 @@ test('Agent Signage selects the native Copilot hook without moving its Claude bu
   assert.equal(copilotSignage.version, '0.2.1');
 });
 
+test('all three Evidence Review hosts select the coverage-capable MCP release', () => {
+  const plugin = catalog.plugins.find(({ id }) => id === 'evidence-review');
+  assert.deepEqual(plugin.capabilities, ['mcp']);
+  for (const market of [claude, codex, copilot]) {
+    const entry = market.plugins.find(({ name }) => name === plugin.id);
+    assert.equal(entry.version, '1.1.0');
+    assert.equal(entry.source.url, 'https://github.com/hermes-labs-ai/.github.git');
+    assert.equal(entry.source.path, 'plugins/evidence-review');
+    // Earlier Codex and Copilot manifests omit assess_evidence_coverage from their allowlists.
+    assert.equal(entry.source.sha, 'b37e05f7532bac5504d68dfdb135ebc935a6abf3');
+    assert.match(entry.description, /coverage/i);
+  }
+});
+
 test('the generator is byte-for-byte deterministic', () => {
   const paths = [
     '.claude-plugin/marketplace.json',
