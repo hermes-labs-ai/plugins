@@ -148,18 +148,18 @@ skillshare sync -p
 ## Qlty
 
 Add both entries to an existing `.qlty/qlty.toml` to opt in to
-[LintLang 0.9.0](https://github.com/hermes-labs-ai/lintlang/releases/tag/v0.9.0)
+[LintLang 0.9.1](https://github.com/hermes-labs-ai/lintlang/releases/tag/v0.9.1)
 with Qlty 0.680.0.
 
 ```toml
 [[source]]
 name = "hermes"
 repository = "https://github.com/hermes-labs-ai/plugins"
-tag = "qlty-lintlang-v0.9.0"
+tag = "qlty-lintlang-v0.9.1"
 
 [[plugin]]
 name = "lintlang"
-version = "0.9.0"
+version = "0.9.1"
 ```
 
 ```bash
