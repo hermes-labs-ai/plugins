@@ -41,12 +41,12 @@
     {
       "name": "rule-audit",
       "description": "On-demand static analysis of AI system prompts for contradictions, coverage gaps, priority ambiguities, and meta-paradoxes.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "source": {
         "source": "url",
         "url": "https://github.com/hermes-labs-ai/rule-audit.git",
-        "ref": "main",
-        "sha": "bd5ef9e6ca8666756592a9350f4c4335a1174e67"
+        "ref": "v0.5.0",
+        "sha": "015a25f678ed6daf10de289732a166085e78b29d"
       },
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/rule-audit"
@@ -95,12 +95,12 @@
     {
       "name": "hermes-jailbench",
       "description": "Jailbreak regression benchmark for LLM endpoints with repeatable known-pattern attacks and deterministic scoring.",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "source": {
         "source": "url",
         "url": "https://github.com/hermes-labs-ai/hermes-jailbench.git",
-        "ref": "main",
-        "sha": "ec933be5e4c9f8c07caa0c9f19b45a925067d655"
+        "ref": "v0.2.2",
+        "sha": "8d48e34275feb4b862498581a9f867bed5e92d0a"
       },
       "category": "security",
       "repository": "https://github.com/hermes-labs-ai/hermes-jailbench",
@@ -109,12 +109,12 @@
     {
       "name": "agent-kickstart",
       "description": "Guided, project-local first experience that helps beginners start making something real.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "source": {
         "source": "url",
         "url": "https://github.com/hermes-labs-ai/agent-kickstart.git",
-        "ref": "main",
-        "sha": "ad44e09f619ae180c87c016ed89fb487285a07db"
+        "ref": "v0.3.1",
+        "sha": "9c68503a311ddd4c57c083178fc824e2d35c15ca"
       },
       "category": "development",
       "repository": "https://github.com/hermes-labs-ai/agent-kickstart",
@@ -123,12 +123,12 @@
     {
       "name": "intent-verify",
       "description": "Maps markdown acceptance items to explicit implementation evidence for advisory spec-drift checks.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "source": {
         "source": "url",
         "url": "https://github.com/hermes-labs-ai/intent-verify.git",
-        "ref": "main",
-        "sha": "df29c2e1f2e400fdec0ad515332884a8c821bd15"
+        "ref": "v0.2.1",
+        "sha": "7b7ff7687f0d9b51f17a59ff54c758d0d93e14a5"
       },
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/intent-verify",
@@ -151,12 +151,12 @@
     {
       "name": "quick-gate-js",
       "description": "Runs the released quick-gate JavaScript and TypeScript quality gate and reads its gate-result/v1 verdict.",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "source": {
         "source": "url",
         "url": "https://github.com/hermes-labs-ai/quick-gate-js.git",
-        "ref": "main",
-        "sha": "9d96cd9eb2506a7c3104d730b99d4f58d635a417"
+        "ref": "v0.3.2",
+        "sha": "40eb7e568d392f4b1e26ac9a26bffe19eb9dd95f"
       },
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/quick-gate-js",

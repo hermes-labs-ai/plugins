@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "kind": "pilot-proof",
   "host": "claude",
-  "hostVersion": "2.1.337 (Claude Code)",
+  "hostVersion": "2.1.346 (Claude Code)",
   "marketplace": {
     "ref": "hermes-labs-ai/plugins",
-    "resolvedRef": "hermes-labs-ai/plugins@growth/evidence-review-mcp-plugin",
-    "sourceRef": "growth/evidence-review-mcp-plugin",
-    "commit": "9053879f220d85a24e82d1737d90b16bbbec65e0",
+    "resolvedRef": "hermes-labs-ai/plugins@codex/catalog-verified-1213",
+    "sourceRef": "codex/catalog-verified-1213",
+    "commit": "03e18514aa25ad4aa93f510c4184386655e5dd5c",
     "name": "hermes-labs",
     "transport": "https",
     "preexisting": false
@@ -26,7 +26,8 @@
       "cc-plugin-agents-md@builtin",
       "cc-plugin-plugin-authoring@builtin",
       "cc-plugin-privacy@builtin",
-      "cc-plugin-telemetry@builtin"
+      "cc-plugin-telemetry@builtin",
+      "cc-plugin-verbs@builtin"
     ]
   },
   "finalState": {
@@ -42,21 +43,22 @@
       "cc-plugin-agents-md@builtin",
       "cc-plugin-plugin-authoring@builtin",
       "cc-plugin-privacy@builtin",
-      "cc-plugin-telemetry@builtin"
+      "cc-plugin-telemetry@builtin",
+      "cc-plugin-verbs@builtin"
     ]
   },
   "restored": true,
   "results": [
     {
       "id": "hermes-blind",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "declared": [
         "skill"
       ],
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/hermes-blind",
-        "commit": "95dacbdc8a2135c6c0554f889d1a5c581451854c",
+        "commit": "f5225c9d4645e6d51ae90d54667fcaf04646ada6",
         "path": "claude-plugin"
       },
       "observed": {
@@ -129,7 +131,7 @@
     },
     {
       "id": "lintlang",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "declared": [
         "skill",
         "hook"
@@ -137,7 +139,7 @@
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/lintlang",
-        "commit": "8c624b1cc71d99b57efc92148ac8d3e05209e45c",
+        "commit": "cdc8a88c1fb212a5384728ab0a2f5e4ca74107c9",
         "path": "integrations/claude-code"
       },
       "observed": {
@@ -212,7 +214,7 @@
     },
     {
       "id": "rule-audit",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "declared": [
         "skill",
         "command"
@@ -220,7 +222,7 @@
       "compatibility": "verified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/rule-audit",
-        "commit": "bd5ef9e6ca8666756592a9350f4c4335a1174e67",
+        "commit": "015a25f678ed6daf10de289732a166085e78b29d",
         "path": "."
       },
       "observed": {
@@ -451,14 +453,14 @@
     },
     {
       "id": "claude-trash-guard",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "declared": [
         "hook"
       ],
       "compatibility": "verified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/agent-trash-guard",
-        "commit": "284b128add086cdfadd0e4a19919da4b75253eb6",
+        "commit": "e0c62aeca4bdf085970b1c1ce720335ecb02ab92",
         "path": "integrations/claude"
       },
       "observed": {
@@ -607,14 +609,14 @@
     },
     {
       "id": "hermes-jailbench",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "declared": [
         "skill"
       ],
       "compatibility": "verified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/hermes-jailbench",
-        "commit": "ec933be5e4c9f8c07caa0c9f19b45a925067d655",
+        "commit": "8d48e34275feb4b862498581a9f867bed5e92d0a",
         "path": "."
       },
       "observed": {
@@ -687,7 +689,7 @@
     },
     {
       "id": "agent-kickstart",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "declared": [
         "command",
         "hook"
@@ -695,7 +697,7 @@
       "compatibility": "verified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/agent-kickstart",
-        "commit": "ad44e09f619ae180c87c016ed89fb487285a07db",
+        "commit": "9c68503a311ddd4c57c083178fc824e2d35c15ca",
         "path": "."
       },
       "observed": {
@@ -773,7 +775,7 @@
     },
     {
       "id": "intent-verify",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "declared": [
         "skill",
         "command"
@@ -781,7 +783,7 @@
       "compatibility": "verified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/intent-verify",
-        "commit": "df29c2e1f2e400fdec0ad515332884a8c821bd15",
+        "commit": "7b7ff7687f0d9b51f17a59ff54c758d0d93e14a5",
         "path": "."
       },
       "observed": {
@@ -939,14 +941,14 @@
     },
     {
       "id": "quick-gate-js",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "declared": [
         "skill"
       ],
       "compatibility": "verified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/quick-gate-js",
-        "commit": "9d96cd9eb2506a7c3104d730b99d4f58d635a417",
+        "commit": "40eb7e568d392f4b1e26ac9a26bffe19eb9dd95f",
         "path": "."
       },
       "observed": {
@@ -1099,14 +1101,14 @@
     },
     {
       "id": "supersearch",
-      "version": "0.12.0",
+      "version": "0.13.1",
       "declared": [
         "skill"
       ],
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/supersearch",
-        "commit": "6a3ace2c56baa74ff182720dacb27e8532a97ffd",
+        "commit": "5c65b160843cc8695fae6d2c133eac3b18a52bf6",
         "path": "."
       },
       "observed": {
@@ -1179,14 +1181,14 @@
     },
     {
       "id": "evidence-review",
-      "version": "1.0.0",
+      "version": "1.2.0",
       "declared": [
         "mcp"
       ],
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/.github",
-        "commit": "ba1e3b940f1d6cf33871b51f3978d925829397f6",
+        "commit": "99af162a789ebb4adc2d000cbaf92181016b9eea",
         "path": "plugins/evidence-review"
       },
       "observed": {
@@ -1272,7 +1274,7 @@
       "status": 0
     },
     {
-      "command": "claude plugin marketplace add hermes-labs-ai/plugins@growth/evidence-review-mcp-plugin",
+      "command": "claude plugin marketplace add hermes-labs-ai/plugins@codex/catalog-verified-1213",
       "status": 0
     },
     {
