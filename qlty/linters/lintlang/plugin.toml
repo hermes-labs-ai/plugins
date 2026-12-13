@@ -24,8 +24,8 @@ globs = [
 runtime = "python"
 package = "lintlang"
 file_types = ["lintlang-agent-instructions"]
-latest_version = "0.9.0"
-known_good_version = "0.9.0"
+latest_version = "0.9.1"
+known_good_version = "0.9.1"
 version_command = "lintlang --version"
 description = "Static analysis for agent instructions and tool descriptions"
 
