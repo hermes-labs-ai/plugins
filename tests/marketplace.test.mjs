@@ -68,6 +68,23 @@ test('LintLang keeps its stable name but selects the native Copilot package', ()
   assert.equal(copilotLintlang.version, '0.1.0');
 });
 
+test('LintLang host manifests install the same scanner release and document the portable skill', () => {
+  const [shared, codexEntry, native] = [claude, codex, copilot].map(
+    host => host.plugins.find(plugin => plugin.name === 'lintlang'),
+  );
+  assert.deepEqual(codexEntry.source, shared.source);
+  assert.equal(codexEntry.version, shared.version);
+  assert.equal(shared.source.ref, `v${shared.version}`);
+  assert.equal(native.source.ref, shared.source.ref);
+  assert.equal(native.source.sha, shared.source.sha);
+  assert.ok(native.description.includes(`LintLang ${shared.version} scanner`));
+
+  const skill = readJson('skillshare-hub.json').skills.find(entry => entry.name === 'lintlang');
+  const guide = readFileSync(resolve(root, 'README.md'), 'utf8');
+  assert.ok(guide.includes(`skillshare install -p --yes -T high ${skill.source}`));
+  assert.ok(guide.includes(`https://pypi.org/project/lintlang/${shared.version}/`));
+});
+
 test('Agent Signage selects the native Copilot hook without moving its Claude bundle', () => {
   const claudeSignage = claude.plugins.find((plugin) => plugin.name === 'agent-signage');
   const copilotSignage = copilot.plugins.find((plugin) => plugin.name === 'agent-signage');
