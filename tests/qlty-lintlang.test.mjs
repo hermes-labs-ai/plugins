@@ -17,13 +17,14 @@ test('Qlty LintLang release pins agree across plugin metadata and setup instruct
 
   const latest = plugin.match(/^latest_version = "([^"]+)"$/m)?.[1];
   const knownGood = plugin.match(/^known_good_version = "([^"]+)"$/m)?.[1];
-  const sourceTag = qltyInstructions.match(/^tag = "qlty-lintlang-(v[\d.]+)(?:-r\d+)?"$/m)?.[1];
+  const sourcePin = qltyInstructions.match(/^git -C \.qlty\/hermes-plugins checkout --detach ([0-9a-f]{40})$/m)?.[1];
   const projectVersion = qltyInstructions.match(/^version = "([^"]+)"$/m)?.[1];
 
   assert.equal(latest, '0.10.0');
   assert.equal(knownGood, latest);
   assert.equal(projectVersion, latest);
-  assert.equal(sourceTag, `v${latest}`);
+  assert.ok(sourcePin, 'setup pins the catalog to a full commit');
+  assert.match(qltyInstructions, /^directory = '\/absolute\/path\/to\/your-project\/\.qlty\/hermes-plugins'$/m);
   assert.ok(qltyInstructions.includes(`releases/tag/v${latest})`));
   assert.ok(qltyInstructions.includes('qlty sources fetch'));
   assert.ok(qltyInstructions.includes('qlty check --all --filter=lintlang'));
