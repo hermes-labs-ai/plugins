@@ -48,7 +48,7 @@
     },
     {
       "name": "hermeneutic-gate",
-      "description": "Legacy advisory Stop-hook bundle for the fixed English gate, with Claude Stop compatibility certified in v0.1.7.",
+      "description": "Legacy advisory Claude Stop hook with historical v0.1.7 evidence. Warning delivery in current Claude Code is unsupported. Use the explicit Hermeneutic CLI.",
       "version": "0.1.7",
       "category": "developer-tools",
       "source": {
