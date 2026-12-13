@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,11 +20,49 @@ test('Qlty LintLang release pins agree across plugin metadata and setup instruct
   const sourceTag = qltyInstructions.match(/^tag = "qlty-lintlang-(v[^"]+)"$/m)?.[1];
   const projectVersion = qltyInstructions.match(/^version = "([^"]+)"$/m)?.[1];
 
-  assert.equal(latest, '0.9.1');
+  assert.equal(latest, '0.10.0');
   assert.equal(knownGood, latest);
   assert.equal(projectVersion, latest);
   assert.equal(sourceTag, `v${latest}`);
   assert.ok(qltyInstructions.includes(`releases/tag/v${latest})`));
   assert.ok(qltyInstructions.includes('qlty sources fetch'));
   assert.ok(qltyInstructions.includes('qlty check --all --filter=lintlang'));
+});
+
+test('Qlty receives literal filenames without dropping or reassigning escaped paths', () => {
+  const plugin = read('qlty/linters/lintlang/plugin.toml');
+  assert.ok(plugin.includes('"**/.windsurfrules"'));
+  assert.ok(plugin.includes('"**/.kiro/steering/**/?*.md"'));
+  const driver = plugin.match(/python -I -c '([\s\S]+?)' \$\{target\}/)?.[1];
+  assert.ok(driver, 'expected the isolated Qlty driver');
+  const paths = [
+    'a b/SKILL.md', 'a%20b/SKILL.md', 'a+b/AGENTS.md',
+    'literal%2Fslash/AGENTS.md', '工具/AGENTS.md', "-project's/AGENTS.md",
+  ];
+  const report = {runs: [{results: paths.map((path, i) => ({
+    ruleId: `R${i}`,
+    message: {text: 'preserve %20 here'},
+    locations: [{physicalLocation: {artifactLocation: {uri: encodeURI(path)}}}],
+  }))}]};
+  // Exercise the actual adapter with a simulated scanner response, without a package install.
+  const run = (code) => spawnSync(process.platform === 'win32' ? 'python' : 'python3', [
+    '-I', '-c', `
+import subprocess, sys
+def fake_scan(args, stdout):
+    assert args == [sys.executable, "-I", "-m", "lintlang", "scan", "--format", "sarif", "--", *sys.argv[1:]]
+    return subprocess.CompletedProcess(args, ${code}, stdout=sys.stdin.buffer.read())
+subprocess.run = fake_scan
+${driver}`, ...paths,
+  ], {input: JSON.stringify(report), encoding: 'utf8'});
+  const success = run(0);
+  assert.equal(success.status, 0, success.stderr);
+  const expected = structuredClone(report);
+  expected.runs[0].results.forEach((result, i) => {
+    result.locations[0].physicalLocation.artifactLocation.uri = paths[i];
+  });
+  assert.deepEqual(JSON.parse(success.stdout), expected);
+  const failure = run(2);
+  assert.notEqual(failure.status, 0);
+  assert.equal(failure.stdout, '');
+  assert.match(failure.stderr, /LintLang exited with status 2/);
 });
