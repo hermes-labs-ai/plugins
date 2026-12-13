@@ -496,7 +496,7 @@
       "source": {
         "path": "plugins/evidence-review",
         "ref": "main",
-        "commit": "99af162a789ebb4adc2d000cbaf92181016b9eea"
+        "commit": "a0ee6de2f4e8fecee7127b195fe2dbd4541851c3"
       },
       "targets": [
         "claude",
