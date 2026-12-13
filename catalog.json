@@ -488,15 +488,15 @@
     },
     {
       "id": "evidence-review",
-      "description": "Connects the read-only Hermes Labs Evidence Review MCP to see an AI reliability example, check brief readiness, and find a Diagnosis or Engineering scope.",
-      "version": "1.0.0",
+      "description": "Check case coverage and brief readiness, inspect an AI reliability example, and find a Diagnosis or Engineering scope with the read-only Hermes Labs Evidence Review MCP.",
+      "version": "1.1.0",
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/.github",
       "homepage": "https://hermes-labs.ai/services#evidence-review-mcp",
       "source": {
         "path": "plugins/evidence-review",
         "ref": "main",
-        "commit": "ba1e3b940f1d6cf33871b51f3978d925829397f6"
+        "commit": "b37e05f7532bac5504d68dfdb135ebc935a6abf3"
       },
       "targets": [
         "claude",
