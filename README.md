@@ -28,7 +28,20 @@ plugin namespace while the repository moves from `claude-plugins` to
 
 ## Install
 
-Claude Code:
+Claude Code includes the Anthropic plugin directory. Choose one source per
+plugin to avoid duplicate installs.
+
+- [Evidence Review](https://claude.ai/customize/plugins/id/aed7d3be-b6f8-408c-9e9b-61490a507fdc%40anthropic-plugin-directory) checks evaluation coverage and pass rate bounds.
+- [SuperSearch Coverage Review](https://claude.ai/customize/plugins/id/c681e4c1-82cb-452a-9782-60ea7e37162d%40anthropic-plugin-directory) reviews pasted coverage summaries. For live searches, use the CLI-based `supersearch@hermes-labs` plugin instead.
+
+Run the command for the directory plugin you want in your terminal.
+
+```bash
+claude plugin install evidence-review@anthropic-plugin-directory
+claude plugin install supersearch-coverage-review@anthropic-plugin-directory
+```
+
+For the Hermes Labs marketplace, run these commands inside Claude Code.
 
 ```text
 /plugin marketplace add hermes-labs-ai/plugins
