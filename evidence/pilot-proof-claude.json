@@ -7,7 +7,7 @@
     "ref": "hermes-labs-ai/plugins",
     "resolvedRef": "hermes-labs-ai/plugins@codex/catalog-verified-1213",
     "sourceRef": "codex/catalog-verified-1213",
-    "commit": "0188cedcee3279204efc1b14f2a48df156d8b40e",
+    "commit": "03e18514aa25ad4aa93f510c4184386655e5dd5c",
     "name": "hermes-labs",
     "transport": "https",
     "preexisting": false
@@ -1181,14 +1181,14 @@
     },
     {
       "id": "evidence-review",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "declared": [
         "mcp"
       ],
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/.github",
-        "commit": "b37e05f7532bac5504d68dfdb135ebc935a6abf3",
+        "commit": "99af162a789ebb4adc2d000cbaf92181016b9eea",
         "path": "plugins/evidence-review"
       },
       "observed": {
