@@ -59,7 +59,7 @@
         "source": "url",
         "url": "https://github.com/hermes-labs-ai/hermes-rubric.git",
         "ref": "main",
-        "sha": "e242e3dd7faf70e43ced592976b227bd1e947c02"
+        "sha": "5e790b06293d484cd5d7d226fd4311ff23f0f9c1"
       },
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/hermes-rubric"
