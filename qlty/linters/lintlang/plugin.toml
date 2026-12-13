@@ -20,6 +20,7 @@ globs = [
   "**/.github/copilot-instructions.md",
   "**/.github/instructions/**/?*.instructions.md",
   "**/?*.mdc",
+  "**/.claude/agents/**/?*.md",
 ]
 
 [plugins.definitions.lintlang]
@@ -45,6 +46,14 @@ scan = subprocess.run(
 if scan.returncode:
     sys.exit(f"LintLang exited with status {scan.returncode}")
 report = json.loads(scan.stdout)
+# Qlty drops SARIF notifications, so partial coverage with no findings would read as clean.
+if not any(run["results"] for run in report["runs"]) and any(
+    note["descriptor"]["id"] == "LL_PARTIAL_INSPECTION"
+    for run in report["runs"]
+    for invocation in run.get("invocations", [])
+    for note in invocation.get("toolExecutionNotifications", [])
+):
+    sys.exit("LintLang could not inspect some content; run lintlang scan --format json for details")
 for run in report["runs"]:
     for result in run["results"]:
         for location in result["locations"]:
