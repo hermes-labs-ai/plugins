@@ -17,7 +17,7 @@ test('Qlty LintLang release pins agree across plugin metadata and setup instruct
 
   const latest = plugin.match(/^latest_version = "([^"]+)"$/m)?.[1];
   const knownGood = plugin.match(/^known_good_version = "([^"]+)"$/m)?.[1];
-  const sourceTag = qltyInstructions.match(/^tag = "qlty-lintlang-(v[^"]+)"$/m)?.[1];
+  const sourceTag = qltyInstructions.match(/^tag = "qlty-lintlang-(v[\d.]+)(?:-r\d+)?"$/m)?.[1];
   const projectVersion = qltyInstructions.match(/^version = "([^"]+)"$/m)?.[1];
 
   assert.equal(latest, '0.10.0');
@@ -33,6 +33,7 @@ test('Qlty receives literal filenames without dropping or reassigning escaped pa
   const plugin = read('qlty/linters/lintlang/plugin.toml');
   assert.ok(plugin.includes('"**/.windsurfrules"'));
   assert.ok(plugin.includes('"**/.kiro/steering/**/?*.md"'));
+  assert.ok(plugin.includes('"**/.claude/agents/**/?*.md"'));
   const driver = plugin.match(/python -I -c '([\s\S]+?)' \$\{target\}/)?.[1];
   assert.ok(driver, 'expected the isolated Qlty driver');
   const paths = [
@@ -45,7 +46,7 @@ test('Qlty receives literal filenames without dropping or reassigning escaped pa
     locations: [{physicalLocation: {artifactLocation: {uri: encodeURI(path)}}}],
   }))}]};
   // Exercise the actual adapter with a simulated scanner response, without a package install.
-  const run = (code) => spawnSync(process.platform === 'win32' ? 'python' : 'python3', [
+  const run = (code, input = report) => spawnSync(process.platform === 'win32' ? 'python' : 'python3', [
     '-I', '-c', `
 import subprocess, sys
 def fake_scan(args, stdout):
@@ -53,7 +54,7 @@ def fake_scan(args, stdout):
     return subprocess.CompletedProcess(args, ${code}, stdout=sys.stdin.buffer.read())
 subprocess.run = fake_scan
 ${driver}`, ...paths,
-  ], {input: JSON.stringify(report), encoding: 'utf8'});
+  ], {input: JSON.stringify(input), encoding: 'utf8'});
   const success = run(0);
   assert.equal(success.status, 0, success.stderr);
   const expected = structuredClone(report);
@@ -65,4 +66,12 @@ ${driver}`, ...paths,
   assert.notEqual(failure.status, 0);
   assert.equal(failure.stdout, '');
   assert.match(failure.stderr, /LintLang exited with status 2/);
+
+  const invocations = [{toolExecutionNotifications: [{descriptor: {id: 'LL_PARTIAL_INSPECTION'}}]}];
+  const unread = run(0, {runs: [{invocations, results: []}]});
+  assert.notEqual(unread.status, 0);
+  assert.equal(unread.stdout, '');
+  assert.match(unread.stderr, /could not inspect some content/);
+  const withFindings = run(0, {runs: [{invocations, results: report.runs[0].results}]});
+  assert.equal(withFindings.status, 0, withFindings.stderr);
 });

@@ -160,7 +160,7 @@ with Qlty 0.680.0.
 [[source]]
 name = "hermes"
 repository = "https://github.com/hermes-labs-ai/plugins"
-tag = "qlty-lintlang-v0.10.0"
+tag = "qlty-lintlang-v0.10.0-r2"
 
 [[plugin]]
 name = "lintlang"
@@ -175,8 +175,23 @@ qlty check --all --filter=lintlang
 Qlty installs the pinned Python package and reads its SARIF findings. This
 [plugin](qlty/linters/lintlang/plugin.toml) selects recognized
 agent-instruction filenames, including `AGENTS.md`, `SKILL.md`, `.mcp.json`,
-`.windsurfrules` and `.md` files under `.kiro/steering/`. For a file outside
-these globs, run `lintlang scan PATH` directly.
+`.windsurfrules` and `.md` files under `.kiro/steering/` or `.claude/agents/`.
+For a file outside these globs, run `lintlang scan PATH` directly.
+
+A scan that fails is reported as a Qlty error, not as a clean result. So is a
+scan with no findings that could not inspect some content. LintLang also errors
+when none of the selected files holds agent-facing content, which can happen
+when a change touches only an MCP client config such as
+`{"mcpServers": {...}}`. Exclude such files in `.qlty/qlty.toml`:
+
+```toml
+[[exclude]]
+plugins = ["lintlang"]
+file_patterns = ["**/.mcp.json"]
+```
+
+When other selected files are inspected, LintLang skips such a file and Qlty
+does not show the skip.
 
 Qlty 0.680.0 compares SARIF locations to literal filenames. The driver
 decodes the scanner's URI paths once for Qlty so findings stay attached to
