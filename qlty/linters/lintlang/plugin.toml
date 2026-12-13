@@ -9,6 +9,8 @@ globs = [
   "**/AGENTS.md",
   "**/CLAUDE.md",
   "**/GEMINI.md",
+  "**/.windsurfrules",
+  "**/.kiro/steering/**/?*.md",
   "**/SKILL.md",
   "**/agent.yaml",
   "**/agent.yml",
@@ -24,13 +26,33 @@ globs = [
 runtime = "python"
 package = "lintlang"
 file_types = ["lintlang-agent-instructions"]
-latest_version = "0.9.1"
-known_good_version = "0.9.1"
+latest_version = "0.10.0"
+known_good_version = "0.10.0"
 version_command = "lintlang --version"
 description = "Static analysis for agent instructions and tool descriptions"
 
 [plugins.definitions.lintlang.drivers.lint]
-script = "lintlang scan --format sarif -- ${target}"
+# Qlty 0.680.0 matches SARIF uri strings directly to raw target paths.
+# Decode each LintLang path once for this parser, including literal percent signs.
+script = '''
+python -I -c '
+import json, subprocess, sys
+from urllib.parse import unquote
+scan = subprocess.run(
+    [sys.executable, "-I", "-m", "lintlang", "scan", "--format", "sarif", "--", *sys.argv[1:]],
+    stdout=subprocess.PIPE,
+)
+if scan.returncode:
+    sys.exit(f"LintLang exited with status {scan.returncode}")
+report = json.loads(scan.stdout)
+for run in report["runs"]:
+    for result in run["results"]:
+        for location in result["locations"]:
+            artifact = location["physicalLocation"]["artifactLocation"]
+            artifact["uri"] = unquote(artifact["uri"], errors="strict")
+print(json.dumps(report))
+' ${target}
+'''
 success_codes = [0]
 output = "stdout"
 output_format = "sarif"

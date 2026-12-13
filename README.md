@@ -153,18 +153,18 @@ skillshare sync -p
 ## Qlty
 
 Add both entries to an existing `.qlty/qlty.toml` to opt in to
-[LintLang 0.9.1](https://github.com/hermes-labs-ai/lintlang/releases/tag/v0.9.1)
+[LintLang 0.10.0](https://github.com/hermes-labs-ai/lintlang/releases/tag/v0.10.0)
 with Qlty 0.680.0.
 
 ```toml
 [[source]]
 name = "hermes"
 repository = "https://github.com/hermes-labs-ai/plugins"
-tag = "qlty-lintlang-v0.9.1"
+tag = "qlty-lintlang-v0.10.0"
 
 [[plugin]]
 name = "lintlang"
-version = "0.9.1"
+version = "0.10.0"
 ```
 
 ```bash
@@ -174,8 +174,13 @@ qlty check --all --filter=lintlang
 
 Qlty installs the pinned Python package and reads its SARIF findings. This
 [plugin](qlty/linters/lintlang/plugin.toml) selects recognized
-agent-instruction filenames, including `AGENTS.md`, `SKILL.md` and
-`.mcp.json`. For a file outside these globs, run `lintlang scan PATH` directly.
+agent-instruction filenames, including `AGENTS.md`, `SKILL.md`, `.mcp.json`,
+`.windsurfrules` and `.md` files under `.kiro/steering/`. For a file outside
+these globs, run `lintlang scan PATH` directly.
+
+Qlty 0.680.0 compares SARIF locations to literal filenames. The driver
+decodes the scanner's URI paths once for Qlty so findings stay attached to
+the right file, including when `a b` and `a%20b` both exist.
 
 ## Antigravity
 
