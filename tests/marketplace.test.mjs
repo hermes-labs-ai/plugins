@@ -93,7 +93,7 @@ test('Agent Signage selects the native Copilot hook without moving its Claude bu
   assert.equal(copilotSignage.version, '0.2.1');
 });
 
-test('all three Evidence Review hosts select the pass rate bounds release', () => {
+test('all three generated Evidence Review catalogs select the Droid-compatible source', () => {
   const plugin = catalog.plugins.find(({ id }) => id === 'evidence-review');
   assert.deepEqual(plugin.capabilities, ['mcp']);
   for (const market of [claude, codex, copilot]) {
@@ -102,7 +102,7 @@ test('all three Evidence Review hosts select the pass rate bounds release', () =
     assert.equal(entry.source.url, 'https://github.com/hermes-labs-ai/.github.git');
     assert.equal(entry.source.path, 'plugins/evidence-review');
     // Earlier Codex and Copilot manifests omit assess_evidence_coverage from their allowlists.
-    assert.equal(entry.source.sha, '99af162a789ebb4adc2d000cbaf92181016b9eea');
+    assert.equal(entry.source.sha, 'a0ee6de2f4e8fecee7127b195fe2dbd4541851c3');
     assert.match(entry.description, /coverage and pass rate bounds/i);
   }
 });
