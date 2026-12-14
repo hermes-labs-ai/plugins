@@ -124,6 +124,9 @@ connected the same MCP server manually.
 | Codex | `codex plugin add fidelis@hermes-labs` |
 | GitHub Copilot CLI | `copilot plugin install fidelis@hermes-labs-copilot` |
 
+Recalled text enters the model context and may leave your machine. Use only
+notes you can share with the configured model provider.
+
 Restart the client and ask it to call `fidelis_health`. If the service is
 unreachable, check the service and its port before interpreting any recall.
 When the store has notes, ask `fidelis_query` for a phrase you know it contains.
