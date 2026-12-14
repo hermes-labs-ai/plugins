@@ -93,6 +93,21 @@ test('Agent Signage selects the native Copilot hook without moving its Claude bu
   assert.equal(copilotSignage.version, '0.2.1');
 });
 
+test('Fidelis installs the same stable plugin and documents its host-specific commands', () => {
+  const plugin = catalog.plugins.find(({ id }) => id === 'fidelis');
+  assert.deepEqual(plugin.capabilities, ['skill', 'mcp']);
+  assert.match(plugin.version, /^\d+\.\d+\.\d+$/);
+  const guide = readFileSync(resolve(root, 'README.md'), 'utf8');
+  for (const [market, command] of [[claude, 'claude plugin install'], [codex, 'codex plugin add'], [copilot, 'copilot plugin install']]) {
+    const entry = market.plugins.find(({ name }) => name === plugin.id);
+    assert.equal(entry.source.path, 'claude-plugin');
+    assert.equal(entry.source.ref, `v${plugin.version}`);
+    assert.equal(entry.source.sha, plugin.source.commit);
+    assert.ok(guide.includes(`${command} fidelis@${market.name}`));
+    assert.ok(guide.includes(`/tree/${entry.source.ref}/claude-plugin`));
+  }
+});
+
 test('all three generated Evidence Review catalogs select the Droid-compatible source', () => {
   const plugin = catalog.plugins.find(({ id }) => id === 'evidence-review');
   assert.deepEqual(plugin.capabilities, ['mcp']);

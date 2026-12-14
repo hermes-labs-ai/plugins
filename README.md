@@ -111,6 +111,27 @@ and install `evidence-review` from the catalog.
 In a Copilot chat, ask Evidence Review to assess 18 passes among 20 observed
 cases out of 25 planned. The possible pass rate across all 25 cases is 72–92%.
 
+### Recall a decision with Fidelis
+
+If you already run [Fidelis 0.2.2 locally](https://github.com/hermes-labs-ai/fidelis/tree/v0.2.2/claude-plugin),
+check that `uvx` is on your PATH. Add the Hermes Labs marketplace for your host
+as shown above, then install Fidelis once. Skip this step if you already
+connected the same MCP server manually.
+
+| Host | Terminal command |
+|---|---|
+| Claude Code | `claude plugin install fidelis@hermes-labs` |
+| Codex | `codex plugin add fidelis@hermes-labs` |
+| GitHub Copilot CLI | `copilot plugin install fidelis@hermes-labs-copilot` |
+
+Restart the client and ask it to call `fidelis_health`. If the service is
+unreachable, check the service and its port before interpreting any recall.
+When the store has notes, ask `fidelis_query` for a phrase you know it contains.
+
+The four MCP tools are read-only. The [workflow skill](https://github.com/hermes-labs-ai/fidelis/blob/v0.2.2/claude-plugin/skills/fidelis-memory/SKILL.md)
+also describes separate HTTP writes to a plaintext store. For recall alone,
+keep shell writes disabled and ask the agent to use only the MCP tools.
+
 ### Updating the local LintLang plugin
 
 The following steps apply to `lintlang@hermes-labs` only.
