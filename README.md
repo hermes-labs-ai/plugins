@@ -35,7 +35,8 @@ plugin to avoid duplicate installs.
 - [LintLang](https://claude.ai/customize/plugins/id/1ec97ac8-098c-4f3a-a404-531a50fa3e08%40anthropic-plugin-directory?via=directory) compares redacted reports pasted into Claude. It can explain why a warning disappeared when the second scan skipped an input. For local scans and a post-edit hook, choose `lintlang@hermes-labs` instead.
 - [SuperSearch Coverage Review](https://claude.ai/customize/plugins/id/c681e4c1-82cb-452a-9782-60ea7e37162d%40anthropic-plugin-directory) reviews pasted coverage summaries. For live searches, use the CLI-based `supersearch@hermes-labs` plugin instead.
 
-Run the command for the directory plugin you want in your terminal.
+In Claude, open the LintLang link above and select **Add**. For Evidence Review
+or SuperSearch in Claude Code, run the corresponding command in your terminal.
 
 ```bash
 claude plugin install evidence-review@anthropic-plugin-directory
@@ -76,6 +77,7 @@ copilot plugin install hermes-blind@hermes-labs-copilot
 
 ### Updating the local LintLang plugin
 
+The following steps apply to `lintlang@hermes-labs` only.
 The Claude Code hook needs an installed LintLang 0.10.0 or newer. Check
 `lintlang --version` before updating the plugin. If you use the 0.9.3 VS Code
 extension, keep its Python environment on LintLang 0.9.1 until you update
