@@ -137,6 +137,7 @@ keep shell writes disabled and ask the agent to use only the MCP tools.
 
 #### Factory Droid
 
+Check `droid mcp list` first. If Fidelis is already connected, skip this setup.
 Droid 1.33.0 reads the Claude catalog and uses the repository name as
 its marketplace key. Start with `droid plugin marketplace list`. If another
 source owns `plugins`, stop here. If the Hermes Labs source is absent
@@ -157,7 +158,7 @@ droid mcp list
 
 Look for `fidelis` with four tools. The first launch can take time while
 `uvx` prepares the environment. If the status is still `connecting`, check
-again before adding a server manually. The plugin includes the connection.
+again. The plugin includes the connection, so avoid adding a second server.
 
 ### Updating the local LintLang plugin
 
