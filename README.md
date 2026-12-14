@@ -100,6 +100,17 @@ copilot plugin install hermes-blind@hermes-labs-copilot
 `copilot-plugins` repository has been retired; the marketplace name remains
 `hermes-labs-copilot`.
 
+### Evidence Review in VS Code
+
+[Install Evidence Review for Copilot in VS Code](https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall&source=hermes-labs-ai%2Fplugins&plugin=evidence-review&harness=copilot)
+in a local desktop window with [agent plugins enabled](https://code.visualstudio.com/docs/agent-customization/agent-plugins#share-and-install-plugins-with-deep-links).
+Review the marketplace source and select **Install**. You can also add
+`hermes-labs-ai/plugins` in [Configure Marketplaces](https://code.visualstudio.com/docs/agent-customization/agent-plugins#manage-marketplaces-in-the-customizations-editor-preview)
+and install `evidence-review` from the catalog.
+
+In a Copilot chat, ask Evidence Review to assess 18 passes among 20 observed
+cases out of 25 planned. The possible pass rate across all 25 cases is 72–92%.
+
 ### Updating the local LintLang plugin
 
 The following steps apply to `lintlang@hermes-labs` only.
