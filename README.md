@@ -35,13 +35,18 @@ plugin to avoid duplicate installs.
 - [LintLang](https://claude.ai/customize/plugins/id/1ec97ac8-098c-4f3a-a404-531a50fa3e08%40anthropic-plugin-directory?via=directory) compares redacted reports pasted into Claude. It can explain why a warning disappeared when the second scan skipped an input. For local scans and a post-edit hook, choose `lintlang@hermes-labs` instead.
 - [SuperSearch Coverage Review](https://claude.ai/customize/plugins/id/c681e4c1-82cb-452a-9782-60ea7e37162d%40anthropic-plugin-directory) reviews pasted coverage summaries. For live searches, use the CLI-based `supersearch@hermes-labs` plugin instead.
 
-In Claude, open the LintLang link above and select **Add**. For Evidence Review
-or SuperSearch in Claude Code, run the corresponding command in your terminal.
+In Claude, open the plugin link above and select **Add**. In Claude Code,
+run the corresponding command in your terminal.
 
 ```bash
 claude plugin install evidence-review@anthropic-plugin-directory
+claude plugin install lintlang@anthropic-plugin-directory
 claude plugin install supersearch-coverage-review@anthropic-plugin-directory
 ```
+
+To try LintLang, paste the [sample report](https://github.com/hermes-labs-ai/lintlang/blob/76d3b50eae5e1a9b6ad12ac379110397dc30b97d/integrations/claude-directory/README.md#try-a-report)
+and ask why B passes. The joint check records the conflict once under A.
+Use redacted reports only.
 
 For local checks, pick one command from the table. The plugin teaches Claude
 how to use the tool. Your project still needs the underlying CLI or the
