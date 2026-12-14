@@ -181,13 +181,13 @@
     {
       "name": "supersearch",
       "description": "Search public web, code, community, and research sources. Batch several queries under one deadline and inspect which providers returned each URL.",
-      "version": "0.13.1",
+      "version": "0.13.2",
       "category": "productivity",
       "source": {
         "source": "url",
         "url": "https://github.com/hermes-labs-ai/supersearch.git",
-        "ref": "v0.13.1",
-        "sha": "5c65b160843cc8695fae6d2c133eac3b18a52bf6"
+        "ref": "v0.13.2",
+        "sha": "7a9020f6eba331268cc8d13053b62240bd6a91f3"
       },
       "homepage": "https://github.com/hermes-labs-ai/supersearch"
     },
