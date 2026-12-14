@@ -70,24 +70,25 @@ For hook-based tools, keep the original Gemini installation available until the 
 
 MCP means Model Context Protocol: Antigravity launches a small process that exposes Fidelis's memory tools. There is no separate Antigravity memory backend to deploy.
 
-The imported definition runs:
+The import test above used 0.3.0rc1. Check the imported entry before use.
+For an existing store, follow the [0.3.0 upgrade and rollback guide](https://github.com/hermes-labs-ai/fidelis/blob/v0.3.0/docs/releases/0.3.0.md#upgrade-and-rollback)
+before starting the new service. For a fresh installation, [set up a persistent 0.3.0 service](https://github.com/hermes-labs-ai/fidelis/tree/v0.3.0#set-up-a-persistent-installation).
+The bridge needs `uvx` on the client's PATH and a running service. Set
+`FIDELIS_PORT` consistently for both processes if you use a port other than 19420.
 
-```bash
-uvx --from fidelis-memory==0.3.0rc1 fidelis mcp serve
-```
+The 0.3.0 bridge can write through `fidelis_store` and `fidelis_correct`.
+Recalled text may reach your model provider. Connect only a store suitable
+for that access. If you require read-only access, skip this configuration.
 
-`uvx` is included with [uv](https://docs.astral.sh/uv/). It must be visible on the PATH inherited by Antigravity; use its absolute executable path if your desktop session does not inherit your shell PATH.
-
-The bridge also needs the existing local Fidelis service. Retrieval and ingestion require Ollama with `nomic-embed-text` available. On a fresh macOS or Linux installation, follow [Fidelis setup](https://github.com/hermes-labs-ai/fidelis#try-it-with-one-note); keep an existing service and memory store in place when adding another client. The default service port is `19420`; if you use a different port, set `FIDELIS_PORT` consistently for the service and its MCP client.
-
-In Antigravity's `mcp_config.json`, merge this entry into the existing `mcpServers` object; preserve other servers. If the Gemini import already created a `fidelis` entry, use that entry rather than registering it again.
+In Antigravity's `mcp_config.json`, update the existing `fidelis` entry or
+add it once under `mcpServers`. Preserve other servers and custom settings.
 
 ```json
 {
   "mcpServers": {
     "fidelis": {
       "command": "uvx",
-      "args": ["--from", "fidelis-memory==0.3.0rc1", "fidelis", "mcp", "serve"]
+      "args": ["--from", "fidelis-memory==0.3.0", "fidelis", "mcp", "serve"]
     }
   }
 }
@@ -95,7 +96,7 @@ In Antigravity's `mcp_config.json`, merge this entry into the existing `mcpServe
 
 Restart or reload the client, confirm the six Fidelis tools are listed, and call `fidelis_health`. This verifies the connection without storing a memory. A healthy service and available embeddings are separate from having notes to retrieve; use your existing store or deliberately ingest the notes you want available.
 
-See [Fidelis's technical reference](https://github.com/hermes-labs-ai/fidelis/blob/main/docs/full-reference.md) for service setup and supported platforms.
+See [Fidelis's technical reference](https://github.com/hermes-labs-ai/fidelis/blob/v0.3.0/docs/full-reference.md) for service setup and supported platforms.
 
 ## Google references
 
