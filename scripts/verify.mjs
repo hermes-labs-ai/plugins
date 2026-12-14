@@ -92,7 +92,7 @@ for (const plugin of catalog.plugins) {
   }
 }
 
-const expectedCounts = { claude: 15, copilot: 13 };
+const expectedCounts = { claude: 16, copilot: 14 };
 for (const [host, expected] of Object.entries(expectedCounts)) {
   check(pluginsFor(catalog, host).length === expected, `${host}: expected preserved inventory of ${expected}`);
 }

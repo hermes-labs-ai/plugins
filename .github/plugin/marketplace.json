@@ -11,6 +11,20 @@
   },
   "plugins": [
     {
+      "name": "fidelis",
+      "description": "Recall prior decisions from a local Fidelis service with four read-only MCP tools and a memory workflow skill. Requires uvx and a running service. The skill also describes separate HTTP writes.",
+      "version": "0.2.2",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hermes-labs-ai/fidelis.git",
+        "ref": "v0.2.2",
+        "sha": "fec272d4cd163fc722cb0545d505bd5d7895edf5",
+        "path": "claude-plugin"
+      },
+      "category": "developer-tools",
+      "repository": "https://github.com/hermes-labs-ai/fidelis"
+    },
+    {
       "name": "hermes-blind",
       "description": "Local recovery anchors for Claude Code and Codex sessions, plus evidence-gated evaluation prompts.",
       "version": "0.4.1",

@@ -26,13 +26,13 @@ test('migration preserves the two installed marketplace namespaces', () => {
 });
 
 test('the complete host inventories are mapped once per host in catalog.json', () => {
-  assert.equal(catalog.plugins.length, 19);
+  assert.equal(catalog.plugins.length, 20);
   for (const host of ['claude', 'codex', 'copilot']) {
     const entries = catalog.plugins.filter((plugin) => plugin.targets.includes(host));
     assert.equal(new Set(entries.map((plugin) => plugin.id)).size, entries.length);
   }
-  assert.equal(claude.plugins.length, 15);
-  assert.equal(copilot.plugins.length, 13);
+  assert.equal(claude.plugins.length, 16);
+  assert.equal(copilot.plugins.length, 14);
   assert.ok(claude.plugins.some(({ name }) => name === 'little-canary'));
   assert.ok(!copilot.plugins.some(({ name }) => name === 'little-canary'));
   assert.deepEqual(
