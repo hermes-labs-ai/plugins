@@ -135,6 +135,30 @@ The four MCP tools are read-only. The [workflow skill](https://github.com/hermes
 also describes separate HTTP writes to a plaintext store. For recall alone,
 keep shell writes disabled and ask the agent to use only the MCP tools.
 
+#### Factory Droid
+
+Droid 1.33.0 reads the Claude catalog and uses the repository name as
+its marketplace key. Start with `droid plugin marketplace list`. If another
+source owns `plugins`, stop here. If the Hermes Labs source is absent
+and the key is free, run:
+
+```bash
+droid plugin marketplace add hermes-labs-ai/plugins
+droid plugin marketplace list
+```
+
+Check that `plugins` points to `github:hermes-labs-ai/plugins`. The display
+name is `hermes-labs`, but the install command uses the key:
+
+```bash
+droid plugin install fidelis@plugins
+droid mcp list
+```
+
+Look for `fidelis` with four tools. The first launch can take time while
+`uvx` prepares the environment. If the status is still `connecting`, check
+again before adding a server manually. The plugin includes the connection.
+
 ### Updating the local LintLang plugin
 
 The following steps apply to `lintlang@hermes-labs` only.
