@@ -5,9 +5,9 @@
   "hostVersion": "2.1.346 (Claude Code)",
   "marketplace": {
     "ref": "hermes-labs-ai/plugins",
-    "resolvedRef": "hermes-labs-ai/plugins@codex/catalog-verified-1213",
-    "sourceRef": "codex/catalog-verified-1213",
-    "commit": "03e18514aa25ad4aa93f510c4184386655e5dd5c",
+    "resolvedRef": "hermes-labs-ai/plugins@distribution/fidelis-stable-022",
+    "sourceRef": "distribution/fidelis-stable-022",
+    "commit": "f1988be03c6de66dba00b979c9c2bdf7bba08ef5",
     "name": "hermes-labs",
     "transport": "https",
     "preexisting": false
@@ -49,6 +49,89 @@
   },
   "restored": true,
   "results": [
+    {
+      "id": "fidelis",
+      "version": "0.2.2",
+      "declared": [
+        "skill",
+        "mcp"
+      ],
+      "compatibility": "listed-unverified",
+      "source": {
+        "repository": "https://github.com/hermes-labs-ai/fidelis",
+        "commit": "fec272d4cd163fc722cb0545d505bd5d7895edf5",
+        "path": "claude-plugin"
+      },
+      "observed": {
+        "inventory": {
+          "skills": {
+            "count": 1,
+            "names": [
+              "fidelis-memory"
+            ]
+          },
+          "agents": {
+            "count": 0,
+            "names": []
+          },
+          "hooks": {
+            "count": 0,
+            "names": []
+          },
+          "mcpServers": {
+            "count": 1,
+            "names": [
+              "fidelis"
+            ]
+          },
+          "lspServers": {
+            "count": 0,
+            "names": []
+          }
+        },
+        "installedTree": {
+          "resolved": true,
+          "skills": [
+            "fidelis-memory"
+          ],
+          "commands": []
+        }
+      },
+      "checks": [
+        {
+          "capability": "hook",
+          "declared": false,
+          "observed": false,
+          "status": "pass"
+        },
+        {
+          "capability": "mcp",
+          "declared": true,
+          "observed": true,
+          "status": "pass"
+        },
+        {
+          "capability": "skill",
+          "declared": true,
+          "observed": true,
+          "status": "pass",
+          "note": "host reports skills and commands in one Skills bucket; separated from the installed tree"
+        },
+        {
+          "capability": "command",
+          "declared": false,
+          "observed": false,
+          "status": "pass",
+          "note": "host reports skills and commands in one Skills bucket; separated from the installed tree"
+        }
+      ],
+      "verdict": "pass",
+      "lifecycle": {
+        "install": 0,
+        "details": 0,
+        "uninstall": 0
+      }
+    },
     {
       "id": "hermes-blind",
       "version": "0.4.1",
@@ -1101,14 +1184,14 @@
     },
     {
       "id": "supersearch",
-      "version": "0.13.1",
+      "version": "0.13.2",
       "declared": [
         "skill"
       ],
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/supersearch",
-        "commit": "5c65b160843cc8695fae6d2c133eac3b18a52bf6",
+        "commit": "7a9020f6eba331268cc8d13053b62240bd6a91f3",
         "path": "."
       },
       "observed": {
@@ -1188,7 +1271,7 @@
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/.github",
-        "commit": "99af162a789ebb4adc2d000cbaf92181016b9eea",
+        "commit": "a0ee6de2f4e8fecee7127b195fe2dbd4541851c3",
         "path": "plugins/evidence-review"
       },
       "observed": {
@@ -1259,8 +1342,8 @@
     }
   ],
   "summary": {
-    "total": 15,
-    "pass": 15,
+    "total": 16,
+    "pass": 16,
     "fail": 0,
     "unresolved": 0
   },
@@ -1274,11 +1357,23 @@
       "status": 0
     },
     {
-      "command": "claude plugin marketplace add hermes-labs-ai/plugins@codex/catalog-verified-1213",
+      "command": "claude plugin marketplace add hermes-labs-ai/plugins@distribution/fidelis-stable-022",
       "status": 0
     },
     {
       "command": "claude plugin marketplace list --json",
+      "status": 0
+    },
+    {
+      "command": "claude plugin install fidelis@hermes-labs",
+      "status": 0
+    },
+    {
+      "command": "claude plugin details fidelis@hermes-labs",
+      "status": 0
+    },
+    {
+      "command": "claude plugin uninstall fidelis@hermes-labs",
       "status": 0
     },
     {
