@@ -130,6 +130,16 @@ commands from your Fidelis 0.3.0 Python environment.
 | Codex | `fidelis mcp install --client codex` |
 | GitHub Copilot CLI | `fidelis mcp install --client copilot` |
 
+For read-only Fidelis access in Codex, add this line inside the
+`[mcp_servers.fidelis]` table in `~/.codex/config.toml`, then restart Codex.
+
+```toml
+enabled_tools = ["fidelis_get", "fidelis_health", "fidelis_recall", "fidelis_recent"]
+```
+
+Check `/mcp` for those four tools. See the
+[Codex MCP settings](https://learn.chatgpt.com/docs/extend/mcp?surface=cli#other-configuration-options).
+
 For [Factory Droid](https://docs.factory.com/harness/mcp), run:
 
 ```bash
