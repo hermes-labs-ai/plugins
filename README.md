@@ -43,6 +43,26 @@ claude plugin install evidence-review@anthropic-plugin-directory
 claude plugin install supersearch-coverage-review@anthropic-plugin-directory
 ```
 
+For local checks, pick one command from the table. The plugin teaches Claude
+how to use the tool. Your project still needs the underlying CLI or the
+runner described in the skill.
+
+| Task | Claude Code terminal command |
+|---|---|
+| Find conflicting instructions in a prompt | `claude plugin install rule-audit@anthropic-plugin-directory` |
+| Check CSV files before a batch job | `claude plugin install csv-quality-gate@anthropic-plugin-directory` |
+| Compare spec items with mentions in a repository | `claude plugin install intent-verify@anthropic-plugin-directory` |
+| Run Python lint, type and test checks | `claude plugin install quick-gate-python@anthropic-plugin-directory` |
+| Run JavaScript or TypeScript project checks | `claude plugin install quick-gate-js@anthropic-plugin-directory` |
+
+The Quick Gate JS skill describes 0.4.0 as a candidate. The
+[0.4.0 CLI is published](https://www.npmjs.com/package/quick-gate/v/0.4.0).
+Use `npx --no-install quick-gate --version` to check a project install.
+
+For session recovery, the Hermes Labs marketplace below provides
+[Hermes Blind 0.4.1](https://github.com/hermes-labs-ai/hermes-blind/tree/v0.4.1/claude-plugin).
+The Anthropic directory listed 0.3.2 on December 14, 2026.
+
 For the Hermes Labs marketplace, run these commands inside Claude Code.
 
 ```text
