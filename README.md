@@ -102,6 +102,12 @@ copilot plugin install hermes-blind@hermes-labs-copilot
 
 ### Evidence Review in VS Code
 
+Install the Evidence Review extension from the
+[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=hermes-labs-ai.evidence-review) for VS Code or
+[Open VSX](https://open-vsx.org/extension/hermes-labs-ai/evidence-review) for VSCodium.
+In the command palette, open **MCP: List Servers** and start **evidence-review**.
+Use the [sample and expected result](https://hermes-labs.ai/services#evidence-review-mcp) for your first tool call.
+
 [Install Evidence Review for Copilot in VS Code](https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall&source=hermes-labs-ai%2Fplugins&plugin=evidence-review&harness=copilot)
 in a local desktop window with [agent plugins enabled](https://code.visualstudio.com/docs/agent-customization/agent-plugins#share-and-install-plugins-with-deep-links).
 Review the marketplace source and select **Install**. You can also add
