@@ -215,13 +215,13 @@
     {
       "id": "little-canary",
       "description": "Screens submitted prompts in Claude Code through a separately installed local Little Canary service.",
-      "version": "0.5.1",
+      "version": "0.6.0",
       "category": "security",
       "repository": "https://github.com/hermes-labs-ai/little-canary",
       "source": {
         "path": "plugins/claude-code",
-        "ref": "v0.5.1",
-        "commit": "5587b5565e90057785c3f30a03f58337cfeadee6"
+        "ref": "v0.6.0",
+        "commit": "27b18d8453f4f169c31c4cee7a4342b2ec506d3a"
       },
       "targets": [
         "claude"

@@ -234,6 +234,34 @@ LintLang plugin when its version advances:
 codex plugin marketplace upgrade hermes-labs
 ```
 
+### Screen prompts in Claude Code with Little Canary
+
+Follow the [Little Canary 0.6.0 service setup](https://github.com/hermes-labs-ai/little-canary/tree/v0.6.0/plugins/claude-code#set-up)
+through `little-canary serve --mode advisory` and leave the service running.
+The hook sends the submitted prompt to the local service. In advisory mode,
+a flagged prompt continues with a warning. Tool calls and results are outside
+the hook's coverage.
+
+Choose one marketplace source. This catalog and the product repository both
+use the name `hermes-labs`. If you use the product repository, follow its guide
+instead. If you already added this catalog, skip the first command.
+
+```bash
+claude plugin marketplace add hermes-labs-ai/plugins
+claude plugin install little-canary@hermes-labs
+```
+
+To update an existing installation from this catalog, run these commands instead.
+
+```bash
+claude plugin marketplace update hermes-labs
+claude plugin update little-canary@hermes-labs
+```
+
+Restart Claude Code. Look for `little-canary@hermes-labs` in `claude plugin list`
+and `UserPromptSubmit` in `/hooks`. These checks show registration. They do
+not confirm that the service evaluated a prompt.
+
 ### Migrating an existing Copilot marketplace
 
 Run `copilot plugin list` and record the plugins installed from
@@ -249,7 +277,7 @@ Reinstall the recorded entries that appear in the catalog using `copilot plugin 
 PLUGIN@hermes-labs-copilot`. Replace the historical `claude-trash-guard` name
 with `agent-trash-guard`, which supplies the native Copilot hook. LintLang and
 Agent Signage also resolve to native Copilot packages in this catalog. For Little
-Canary, use the [Claude Code hook](https://github.com/hermes-labs-ai/little-canary/tree/v0.5.1/plugins/claude-code)
+Canary, use the [Claude Code hook](#screen-prompts-in-claude-code-with-little-canary)
 with the separately installed local service.
 
 GitHub documents the [marketplace registration and removal commands](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing).
