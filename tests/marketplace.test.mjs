@@ -85,6 +85,22 @@ test('LintLang host manifests install the same scanner release and document the 
   assert.ok(guide.includes(`https://pypi.org/project/lintlang/${shared.version}/`));
 });
 
+test('Little Canary links to its Claude hook release and keeps a separate Skillshare source', () => {
+  const entry = claude.plugins.find(plugin => plugin.name === 'little-canary');
+  assert.equal(entry.source.path, 'plugins/claude-code');
+  assert.equal(entry.source.ref, `v${entry.version}`);
+  for (const host of [codex, copilot]) {
+    assert.equal(host.plugins.some(plugin => plugin.name === entry.name), false);
+  }
+  const guide = readFileSync(resolve(root, 'README.md'), 'utf8');
+  const release = `https://github.com/hermes-labs-ai/little-canary/tree/${entry.source.ref}/${entry.source.path}`;
+  assert.ok(guide.includes(`${release}#set-up`));
+  assert.ok(guide.includes(`claude plugin install ${entry.name}@${claude.name}`));
+  assert.ok(guide.includes(`claude plugin update ${entry.name}@${claude.name}`));
+  const skill = readJson('skillshare-hub.json').skills.find(plugin => plugin.name === entry.name);
+  assert.ok(guide.includes(`skillshare install -p --yes -T high ${skill.source}`));
+});
+
 test('Agent Signage selects the native Copilot hook without moving its Claude bundle', () => {
   const claudeSignage = claude.plugins.find((plugin) => plugin.name === 'agent-signage');
   const copilotSignage = copilot.plugins.find((plugin) => plugin.name === 'agent-signage');
