@@ -36,7 +36,7 @@
     },
     {
       "name": "lintlang",
-      "description": "Runs the released LintLang CLI on demand as a portable audit skill, with a separate automatic post-edit hook for Claude Code.",
+      "description": "Lint agent instructions such as AGENTS.md and CLAUDE.md, system prompts and tool descriptions. Runs the local LintLang CLI on demand as a skill, with a separate automatic post-edit hook for Claude Code.",
       "version": "0.10.0",
       "category": "development",
       "source": {
