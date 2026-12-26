@@ -48,6 +48,10 @@ To try LintLang, paste the [sample report](https://github.com/hermes-labs-ai/lin
 and ask why B passes. The joint check records the conflict once under A.
 Use redacted reports only.
 
+[Replay two recorded SuperSearch runs](https://hermes-labs-ai.github.io/supersearch/START.html)
+in your browser. Which source timed out when the same query returned nine
+URLs instead of twelve? No plugin or API key is required.
+
 For local checks, pick one command from the table. The plugin teaches Claude
 how to use the tool. Your project still needs the underlying CLI or the
 runner described in the skill.
@@ -68,6 +72,10 @@ For session recovery, the Hermes Labs marketplace below provides
 [Hermes Blind 0.4.1](https://github.com/hermes-labs-ai/hermes-blind/tree/v0.4.1/claude-plugin).
 The Anthropic directory listed 0.3.2 on December 14, 2026.
 
+Try the [Hermes Blind CLI demo](https://github.com/hermes-labs-ai/hermes-blind#quickstart)
+before opening a real session log. Recover the original request and check
+which requirement a clean install leaves untested.
+
 For the Hermes Labs marketplace, run these commands inside Claude Code.
 
 ```text
@@ -81,6 +89,10 @@ Codex:
 codex plugin marketplace add hermes-labs-ai/plugins
 codex plugin add hermes-blind@hermes-labs
 ```
+
+For project skills, [try six skills from Agent Skill Exchange](https://github.com/hermes-labs-ai/.github/tree/main/examples/six-skills)
+in a new Codex project. This separate installer verifies ten files and
+offers an optional discovery check on macOS.
 
 Hermes Gate is available through this marketplace as a listed, unverified
 Codex plugin. Its marketplace entry installs the pinned portable bundle; it
