@@ -124,6 +124,23 @@ test('Fidelis installs the same stable plugin and documents its host-specific co
   }
 });
 
+test('the install guide routes other clients first and matches the editions in this catalog', () => {
+  const guide = readFileSync(resolve(root, 'README.md'), 'utf8');
+  const install = guide.slice(guide.indexOf('\n## Install\n'), guide.indexOf('\n### Evidence Review in VS Code\n'));
+  const firstCommand = install.indexOf('```');
+  for (const route of ['#qwen-code-extension', '#gemini-cli-extension', '/tree/main/plugins/evidence-review-antigravity']) {
+    const position = install.indexOf(`https://github.com/hermes-labs-ai/.github${route}`);
+    assert.ok(position > 0 && position < firstCommand, route);
+  }
+  const listed = (id) => claude.plugins.find(({ name }) => name === id);
+  const blind = listed('hermes-blind');
+  const row = install.split('\n').find((line) => line.startsWith('| `hermes-blind@hermes-labs` |'));
+  assert.ok(row.includes(`[${blind.version}](${blind.source.url.replace(/\.git$/, '')}/tree/${blind.source.ref}/${blind.source.path})`));
+  assert.ok(install.includes(`one \`hermes-blind\` entry at ${blind.version}`));
+  assert.equal(listed('csv-quality-gate'), undefined);
+  assert.match(install, new RegExp(`Quick Gate\\s+JS ${listed('quick-gate-js').version.replaceAll('.', '\\.')}, while`));
+});
+
 test('all three generated Evidence Review catalogs select the Droid-compatible source', () => {
   const plugin = catalog.plugins.find(({ id }) => id === 'evidence-review');
   assert.deepEqual(plugin.capabilities, ['mcp']);

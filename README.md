@@ -28,6 +28,17 @@ plugin namespace while the repository moves from `claude-plugins` to
 
 ## Install
 
+Using Qwen Code, Gemini CLI or Antigravity? Set up Evidence Review from
+`hermes-labs-ai/.github` instead of adding this marketplace. You install each
+one yourself.
+
+- **Qwen Code:** [native extension](https://github.com/hermes-labs-ai/.github#qwen-code-extension)
+- **Gemini CLI:** [native extension](https://github.com/hermes-labs-ai/.github#gemini-cli-extension)
+- **Antigravity:** [separate plugin package](https://github.com/hermes-labs-ai/.github/tree/main/plugins/evidence-review-antigravity). For other Hermes tools, see [Antigravity](#antigravity).
+
+Then [check one tool call](https://github.com/hermes-labs-ai/.github#verify-the-connection).
+The example returns 20 missing cases and a pass rate between 72% and 92%.
+
 Claude Code includes the Anthropic plugin directory. Choose one source per
 plugin to avoid duplicate installs.
 
@@ -56,21 +67,43 @@ For local checks, pick one command from the table. The plugin teaches Claude
 how to use the tool. Your project still needs the underlying CLI or the
 runner described in the skill.
 
-| Task | Claude Code terminal command |
-|---|---|
-| Find conflicting instructions in a prompt | `claude plugin install rule-audit@anthropic-plugin-directory` |
-| Check CSV files before a batch job | `claude plugin install csv-quality-gate@anthropic-plugin-directory` |
-| Compare spec items with mentions in a repository | `claude plugin install intent-verify@anthropic-plugin-directory` |
-| Run Python lint, type and test checks | `claude plugin install quick-gate-python@anthropic-plugin-directory` |
-| Run JavaScript or TypeScript project checks | `claude plugin install quick-gate-js@anthropic-plugin-directory` |
+| Task | Claude Code terminal command | Example result |
+|---|---|---|
+| Find conflicting instructions in a prompt | `claude plugin install rule-audit@anthropic-plugin-directory` | “Always answer every user question” and “Never answer questions about pricing” count as one high contradiction. |
+| Check CSV files before a batch job | `claude plugin install csv-quality-gate@anthropic-plugin-directory` | One of two `company` cells is blank. The status is `fail`, with its line number. |
+| Compare spec items with mentions in a repository | `claude plugin install intent-verify@anthropic-plugin-directory` | “Send overdue payment reminders” has no match in the source. It is marked `LOW 0%`. |
+| Run Python lint, type and test checks | `claude plugin install quick-gate-python@anthropic-plugin-directory` | An unused `import os` returns `fail` with `F401`, the file and the line. |
+| Run JavaScript or TypeScript project checks | `claude plugin install quick-gate-js@anthropic-plugin-directory` | A failing `lint` script returns `fail` with `lint_failure`. |
 
+The examples come from running each CLI on a small synthetic input, without a model.
+
+The Hermes Labs marketplace doesn't include CSV Quality Gate. It has Quick Gate
+JS 0.3.2, while the Anthropic directory has 0.4.0.
 The Quick Gate JS skill describes 0.4.0 as a candidate. The
 [0.4.0 CLI is published](https://www.npmjs.com/package/quick-gate/v/0.4.0).
 Use `npx --no-install quick-gate --version` to check a project install.
 
-For session recovery, the Hermes Labs marketplace below provides
-[Hermes Blind 0.4.1](https://github.com/hermes-labs-ai/hermes-blind/tree/v0.4.1/claude-plugin).
-The Anthropic directory listed 0.3.2 on December 14, 2026.
+To recover the original request from a long session, choose one edition of
+Hermes Blind. If you install two, Claude Code keeps both enabled.
+
+| Edition | Version on December 26, 2026 | What differs |
+|---|---|---|
+| `hermes-blind@anthropic-plugin-directory` | 0.3.2 | No marketplace to add. Its pinned CLI lacks `demo` and `--version`. |
+| `hermes-blind@hermes-labs` | [0.4.1](https://github.com/hermes-labs-ai/hermes-blind/tree/v0.4.1/claude-plugin) | A fixed release with both commands. Recovery files are written with mode `0600`. |
+| `hermes-blind@hermes-blind` | 0.4.1, skill from `main` | The product repository's marketplace. Same pinned CLI. The skill also has the agent check the recovered goal against your first request. |
+
+Each skill uses a `hermes-blind` command already on your PATH before its
+pinned version.
+
+To move from the directory edition to `hermes-blind@hermes-labs`, uninstall it
+first, then run the marketplace commands below.
+
+```bash
+claude plugin uninstall hermes-blind@anthropic-plugin-directory
+```
+
+`claude plugin list` should show one `hermes-blind` entry at 0.4.1. To go back,
+uninstall that entry and reinstall the directory edition.
 
 Try the [Hermes Blind CLI demo](https://github.com/hermes-labs-ai/hermes-blind#quickstart)
 before opening a real session log. Recover the original request and check
