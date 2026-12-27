@@ -122,6 +122,12 @@ test('Fidelis installs the same stable plugin and documents its host-specific co
     assert.ok(guide.includes(`${command} fidelis@${market.name}`));
     assert.ok(guide.includes(`/tree/${entry.source.ref}/claude-plugin`));
   }
+  assert.match(plugin.description, /fidelis_store and fidelis_correct write/);
+  const start = guide.indexOf('\n### Recall a decision with Fidelis\n');
+  const notice = guide.slice(start, guide.indexOf(`claude plugin install fidelis@${claude.name}`, start));
+  for (const disclosed of ['fidelis_store', 'fidelis_correct', 'fidelis_orient', '#upgrade-and-rollback']) {
+    assert.ok(notice.includes(disclosed), `say ${disclosed} before the install commands`);
+  }
 });
 
 test('the install guide routes other clients first and matches the editions in this catalog', () => {

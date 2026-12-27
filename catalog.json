@@ -43,14 +43,14 @@
   "plugins": [
     {
       "id": "fidelis",
-      "description": "Recall prior decisions from a local Fidelis service with four read-only MCP tools and a memory workflow skill. Requires uvx and a running service. The skill also describes separate HTTP writes.",
-      "version": "0.2.2",
+      "description": "Local agent memory with a memory workflow skill. Six MCP tools: fidelis_recall, fidelis_get, fidelis_recent and fidelis_health read; fidelis_store and fidelis_correct write. Requires uvx and a running Fidelis 0.3.0 service.",
+      "version": "0.3.0",
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/fidelis",
       "source": {
         "path": "claude-plugin",
-        "ref": "v0.2.2",
-        "commit": "fec272d4cd163fc722cb0545d505bd5d7895edf5"
+        "ref": "v0.3.0",
+        "commit": "c0f5780e1eefcb1883f98095a75cf6fef88a4533"
       },
       "targets": [
         "claude",

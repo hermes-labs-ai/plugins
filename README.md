@@ -164,16 +164,55 @@ cases out of 25 planned. The possible pass rate across all 25 cases is 72–92%.
 
 ### Recall a decision with Fidelis
 
-#### Connect the Fidelis 0.3.0 release
+The `fidelis` marketplace plugin connects the
+[Fidelis 0.3.0 release](https://github.com/hermes-labs-ai/fidelis/tree/v0.3.0/claude-plugin)
+with six MCP tools and a memory workflow skill. It needs `uvx` and a running
+local Fidelis 0.3.0 service.
 
-For an existing store, follow the [upgrade and rollback guide](https://github.com/hermes-labs-ai/fidelis/blob/v0.3.0/docs/releases/0.3.0.md#upgrade-and-rollback) before starting 0.3.0 against your data.
-For a fresh store, [start a local Fidelis 0.3.0 service](https://github.com/hermes-labs-ai/fidelis/tree/v0.3.0#set-up-a-persistent-installation).
-Disable the old plugin or remove the old manual MCP entry before adding the 0.3.0 connection in the same client.
-The 0.3.0 bridge exposes `fidelis_store` and `fidelis_correct` for writes.
-Review your client's tool permissions before connecting a store you want to keep read-only.
+#### Before you install or update
 
-Put `uvx` on your PATH for Claude Code and Droid. Run the Codex and Copilot
-commands from your Fidelis 0.3.0 Python environment.
+- **Existing store:** follow the [upgrade and rollback guide](https://github.com/hermes-labs-ai/fidelis/blob/v0.3.0/docs/releases/0.3.0.md#upgrade-and-rollback)
+  before starting 0.3.0 against your data. For a fresh store,
+  [start a local Fidelis 0.3.0 service](https://github.com/hermes-labs-ai/fidelis/tree/v0.3.0#set-up-a-persistent-installation).
+- **Write access:** `fidelis_recall`, `fidelis_get`, `fidelis_recent` and
+  `fidelis_health` read. `fidelis_store` and `fidelis_correct` write. Review your
+  client's tool permissions before connecting a store you want to keep read-only.
+- **Updating from the 0.2.2 plugin:** its four read-only tools are replaced by
+  this set, including the two that write. `fidelis_query` is now `fidelis_recall`
+  and `fidelis_orient` is gone. Upgrade the local service to 0.3.0 as well.
+- **One connection:** do not also register the Fidelis MCP server by hand in the
+  same client. Remove an existing manual entry first.
+
+#### Install the plugin
+
+Check that `uvx` is on your PATH. Add the Hermes Labs marketplace for your host
+as shown above, then install Fidelis once.
+
+| Host | Terminal command |
+|---|---|
+| Claude Code | `claude plugin install fidelis@hermes-labs` |
+| Codex | `codex plugin add fidelis@hermes-labs` |
+| GitHub Copilot CLI | `copilot plugin install fidelis@hermes-labs-copilot` |
+
+Restart the client and ask it to call `fidelis_health`. If the service is
+unreachable, check the service and its port before interpreting any recall.
+When the store has notes, use `fidelis_recall` to find a passage you know it
+contains, and check the result against the original wording and record ID.
+Use `fidelis_get` to fetch a record by ID and `fidelis_recent` to browse recent records.
+[0.3.0 tool reference](https://github.com/hermes-labs-ai/fidelis/blob/v0.3.0/docs/full-reference.md#mcp-contracts).
+
+Recalled text enters the model context and may leave your machine. Use only
+notes you can share with the configured model provider.
+
+If you use a custom port, set `FIDELIS_PORT` to the same value for the service
+and the client.
+
+#### Register the server by hand instead
+
+Use this route in place of the plugin, not alongside it. Put `uvx` on your PATH
+for Claude Code and Droid. Run the Codex and Copilot commands from your Fidelis
+0.3.0 Python environment. After registering, restart the client and check the
+connection with `fidelis_health` as above.
 
 | Host | Terminal command |
 |---|---|
@@ -181,8 +220,8 @@ commands from your Fidelis 0.3.0 Python environment.
 | Codex | `fidelis mcp install --client codex` |
 | GitHub Copilot CLI | `fidelis mcp install --client copilot` |
 
-For read-only Fidelis access in Codex, add this line inside the
-`[mcp_servers.fidelis]` table in `~/.codex/config.toml`, then restart Codex.
+For read-only access through a manual Codex registration, add this line inside
+the `[mcp_servers.fidelis]` table in `~/.codex/config.toml`, then restart Codex.
 
 ```toml
 enabled_tools = ["fidelis_get", "fidelis_health", "fidelis_recall", "fidelis_recent"]
@@ -197,40 +236,9 @@ For [Factory Droid](https://docs.factory.com/harness/mcp), run:
 droid mcp add fidelis "uvx --from fidelis-memory==0.3.0 fidelis mcp serve" --type stdio
 ```
 
-If you use a custom port, set `FIDELIS_PORT` on the client connection to the
-same port as the service. For Droid, add `--env FIDELIS_PORT=PORT` with your
-numeric port. Restart the client, call `fidelis_health`, then use `fidelis_recall`
-to find a passage you can share with the configured model provider. Check the
-result against the original wording and record ID.
+For a custom port with Droid, add `--env FIDELIS_PORT=PORT` with your numeric port.
 
-Use `fidelis_get` to fetch a record by ID and `fidelis_recent` to browse recent records.
-[0.3.0 tool reference](https://github.com/hermes-labs-ai/fidelis/blob/v0.3.0/docs/full-reference.md#mcp-contracts).
-
-#### Use the Fidelis 0.2.2 marketplace plugin
-
-If you already run [Fidelis 0.2.2 locally](https://github.com/hermes-labs-ai/fidelis/tree/v0.2.2/claude-plugin),
-check that `uvx` is on your PATH. Add the Hermes Labs marketplace for your host
-as shown above, then install Fidelis once. Skip this step if you already
-connected the same MCP server manually.
-
-| Host | Terminal command |
-|---|---|
-| Claude Code | `claude plugin install fidelis@hermes-labs` |
-| Codex | `codex plugin add fidelis@hermes-labs` |
-| GitHub Copilot CLI | `copilot plugin install fidelis@hermes-labs-copilot` |
-
-Recalled text enters the model context and may leave your machine. Use only
-notes you can share with the configured model provider.
-
-Restart the client and ask it to call `fidelis_health`. If the service is
-unreachable, check the service and its port before interpreting any recall.
-When the store has notes, ask `fidelis_query` for a phrase you know it contains.
-
-The four MCP tools are read-only. The [workflow skill](https://github.com/hermes-labs-ai/fidelis/blob/v0.2.2/claude-plugin/skills/fidelis-memory/SKILL.md)
-also describes separate HTTP writes to a plaintext store. For recall alone,
-keep shell writes disabled and ask the agent to use only the MCP tools.
-
-##### Factory Droid
+##### Factory Droid plugin
 
 Check `droid mcp list` first. If Fidelis is already connected, skip this setup.
 Droid 1.33.0 reads the Claude catalog and uses the repository name as
@@ -251,7 +259,7 @@ droid plugin install fidelis@plugins
 droid mcp list
 ```
 
-Look for `fidelis` with four tools. The first launch can take time while
+Look for `fidelis` with six tools. The first launch can take time while
 `uvx` prepares the environment. If the status is still `connecting`, check
 again. The plugin includes the connection, so avoid adding a second server.
 
