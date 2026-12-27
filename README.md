@@ -187,6 +187,12 @@ local Fidelis 0.3.0 service.
   [start a local Fidelis 0.3.0 service](https://github.com/hermes-labs-ai/fidelis/tree/v0.3.0#set-up-a-persistent-installation).
 - **One connection:** do not also register the Fidelis MCP server by hand in the
   same client. Remove an existing manual entry first.
+- **Custom port:** Claude Code passes `FIDELIS_PORT` from its environment to the
+  plugin, so set the same value for the service and Claude Code. Codex CLI
+  0.179.0 does not pass it, and the bridge then uses port 19420. In Codex, use
+  [manual registration](#register-the-server-by-hand-instead) with the port set,
+  and remove the plugin if it is installed. We have not checked GitHub Copilot
+  CLI, so use manual registration there too.
 
 #### Install the plugin
 
@@ -199,6 +205,14 @@ as shown above, then install Fidelis once.
 | Codex | `codex plugin add fidelis@hermes-labs` |
 | GitHub Copilot CLI | `copilot plugin install fidelis@hermes-labs-copilot` |
 
+To update an installed plugin in Claude Code, run both commands. Refreshing the
+marketplace alone leaves the old version installed.
+
+```bash
+claude plugin marketplace update hermes-labs
+claude plugin update fidelis@hermes-labs
+```
+
 Restart the client and ask it to call `fidelis_health`. If the service is
 unreachable, check the service and its port before interpreting any recall.
 When the store has notes, use `fidelis_recall` to find a passage you know it
@@ -208,9 +222,6 @@ Use `fidelis_get` to fetch a record by ID and `fidelis_recent` to browse recent 
 
 Recalled text enters the model context and may leave your machine. Use only
 notes you can share with the configured model provider.
-
-If you use a custom port, set `FIDELIS_PORT` to the same value for the service
-and the client.
 
 #### Register the server by hand instead
 
@@ -224,6 +235,15 @@ connection with `fidelis_health` as above.
 | Claude Code | `claude mcp add --scope user --transport stdio fidelis -- uvx --from fidelis-memory==0.3.0 fidelis mcp serve` |
 | Codex | `fidelis mcp install --client codex` |
 | GitHub Copilot CLI | `fidelis mcp install --client copilot` |
+
+If you use a custom port, set `FIDELIS_PORT` on the client connection to the
+same port as the service. For Codex, add this to `~/.codex/config.toml` after
+registering, with your port number:
+
+```toml
+[mcp_servers.fidelis.env]
+FIDELIS_PORT = "PORT"
+```
 
 For read-only access through a manual Codex registration, add this line inside
 the `[mcp_servers.fidelis]` table in `~/.codex/config.toml`, then restart Codex.
