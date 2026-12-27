@@ -164,6 +164,12 @@ cases out of 25 planned. The possible pass rate across all 25 cases is 72–92%.
 
 ### Recall a decision with Fidelis
 
+**Updating from the 0.2.2 plugin gives your agent two tools that write:**
+`fidelis_store` and `fidelis_correct`. Codex updates an installed plugin when its
+version advances, so refreshing the marketplace can add them without a
+reinstall. Review your client's tool permissions before you update if you want
+the store kept read-only.
+
 The `fidelis` marketplace plugin connects the
 [Fidelis 0.3.0 release](https://github.com/hermes-labs-ai/fidelis/tree/v0.3.0/claude-plugin)
 with six MCP tools and a memory workflow skill. It needs `uvx` and a running
@@ -171,15 +177,14 @@ local Fidelis 0.3.0 service.
 
 #### Before you install or update
 
+- **Write access:** `fidelis_store` and `fidelis_correct` write.
+  `fidelis_recall`, `fidelis_get`, `fidelis_recent` and `fidelis_health` read.
+- **Changed tools:** the four read-only 0.2.2 tools are replaced by this set.
+  Use `fidelis_recall` in place of `fidelis_query`. `fidelis_orient` is gone.
 - **Existing store:** follow the [upgrade and rollback guide](https://github.com/hermes-labs-ai/fidelis/blob/v0.3.0/docs/releases/0.3.0.md#upgrade-and-rollback)
-  before starting 0.3.0 against your data. For a fresh store,
+  before starting 0.3.0 against your data, and upgrade the local service to
+  0.3.0. For a fresh store,
   [start a local Fidelis 0.3.0 service](https://github.com/hermes-labs-ai/fidelis/tree/v0.3.0#set-up-a-persistent-installation).
-- **Write access:** `fidelis_recall`, `fidelis_get`, `fidelis_recent` and
-  `fidelis_health` read. `fidelis_store` and `fidelis_correct` write. Review your
-  client's tool permissions before connecting a store you want to keep read-only.
-- **Updating from the 0.2.2 plugin:** its four read-only tools are replaced by
-  this set, including the two that write. `fidelis_query` is now `fidelis_recall`
-  and `fidelis_orient` is gone. Upgrade the local service to 0.3.0 as well.
 - **One connection:** do not also register the Fidelis MCP server by hand in the
   same client. Remove an existing manual entry first.
 
