@@ -26,7 +26,7 @@ test('migration preserves the two installed marketplace namespaces', () => {
 });
 
 test('the complete host inventories are mapped once per host in catalog.json', () => {
-  assert.equal(catalog.plugins.length, 20);
+  assert.equal(catalog.plugins.length, 21);
   for (const host of ['claude', 'codex', 'copilot']) {
     const entries = catalog.plugins.filter((plugin) => plugin.targets.includes(host));
     assert.equal(new Set(entries.map((plugin) => plugin.id)).size, entries.length);
@@ -109,19 +109,45 @@ test('Agent Signage selects the native Copilot hook without moving its Claude bu
   assert.equal(copilotSignage.version, '0.2.1');
 });
 
-test('Fidelis installs the same stable plugin and documents its host-specific commands', () => {
-  const plugin = catalog.plugins.find(({ id }) => id === 'fidelis');
-  assert.deepEqual(plugin.capabilities, ['skill', 'mcp']);
-  assert.match(plugin.version, /^\d+\.\d+\.\d+$/);
+test('Fidelis writes only in Claude Code; Codex and Copilot stay on the read-only release', () => {
+  const pins = {
+    claude: ['0.3.0', 'c0f5780e1eefcb1883f98095a75cf6fef88a4533'],
+    codex: ['0.2.2', 'fec272d4cd163fc722cb0545d505bd5d7895edf5'],
+    copilot: ['0.2.2', 'fec272d4cd163fc722cb0545d505bd5d7895edf5'],
+  };
   const guide = readFileSync(resolve(root, 'README.md'), 'utf8');
-  for (const [market, command] of [[claude, 'claude plugin install'], [codex, 'codex plugin add'], [copilot, 'copilot plugin install']]) {
-    const entry = market.plugins.find(({ name }) => name === plugin.id);
+  for (const [host, market, command] of [['claude', claude, 'claude plugin install'], ['codex', codex, 'codex plugin add'], ['copilot', copilot, 'copilot plugin install']]) {
+    const entry = market.plugins.find(({ name }) => name === 'fidelis');
+    assert.deepEqual([entry.version, entry.source.sha], pins[host], host);
     assert.equal(entry.source.path, 'claude-plugin');
-    assert.equal(entry.source.ref, `v${plugin.version}`);
-    assert.equal(entry.source.sha, plugin.source.commit);
+    assert.equal(entry.source.ref, `v${entry.version}`);
     assert.ok(guide.includes(`${command} fidelis@${market.name}`));
     assert.ok(guide.includes(`/tree/${entry.source.ref}/claude-plugin`));
+    if (host !== 'claude') assert.match(entry.description, /four read-only MCP tools/);
   }
+});
+
+test('Fidelis states the Claude Code write permission before its install command', () => {
+  const { description } = claude.plugins.find(({ name }) => name === 'fidelis');
+  assert.match(description, /adds two tools that write/);
+  assert.match(description, /asks before each by default, but not if you allowed the whole Fidelis server or bypass permissions/);
+  const guide = readFileSync(resolve(root, 'README.md'), 'utf8');
+  const start = guide.indexOf('\n### Recall a decision with Fidelis\n');
+  const install = guide.indexOf('claude plugin install fidelis@hermes-labs');
+  assert.ok(start > 0 && install > start, 'the warning section comes first');
+  const notice = guide.slice(start, install).replace(/\s+/g, ' ');
+  for (const warning of [
+    'gives your agent two tools that write',
+    'asks before each of the two by default',
+    'does not ask if you allowed the whole Fidelis server (`mcp__plugin_fidelis_fidelis`) or bypass permissions',
+    'if you turned on auto-update for this marketplace',
+    '"mcp__plugin_fidelis_fidelis__fidelis_store"',
+    '"mcp__plugin_fidelis_fidelis__fidelis_correct"',
+    '`fidelis_store` writes to that store too',
+    'stores notes unencrypted on your machine',
+    'goes to your model provider',
+    '#upgrade-and-rollback',
+  ]) assert.ok(notice.includes(warning), `say before the install command: ${warning}`);
 });
 
 test('the install guide routes other clients first and matches the editions in this catalog', () => {
@@ -183,7 +209,7 @@ test('the historical Copilot feed is generated from the same catalog', () => {
       compatibility.plugins.map((plugin) => plugin.name),
       copilot.plugins.map((plugin) => plugin.name),
     );
-    assert.equal(compatibility.plugins[0].source.source, 'git-subdir');
+    assert.equal(compatibility.plugins.find(({ name }) => name === 'hermes-blind').source.source, 'git-subdir');
   } finally {
     rmSync(temporary, { recursive: true, force: true });
   }
