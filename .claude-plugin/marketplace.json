@@ -37,13 +37,13 @@
     {
       "name": "lintlang",
       "description": "Lint agent instructions such as AGENTS.md and CLAUDE.md, system prompts and tool descriptions. Runs the local LintLang CLI on demand as a skill, with a separate automatic post-edit hook for Claude Code.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "development",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/hermes-labs-ai/lintlang.git",
-        "ref": "v1.0.0",
-        "sha": "ae37a92399350e66dcc2110d6d97373264a1a151",
+        "ref": "v1.0.1",
+        "sha": "5bea0a6b6bdf3d51d8a20bc4d8b78c8e7706c888",
         "path": "integrations/claude-code"
       }
     },
