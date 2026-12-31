@@ -261,7 +261,7 @@ again. The plugin includes the connection, so avoid adding a second server.
 ### Updating the local LintLang plugin
 
 The following steps apply to `lintlang@hermes-labs` only.
-The Claude Code hook needs an installed LintLang 0.10.0 or newer. Check
+The Claude Code hook needs an installed LintLang 1.0.0 or newer. Check
 `lintlang --version` before updating the plugin. If you use the 0.9.3 VS Code
 extension, keep its Python environment on LintLang 0.9.1 until you update
 that extension.
@@ -343,13 +343,13 @@ only one host is needed, pass `--targets codex` or `--targets claude`.
 
 ```bash
 skillshare init -p --targets codex,claude
-skillshare install -p --yes -T high https://github.com/hermes-labs-ai/lintlang/tree/cdc8a88c1fb212a5384728ab0a2f5e4ca74107c9/skills/lintlang
+skillshare install -p --yes -T high https://github.com/hermes-labs-ai/lintlang/tree/ae37a92399350e66dcc2110d6d97373264a1a151/skills/lintlang
 skillshare install -p --yes -T high https://github.com/hermes-labs-ai/little-canary/tree/cdd4c1b672aa02c2db6487318b0bed620866558c/skills/little-canary
 skillshare sync -p
 ```
 
 The install URLs pin the hub's skill files by commit. The skills use the
-released [LintLang 0.10.0](https://pypi.org/project/lintlang/0.10.0/) and
+released [LintLang 1.0.0](https://pypi.org/project/lintlang/1.0.0/) and
 [Little Canary 0.5.1](https://pypi.org/project/little-canary/0.5.1/) CLIs. The
 first run may fetch these packages. The scan and replay run locally without
 model calls or API credentials.
