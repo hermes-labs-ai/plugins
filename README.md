@@ -86,14 +86,17 @@ Use `npx --no-install quick-gate --version` to check a project install.
 To recover the original request from a long session, choose one edition of
 Hermes Blind. If you install two, Claude Code keeps both enabled.
 
-| Edition | Version on December 26, 2026 | What differs |
+| Edition | Version | What differs |
 |---|---|---|
-| `hermes-blind@anthropic-plugin-directory` | 0.3.2 | No marketplace to add. Its pinned CLI lacks `demo` and `--version`. |
-| `hermes-blind@hermes-labs` | [0.4.1](https://github.com/hermes-labs-ai/hermes-blind/tree/v0.4.1/claude-plugin) | A fixed release with both commands. Recovery files are written with mode `0600`. |
-| `hermes-blind@hermes-blind` | 0.4.1, skill from `main` | The product repository's marketplace. Same pinned CLI. The skill also has the agent check the recovered goal against your first request. |
+| `hermes-blind@anthropic-plugin-directory` | 0.3.2 on December 26, 2026 | No marketplace to add. Its pinned CLI lacks `demo` and `--version`. |
+| `hermes-blind@hermes-labs` | [0.4.2](https://github.com/hermes-labs-ai/hermes-blind/tree/v0.4.2/claude-plugin) | A fixed release with both commands. Recovery files are written with mode `0600`. |
+| `hermes-blind@hermes-blind` | 0.4.2, skill from `main` | The product repository's marketplace. Same pinned CLI. |
 
 Each skill uses a `hermes-blind` command already on your PATH before its
-pinned version.
+pinned version. If a Codex log starts with workspace instructions, check
+`hermes-blind --version` and upgrade an older CLI with
+`python -m pip install --upgrade hermes-blind==0.4.2` in its virtual environment.
+Compare the recovered goal with the first request and later corrections.
 
 To move from the directory edition to `hermes-blind@hermes-labs`, uninstall it
 first, then run the marketplace commands below.
@@ -102,7 +105,7 @@ first, then run the marketplace commands below.
 claude plugin uninstall hermes-blind@anthropic-plugin-directory
 ```
 
-`claude plugin list` should show one `hermes-blind` entry at 0.4.1. To go back,
+`claude plugin list` should show one `hermes-blind` entry at 0.4.2. To go back,
 uninstall that entry and reinstall the directory edition.
 
 Try the [Hermes Blind CLI demo](https://github.com/hermes-labs-ai/hermes-blind#quickstart)
