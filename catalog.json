@@ -43,6 +43,30 @@
   "plugins": [
     {
       "id": "fidelis",
+      "description": "Local agent memory. Updating from 0.2.2 adds two tools that write notes: fidelis_store and fidelis_correct. Claude Code asks before each by default, but not if you allowed the whole Fidelis server or bypass permissions. Four other tools read. Requires uvx and a running Fidelis 0.3.0 service.",
+      "version": "0.3.0",
+      "category": "developer-tools",
+      "repository": "https://github.com/hermes-labs-ai/fidelis",
+      "source": {
+        "path": "claude-plugin",
+        "ref": "v0.3.0",
+        "commit": "c0f5780e1eefcb1883f98095a75cf6fef88a4533"
+      },
+      "targets": [
+        "claude"
+      ],
+      "capabilities": [
+        "skill",
+        "mcp"
+      ],
+      "compatibility": {
+        "claude": "listed-unverified",
+        "codex": "unsupported",
+        "copilot": "unsupported"
+      }
+    },
+    {
+      "id": "fidelis",
       "description": "Recall prior decisions from a local Fidelis service with four read-only MCP tools and a memory workflow skill. Requires uvx and a running service. The skill also describes separate HTTP writes.",
       "version": "0.2.2",
       "category": "developer-tools",
@@ -53,7 +77,6 @@
         "commit": "fec272d4cd163fc722cb0545d505bd5d7895edf5"
       },
       "targets": [
-        "claude",
         "codex",
         "copilot"
       ],
@@ -62,7 +85,7 @@
         "mcp"
       ],
       "compatibility": {
-        "claude": "listed-unverified",
+        "claude": "unsupported",
         "codex": "listed-unverified",
         "copilot": "listed-unverified"
       }

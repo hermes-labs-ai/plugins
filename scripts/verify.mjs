@@ -227,7 +227,8 @@ if (network) {
   }
 
   for (const plugin of catalog.plugins) {
-    const manifestName = plugin.targets.includes('claude')
+    // A `claude-plugin` root keeps the Claude manifest path on every host that installs it.
+    const manifestName = plugin.targets.includes('claude') || plugin.source.path === 'claude-plugin'
       ? '.claude-plugin/plugin.json'
       : 'plugin.json';
     const manifestPath = plugin.source.path === '.'
