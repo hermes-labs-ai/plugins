@@ -30,7 +30,7 @@
     {
       "name": "lintlang",
       "description": "Check agent instructions and tool definitions for structural problems before running an agent.",
-      "source": "https://github.com/hermes-labs-ai/lintlang/tree/ae37a92399350e66dcc2110d6d97373264a1a151/skills/lintlang",
+      "source": "https://github.com/hermes-labs-ai/lintlang/tree/5bea0a6b6bdf3d51d8a20bc4d8b78c8e7706c888/skills/lintlang",
       "tags": ["ai", "code-review", "workflow"]
     },
     {
@@ -95,13 +95,13 @@
     {
       "id": "lintlang",
       "description": "Lint agent instructions such as AGENTS.md and CLAUDE.md, system prompts and tool descriptions. Runs the local LintLang CLI on demand as a skill, with a separate automatic post-edit hook for Claude Code.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "development",
       "repository": "https://github.com/hermes-labs-ai/lintlang",
       "source": {
         "path": "integrations/claude-code",
-        "ref": "v1.0.0",
-        "commit": "ae37a92399350e66dcc2110d6d97373264a1a151"
+        "ref": "v1.0.1",
+        "commit": "5bea0a6b6bdf3d51d8a20bc4d8b78c8e7706c888"
       },
       "targets": [
         "claude",
@@ -119,14 +119,14 @@
     },
     {
       "id": "lintlang",
-      "description": "Audits named agent instructions and tool definitions on demand with the Copilot skill for the LintLang 1.0.0 scanner.",
+      "description": "Audits named agent instructions and tool definitions on demand with the Copilot skill for the LintLang 1.0.1 scanner.",
       "version": "0.1.0",
       "category": "development",
       "repository": "https://github.com/hermes-labs-ai/lintlang",
       "source": {
         "path": "integrations/copilot-cli",
-        "ref": "v1.0.0",
-        "commit": "ae37a92399350e66dcc2110d6d97373264a1a151"
+        "ref": "v1.0.1",
+        "commit": "5bea0a6b6bdf3d51d8a20bc4d8b78c8e7706c888"
       },
       "targets": [
         "copilot"

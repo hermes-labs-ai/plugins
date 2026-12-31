@@ -343,13 +343,13 @@ only one host is needed, pass `--targets codex` or `--targets claude`.
 
 ```bash
 skillshare init -p --targets codex,claude
-skillshare install -p --yes -T high https://github.com/hermes-labs-ai/lintlang/tree/ae37a92399350e66dcc2110d6d97373264a1a151/skills/lintlang
+skillshare install -p --yes -T high https://github.com/hermes-labs-ai/lintlang/tree/5bea0a6b6bdf3d51d8a20bc4d8b78c8e7706c888/skills/lintlang
 skillshare install -p --yes -T high https://github.com/hermes-labs-ai/little-canary/tree/cdd4c1b672aa02c2db6487318b0bed620866558c/skills/little-canary
 skillshare sync -p
 ```
 
 The install URLs pin the hub's skill files by commit. The skills use the
-released [LintLang 1.0.0](https://pypi.org/project/lintlang/1.0.0/) and
+released [LintLang 1.0.1](https://pypi.org/project/lintlang/1.0.1/) and
 [Little Canary 0.5.1](https://pypi.org/project/little-canary/0.5.1/) CLIs. The
 first run may fetch these packages. The scan and replay run locally without
 model calls or API credentials.

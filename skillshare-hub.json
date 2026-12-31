@@ -4,7 +4,7 @@
     {
       "name": "lintlang",
       "description": "Check agent instructions and tool definitions for structural problems before running an agent.",
-      "source": "https://github.com/hermes-labs-ai/lintlang/tree/ae37a92399350e66dcc2110d6d97373264a1a151/skills/lintlang",
+      "source": "https://github.com/hermes-labs-ai/lintlang/tree/5bea0a6b6bdf3d51d8a20bc4d8b78c8e7706c888/skills/lintlang",
       "tags": [
         "ai",
         "code-review",
