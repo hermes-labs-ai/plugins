@@ -69,14 +69,14 @@
     },
     {
       "id": "hermes-blind",
-      "description": "Local recovery anchors for Claude Code and Codex sessions, plus evidence-gated evaluation prompts.",
-      "version": "0.4.1",
+      "description": "Recover the first user request from local Codex and Claude Code session logs and build prompts for evidence-based evaluation.",
+      "version": "0.4.2",
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/hermes-blind",
       "source": {
         "path": "claude-plugin",
-        "ref": "v0.4.1",
-        "commit": "f5225c9d4645e6d51ae90d54667fcaf04646ada6"
+        "ref": "v0.4.2",
+        "commit": "56b39962666973a151d4c1710b7f4fb3feb4fa5c"
       },
       "targets": [
         "claude",
