@@ -139,14 +139,14 @@
     {
       "id": "langstate",
       "description": "Check a handoff note or compaction summary against the original text before a new session relies on it. LangState finds chosen phrases that went missing; your agent compares the meaning. Needs the original text and uv or Python 3.10+. Cannot prevent or undo compaction.",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/langstate",
       "homepage": "https://hermes-labs.ai/langstate",
       "source": {
         "path": "claude-plugin",
         "ref": "main",
-        "commit": "ed460aca65ac8f1ac87fe348596a973cd73ba23e"
+        "commit": "f4cf9806444198a64172cdf6fed779c3ffcbda25"
       },
       "targets": [
         "claude",
