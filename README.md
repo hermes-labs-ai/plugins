@@ -254,7 +254,7 @@ keep every phrase and still say the opposite. The check cannot prevent or undo
 compaction, and it needs the original text.
 
 The skill uses [uv](https://docs.astral.sh/uv/), or Python 3.10 or later, to
-install [LangState 0.2.6](https://pypi.org/project/langstate/0.2.6/) from PyPI on
+install [LangState 0.2.7](https://pypi.org/project/langstate/0.2.7/) from PyPI on
 the first run. The lookup runs locally and calls no extra model. Your agent reads
 both texts, so they go to your model provider.
 

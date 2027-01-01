@@ -7,8 +7,8 @@ dependencies:
 - repo_url: hermes-labs-ai/langstate
   name: langstate-handoff
   host: github.com
-  resolved_commit: f4cf9806444198a64172cdf6fed779c3ffcbda25
-  resolved_ref: f4cf9806444198a64172cdf6fed779c3ffcbda25
+  resolved_commit: 7616ae05fab404fa1424608751fa6dbf60082a29
+  resolved_ref: 7616ae05fab404fa1424608751fa6dbf60082a29
   version: unknown
   virtual_path: .agents/skills/langstate-handoff
   is_virtual: true
@@ -22,10 +22,10 @@ dependencies:
   - .claude/skills/langstate-handoff/SKILL.md
   deployed_file_hashes:
     .agents/skills/langstate-handoff/LICENSE: sha256:6f2434aa2d89c7709588a728dec10dda86d5b4243bd43fcfbdbd9ecb68eaa6ad
-    .agents/skills/langstate-handoff/SKILL.md: sha256:17b5eddab6bf9617a2a73ff97ca65e0188e4012bb53dd35beea4709fa779621f
+    .agents/skills/langstate-handoff/SKILL.md: sha256:279299d940cc40862c9a3f5841bd83853b72e9c88dc1d9f6119168a2114e8e32
     .claude/skills/langstate-handoff/LICENSE: sha256:6f2434aa2d89c7709588a728dec10dda86d5b4243bd43fcfbdbd9ecb68eaa6ad
-    .claude/skills/langstate-handoff/SKILL.md: sha256:17b5eddab6bf9617a2a73ff97ca65e0188e4012bb53dd35beea4709fa779621f
-  content_hash: sha256:68f840866eab69438669200e8c800b12435dd284e9d8bd63c689d3da8c377291
+    .claude/skills/langstate-handoff/SKILL.md: sha256:279299d940cc40862c9a3f5841bd83853b72e9c88dc1d9f6119168a2114e8e32
+  content_hash: sha256:498b21aab93e045755c560512d24414cd669b19b3915380d68813b911a81e388
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -57,7 +57,7 @@ deployments:
   owners:
   - hermes-labs-ai/langstate/.agents/skills/langstate-handoff
   active_owner: hermes-labs-ai/langstate/.agents/skills/langstate-handoff
-  content_hash: sha256:17b5eddab6bf9617a2a73ff97ca65e0188e4012bb53dd35beea4709fa779621f
+  content_hash: sha256:279299d940cc40862c9a3f5841bd83853b72e9c88dc1d9f6119168a2114e8e32
 - kind: project-relative
   target: codex
   value: .agents/skills/langstate-handoff
@@ -84,4 +84,4 @@ deployments:
   owners:
   - hermes-labs-ai/langstate/.agents/skills/langstate-handoff
   active_owner: hermes-labs-ai/langstate/.agents/skills/langstate-handoff
-  content_hash: sha256:17b5eddab6bf9617a2a73ff97ca65e0188e4012bb53dd35beea4709fa779621f
+  content_hash: sha256:279299d940cc40862c9a3f5841bd83853b72e9c88dc1d9f6119168a2114e8e32
