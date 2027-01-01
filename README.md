@@ -220,7 +220,7 @@ With the Hermes Labs marketplace added, install the SuperSearch skill.
 copilot plugin install supersearch@hermes-labs-copilot
 ```
 
-Use [SuperSearch 0.14.0](https://pypi.org/project/hermes-supersearch/0.14.0/)
+Use [SuperSearch 0.15.0](https://pypi.org/project/hermes-supersearch/0.15.0/)
 to inspect a saved receipt locally. Ask the skill to check provider coverage
 without running a live query. A completed search can have zero matches.
 A failed provider leaves a gap. Live searches send queries to public providers.
@@ -581,7 +581,7 @@ skillshare search --hub https://raw.githubusercontent.com/hermes-labs-ai/plugins
 | --- | --- | --- |
 | Find an empty tool description | `lintlang` | LintLang 1.0.1 |
 | Replay two recorded screening decisions | `little-canary` | Little Canary 0.5.1, the replay pin |
-| Distinguish an empty search from a failed provider | `supersearch` | SuperSearch 0.14.0 and a saved receipt. Live queries go to public providers. |
+| Distinguish an empty search from a failed provider | `supersearch` | SuperSearch 0.15.0 and a saved receipt. Live queries go to public providers. |
 | Recover a first request | `hermes-blind` | Hermes Blind 0.5.1 and a local Claude Code or Codex log. Verify the text against the original. |
 | Render a saved assessment with citations | `hermes-rubric` | Hermes Rubric 1.3.3 and assessment JSON. New scoring requires a model backend. |
 
@@ -596,7 +596,7 @@ only one host is needed, pass `--targets codex` or `--targets claude`.
 skillshare init -p --targets codex,claude
 skillshare install -p --yes -T high https://github.com/hermes-labs-ai/lintlang/tree/5bea0a6b6bdf3d51d8a20bc4d8b78c8e7706c888/skills/lintlang
 skillshare install -p --yes -T high https://github.com/hermes-labs-ai/little-canary/tree/cdd4c1b672aa02c2db6487318b0bed620866558c/skills/little-canary
-skillshare install -p --yes -T high https://github.com/hermes-labs-ai/supersearch/tree/ed41192b9c8908a1faeda2095eaf012c99260752/skills/supersearch
+skillshare install -p --yes -T high https://github.com/hermes-labs-ai/supersearch/tree/ee47839a231f2e5c503cb428d51359f4e327adb1/skills/supersearch
 skillshare install -p --yes -T high https://github.com/hermes-labs-ai/hermes-blind/tree/91e7ab9dcbd732f323b08a0d2f342cf5972300af/skills/hermes-blind
 skillshare install -p --yes -T high https://github.com/hermes-labs-ai/hermes-rubric/tree/9376f4b0c2a31dcc9f80fda154243c8e4ac1428f/skills/hermes-rubric
 skillshare audit -p -T high
