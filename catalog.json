@@ -221,8 +221,8 @@
       "repository": "https://github.com/hermes-labs-ai/hermes-rubric",
       "source": {
         "path": ".",
-        "ref": "main",
-        "commit": "5e790b06293d484cd5d7d226fd4311ff23f0f9c1"
+        "ref": "v1.3.3",
+        "commit": "ab6b945636951adac7defddb93cf1c3e0c380ad9"
       },
       "targets": [
         "copilot"

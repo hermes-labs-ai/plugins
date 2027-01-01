@@ -546,9 +546,12 @@ skillshare sync -p
 ## Qlty
 
 Opt in to
-[LintLang 0.10.0](https://github.com/hermes-labs-ai/lintlang/releases/tag/v0.10.0)
-with Qlty 0.680.0. From your project root, check out this catalog at a fixed
-commit:
+[LintLang 1.0.1](https://github.com/hermes-labs-ai/lintlang/releases/tag/v1.0.1)
+with Qlty 0.680.0. The checkout below pins the driver. The `version` setting
+selects the scanner. If you already use this driver, change that setting to
+`1.0.1` and rerun the checks below.
+
+From your project root:
 
 ```bash
 git clone https://github.com/hermes-labs-ai/plugins .qlty/hermes-plugins
@@ -567,7 +570,7 @@ directory = '/absolute/path/to/your-project/.qlty/hermes-plugins'
 
 [[plugin]]
 name = "lintlang"
-version = "0.10.0"
+version = "1.0.1"
 ```
 
 ```bash
