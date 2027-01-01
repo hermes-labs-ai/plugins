@@ -12,8 +12,8 @@
     "sha256": "1639ff392cd347d8eba479749d39bb203ee7d7ff25e4a564fd22f985b56f7c61"
   },
   "hermes-blind": {
-    "source": "https://github.com/hermes-labs-ai/hermes-blind/tree/e8301bccdfed3de535c23a12bf93244f72a063b2/skills/hermes-blind",
-    "sha256": "434f02aae99eb6f9809cb1aedce04d3ac8a27117cdfe7fd67ee2361edb685b88"
+    "source": "https://github.com/hermes-labs-ai/hermes-blind/tree/91e7ab9dcbd732f323b08a0d2f342cf5972300af/skills/hermes-blind",
+    "sha256": "34434a52a7bdcb4400850ec31aa7d622ca8dbb118d5327089019fa674ab1ce43"
   },
   "hermes-rubric": {
     "source": "https://github.com/hermes-labs-ai/hermes-rubric/tree/9376f4b0c2a31dcc9f80fda154243c8e4ac1428f/skills/hermes-rubric",

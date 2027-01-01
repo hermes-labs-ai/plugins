@@ -25,13 +25,13 @@
     {
       "name": "hermes-blind",
       "description": "Recover the first user request from local Codex and Claude Code session logs and build prompts for evidence-based evaluation.",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "category": "developer-tools",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/hermes-labs-ai/hermes-blind.git",
-        "ref": "v0.5.0",
-        "sha": "e8301bccdfed3de535c23a12bf93244f72a063b2",
+        "ref": "v0.5.1",
+        "sha": "91e7ab9dcbd732f323b08a0d2f342cf5972300af",
         "path": "claude-plugin"
       },
       "homepage": "https://hermes-labs.ai/hermes-blind"

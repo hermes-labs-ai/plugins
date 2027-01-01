@@ -32,7 +32,7 @@
     {
       "name": "hermes-blind",
       "description": "Recover the first user request from a local Claude Code or Codex session log and check it against the original.",
-      "source": "https://github.com/hermes-labs-ai/hermes-blind/tree/e8301bccdfed3de535c23a12bf93244f72a063b2/skills/hermes-blind",
+      "source": "https://github.com/hermes-labs-ai/hermes-blind/tree/91e7ab9dcbd732f323b08a0d2f342cf5972300af/skills/hermes-blind",
       "tags": [
         "workflow",
         "session-recovery"

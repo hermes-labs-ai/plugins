@@ -133,12 +133,12 @@ Hermes Blind. If you install two, Claude Code keeps both enabled.
 | Edition | Version | What differs |
 |---|---|---|
 | `hermes-blind@anthropic-plugin-directory` | 0.3.2 on December 26, 2026 | No marketplace to add. Its pinned CLI lacks `demo` and `--version`. Its skill takes the newest log, which can be another project's. |
-| `hermes-blind@hermes-labs` | [0.5.0](https://github.com/hermes-labs-ai/hermes-blind/tree/v0.5.0/claude-plugin) | A fixed release with both commands. Its skill checks which folder a log started in and keeps your whole first message, up to 4,000 characters. Recovery files are written with mode `0600`. |
-| `hermes-blind@hermes-blind` | 0.5.0, skill from `main` | The product repository's marketplace. Same pinned CLI. |
+| `hermes-blind@hermes-labs` | [0.5.1](https://github.com/hermes-labs-ai/hermes-blind/tree/v0.5.1/claude-plugin) | A fixed release with both commands. Its skill checks which folder a log started in and keeps your whole first message, up to 4,000 characters. It no longer takes `/clear`, a `!` shell line or Codex's own goal text for that message when a typed message follows. Recovery files are written with mode `0600`. |
+| `hermes-blind@hermes-blind` | 0.5.1, skill from `main` | The product repository's marketplace. Same pinned CLI. |
 
 Each skill uses a `hermes-blind` command already on your PATH before its
 pinned version. Check `hermes-blind --version` and upgrade an older CLI with
-`python -m pip install --upgrade hermes-blind==0.5.0` in its virtual environment.
+`python -m pip install --upgrade hermes-blind==0.5.1` in its virtual environment.
 Compare the recovered goal with the first request and later corrections.
 
 To move from the directory edition to `hermes-blind@hermes-labs`, uninstall it
@@ -148,7 +148,7 @@ first, then run the marketplace commands below.
 claude plugin uninstall hermes-blind@anthropic-plugin-directory
 ```
 
-`claude plugin list` should show one `hermes-blind` entry at 0.5.0. To go back,
+`claude plugin list` should show one `hermes-blind` entry at 0.5.1. To go back,
 uninstall that entry and reinstall the directory edition.
 
 Try the [Hermes Blind CLI demo](https://github.com/hermes-labs-ai/hermes-blind#quickstart)
@@ -582,7 +582,7 @@ skillshare search --hub https://raw.githubusercontent.com/hermes-labs-ai/plugins
 | Find an empty tool description | `lintlang` | LintLang 1.0.1 |
 | Replay two recorded screening decisions | `little-canary` | Little Canary 0.5.1, the replay pin |
 | Distinguish an empty search from a failed provider | `supersearch` | SuperSearch 0.14.0 and a saved receipt. Live queries go to public providers. |
-| Recover a first request | `hermes-blind` | Hermes Blind 0.5.0 and a local Claude Code or Codex log. Verify the text against the original. |
+| Recover a first request | `hermes-blind` | Hermes Blind 0.5.1 and a local Claude Code or Codex log. Verify the text against the original. |
 | Render a saved assessment with citations | `hermes-rubric` | Hermes Rubric 1.3.3 and assessment JSON. New scoring requires a model backend. |
 
 Skillshare installs the instructions. Install the matching CLI separately
@@ -597,7 +597,7 @@ skillshare init -p --targets codex,claude
 skillshare install -p --yes -T high https://github.com/hermes-labs-ai/lintlang/tree/5bea0a6b6bdf3d51d8a20bc4d8b78c8e7706c888/skills/lintlang
 skillshare install -p --yes -T high https://github.com/hermes-labs-ai/little-canary/tree/cdd4c1b672aa02c2db6487318b0bed620866558c/skills/little-canary
 skillshare install -p --yes -T high https://github.com/hermes-labs-ai/supersearch/tree/ed41192b9c8908a1faeda2095eaf012c99260752/skills/supersearch
-skillshare install -p --yes -T high https://github.com/hermes-labs-ai/hermes-blind/tree/e8301bccdfed3de535c23a12bf93244f72a063b2/skills/hermes-blind
+skillshare install -p --yes -T high https://github.com/hermes-labs-ai/hermes-blind/tree/91e7ab9dcbd732f323b08a0d2f342cf5972300af/skills/hermes-blind
 skillshare install -p --yes -T high https://github.com/hermes-labs-ai/hermes-rubric/tree/9376f4b0c2a31dcc9f80fda154243c8e4ac1428f/skills/hermes-rubric
 skillshare audit -p -T high
 skillshare sync -p
