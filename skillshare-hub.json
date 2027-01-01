@@ -19,6 +19,33 @@
         "ai",
         "security"
       ]
+    },
+    {
+      "name": "supersearch",
+      "description": "Search public sources or inspect a saved search receipt to tell an empty result from a failed provider.",
+      "source": "https://github.com/hermes-labs-ai/supersearch/tree/ed41192b9c8908a1faeda2095eaf012c99260752/skills/supersearch",
+      "tags": [
+        "search",
+        "research"
+      ]
+    },
+    {
+      "name": "hermes-blind",
+      "description": "Recover the first user request from a local Claude Code or Codex session log and check it against the original.",
+      "source": "https://github.com/hermes-labs-ai/hermes-blind/tree/e8301bccdfed3de535c23a12bf93244f72a063b2/skills/hermes-blind",
+      "tags": [
+        "workflow",
+        "session-recovery"
+      ]
+    },
+    {
+      "name": "hermes-rubric",
+      "description": "Render a saved assessment locally or score an artifact against cited evidence with a configured model backend.",
+      "source": "https://github.com/hermes-labs-ai/hermes-rubric/tree/9376f4b0c2a31dcc9f80fda154243c8e4ac1428f/skills/hermes-rubric",
+      "tags": [
+        "evaluation",
+        "code-review"
+      ]
     }
   ]
 }

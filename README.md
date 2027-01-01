@@ -499,10 +499,24 @@ GitHub documents the [marketplace registration and removal commands](https://doc
 ## Skillshare
 
 Use the [Hermes Labs Skillshare hub](https://raw.githubusercontent.com/hermes-labs-ai/plugins/main/skillshare-hub.json)
-to audit agent instructions with LintLang and try inbound screening with
-Little Canary. Both are on-demand skills. This setup requires Skillshare
-(tested with [0.38.4](https://github.com/runkids/skillshare/releases/tag/v0.38.4))
-and [uv](https://docs.astral.sh/uv/) with Python 3.10 or newer.
+to find on-demand skills. With [Skillshare 0.39.0](https://github.com/runkids/skillshare/releases/tag/v0.39.0),
+search the hub before installing anything.
+
+```bash
+skillshare search --hub https://raw.githubusercontent.com/hermes-labs-ai/plugins/main/skillshare-hub.json
+```
+
+| Task | Skill | What you need |
+| --- | --- | --- |
+| Find an empty tool description | `lintlang` | LintLang 1.0.1 |
+| Replay two recorded screening decisions | `little-canary` | Little Canary 0.5.1, the replay pin |
+| Distinguish an empty search from a failed provider | `supersearch` | SuperSearch 0.14.0 and a saved receipt. Live queries go to public providers. |
+| Recover a first request | `hermes-blind` | Hermes Blind 0.5.0 and a local Claude Code or Codex log. Verify the text against the original. |
+| Render a saved assessment with citations | `hermes-rubric` | Hermes Rubric 1.3.3 and assessment JSON. New scoring requires a model backend. |
+
+Skillshare installs the instructions. Install the matching CLI separately
+or use the skill's [uv](https://docs.astral.sh/uv/) route where available.
+The following commands use Python 3.12. Choose the install lines you need.
 
 In a fresh project, configure Codex and Claude Code as project targets. If
 only one host is needed, pass `--targets codex` or `--targets claude`.
@@ -511,10 +525,14 @@ only one host is needed, pass `--targets codex` or `--targets claude`.
 skillshare init -p --targets codex,claude
 skillshare install -p --yes -T high https://github.com/hermes-labs-ai/lintlang/tree/5bea0a6b6bdf3d51d8a20bc4d8b78c8e7706c888/skills/lintlang
 skillshare install -p --yes -T high https://github.com/hermes-labs-ai/little-canary/tree/cdd4c1b672aa02c2db6487318b0bed620866558c/skills/little-canary
+skillshare install -p --yes -T high https://github.com/hermes-labs-ai/supersearch/tree/ed41192b9c8908a1faeda2095eaf012c99260752/skills/supersearch
+skillshare install -p --yes -T high https://github.com/hermes-labs-ai/hermes-blind/tree/e8301bccdfed3de535c23a12bf93244f72a063b2/skills/hermes-blind
+skillshare install -p --yes -T high https://github.com/hermes-labs-ai/hermes-rubric/tree/9376f4b0c2a31dcc9f80fda154243c8e4ac1428f/skills/hermes-rubric
+skillshare audit -p -T high
 skillshare sync -p
 ```
 
-The install URLs pin the hub's skill files by commit. The skills use the
+The install URLs pin the hub's skill files by commit. To try the first two skills, use the
 released [LintLang 1.0.1](https://pypi.org/project/lintlang/1.0.1/) and
 [Little Canary 0.5.1](https://pypi.org/project/little-canary/0.5.1/) CLIs. The
 first run may fetch these packages. The scan and replay run locally without
@@ -535,13 +553,15 @@ Expect LintLang to exit `1` with `H1.1` on the seeded input and Little Canary
 to report `REPLAY VERIFIED`, with `PASS` for the clean case and `BLOCK` for
 the recorded contrast. These are checks of the supplied examples.
 
-To remove the skills from this project, confirm the uninstall when prompted
+To remove the first two skills, confirm the uninstall when prompted
 and then sync the change to both hosts.
 
 ```bash
 skillshare uninstall -p lintlang little-canary
 skillshare sync -p
 ```
+
+Substitute the names of any other skills you installed to remove them too.
 
 ## Qlty
 
