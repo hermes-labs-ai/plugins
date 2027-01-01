@@ -88,7 +88,7 @@
     },
     {
       "name": "little-canary",
-      "description": "Screens submitted prompts in Claude Code through a separately installed local Little Canary service.",
+      "description": "Screens submitted prompts in Claude Code and Codex through a separately installed local Little Canary service. Codex skips the check until you trust its hook with /hooks.",
       "version": "0.6.0",
       "category": "security",
       "source": {
@@ -100,8 +100,20 @@
       }
     },
     {
+      "name": "agent-trash-guard",
+      "description": "Blocks common permanent-delete shell commands in Claude Code and adds a skill and the agent-trash command to move files to recoverable trash. Install this or claude-trash-guard, not both.",
+      "version": "0.1.4",
+      "category": "development",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/hermes-labs-ai/agent-trash-guard.git",
+        "ref": "v0.1.4",
+        "sha": "e0c62aeca4bdf085970b1c1ce720335ecb02ab92"
+      }
+    },
+    {
       "name": "claude-trash-guard",
-      "description": "Blocks permanent-delete shell commands and redirects the agent to a recoverable trash workflow.",
+      "description": "Older name of Agent Trash Guard for existing Claude Code users: blocks common permanent-delete shell commands, without the skill. Install this or agent-trash-guard, not both.",
       "version": "0.1.4",
       "category": "development",
       "source": {

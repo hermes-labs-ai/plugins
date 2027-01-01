@@ -378,6 +378,54 @@ LintLang plugin when its version advances:
 codex plugin marketplace upgrade hermes-labs
 ```
 
+### Block permanent deletes with Agent Trash Guard
+
+[Agent Trash Guard 0.1.4](https://github.com/hermes-labs-ai/agent-trash-guard/tree/v0.1.4)
+stops common shell deletes such as `rm`, `find -delete` and `git clean -f`, and
+points your agent to a recoverable trash folder. It reads shell commands only and
+does not replace a backup. It needs Python 3.
+
+This catalog offers it for Claude Code and GitHub Copilot CLI. In Claude Code:
+
+```bash
+claude plugin marketplace add hermes-labs-ai/plugins
+claude plugin install agent-trash-guard@hermes-labs
+```
+
+For Copilot CLI, add the marketplace as shown under [Install](#install) and install
+`agent-trash-guard@hermes-labs-copilot`.
+
+To check the guard, create a file you do not need and ask your agent to run `rm`
+on it. The command should be blocked and the file should stay.
+
+`claude-trash-guard@hermes-labs` is the older name for Claude Code. It keeps
+working and has no skill. Install one of the two. With both, Claude Code still
+blocks a delete once.
+
+The Codex version of Agent Trash Guard is not in this catalog yet. It follows with
+its next release. If you use it, keep your current marketplace for now.
+
+#### If you added `hermes-labs` from another repository
+
+Claude Code accepts the name `hermes-labs` from one address. If adding this
+catalog fails with `Cannot add marketplace "hermes-labs"`, close your Claude Code
+sessions and do both steps, one right after the other:
+
+1. In `~/.claude/settings.json`, find `hermes-labs` under
+   `extraKnownMarketplaces` and set its `repo` to `hermes-labs-ai/plugins`.
+2. Run `claude plugin marketplace add hermes-labs-ai/plugins`.
+
+**Between the two steps your `hermes-labs` plugins do not load, so deletes are not
+blocked.** After step 2 succeeds, `agent-trash-guard` blocks again without a new install.
+`claude plugin list` should show it as enabled. A note there about marketplace
+changes that are not applied is harmless for 0.1.4.
+
+If step 2 fails, put the old `repo` value back before you open Claude Code again.
+Before you go on working, check the guard with a file you do not need, as described
+above.
+
+Do not remove the marketplace in Claude Code for this. That uninstalls its plugins.
+
 ### Screen prompts in Claude Code with Little Canary
 
 Follow the [Little Canary 0.6.0 service setup](https://github.com/hermes-labs-ai/little-canary/tree/v0.6.0/plugins/claude-code#set-up)
@@ -405,6 +453,16 @@ claude plugin update little-canary@hermes-labs
 Restart Claude Code. Look for `little-canary@hermes-labs` in `claude plugin list`
 and `UserPromptSubmit` in `/hooks`. These checks show registration. They do
 not confirm that the service evaluated a prompt.
+
+The same hook also installs in Codex, with the same local service running:
+
+```bash
+codex plugin marketplace add hermes-labs-ai/plugins
+codex plugin add little-canary@hermes-labs
+```
+
+Start Codex, open `/hooks` and trust the hook. Until then Codex screens nothing, and
+`codex exec` does not mention it.
 
 ### Migrating an existing Copilot marketplace
 
@@ -592,7 +650,8 @@ LintLang keeps the `lintlang` install name while Claude Code and Copilot CLI
 resolve to their respective integration directories; no product files are
 copied into this catalog.
 
-Agent Trash Guard keeps the existing `claude-trash-guard` Claude install name.
+Agent Trash Guard installs as `agent-trash-guard` in Claude Code. The older
+`claude-trash-guard` name stays for existing Claude Code users.
 Copilot CLI installs `agent-trash-guard@hermes-labs-copilot` from the product
 repository's root Agent Plugins bundle, which includes its native Copilot hook
 and recoverable-deletion skill. The Claude hook is not used as a Copilot hook.

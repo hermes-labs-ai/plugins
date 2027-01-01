@@ -261,7 +261,7 @@
     },
     {
       "id": "little-canary",
-      "description": "Screens submitted prompts in Claude Code through a separately installed local Little Canary service.",
+      "description": "Screens submitted prompts in Claude Code and Codex through a separately installed local Little Canary service. Codex skips the check until you trust its hook with /hooks.",
       "version": "0.6.0",
       "category": "security",
       "repository": "https://github.com/hermes-labs-ai/little-canary",
@@ -271,9 +271,34 @@
         "commit": "27b18d8453f4f169c31c4cee7a4342b2ec506d3a"
       },
       "targets": [
+        "claude",
+        "codex"
+      ],
+      "capabilities": [
+        "hook"
+      ],
+      "compatibility": {
+        "claude": "listed-unverified",
+        "codex": "listed-unverified",
+        "copilot": "unsupported"
+      }
+    },
+    {
+      "id": "agent-trash-guard",
+      "description": "Blocks common permanent-delete shell commands in Claude Code and adds a skill and the agent-trash command to move files to recoverable trash. Install this or claude-trash-guard, not both.",
+      "version": "0.1.4",
+      "category": "development",
+      "repository": "https://github.com/hermes-labs-ai/agent-trash-guard",
+      "source": {
+        "path": ".",
+        "ref": "v0.1.4",
+        "commit": "e0c62aeca4bdf085970b1c1ce720335ecb02ab92"
+      },
+      "targets": [
         "claude"
       ],
       "capabilities": [
+        "skill",
         "hook"
       ],
       "compatibility": {
@@ -308,7 +333,7 @@
     },
     {
       "id": "claude-trash-guard",
-      "description": "Blocks permanent-delete shell commands and redirects the agent to a recoverable trash workflow.",
+      "description": "Older name of Agent Trash Guard for existing Claude Code users: blocks common permanent-delete shell commands, without the skill. Install this or agent-trash-guard, not both.",
       "version": "0.1.4",
       "category": "development",
       "repository": "https://github.com/hermes-labs-ai/agent-trash-guard",
