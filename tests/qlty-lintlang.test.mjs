@@ -20,10 +20,12 @@ test('Qlty LintLang release pins agree across plugin metadata and setup instruct
   const sourcePin = qltyInstructions.match(/^git -C \.qlty\/hermes-plugins checkout --detach ([0-9a-f]{40})$/m)?.[1];
   const projectVersion = qltyInstructions.match(/^version = "([^"]+)"$/m)?.[1];
 
-  assert.equal(latest, '0.10.0');
+  // The Qlty driver has its own upgrade path, independent of the host plugins.
+  assert.equal(latest, '1.0.1');
   assert.equal(knownGood, latest);
   assert.equal(projectVersion, latest);
-  assert.ok(sourcePin, 'setup pins the catalog to a full commit');
+  assert.equal(sourcePin, '993e16f65311d7f69efad705e1e61d82106873f6',
+    'pin the driver tested with qlty plugins upgrade lintlang');
   assert.match(qltyInstructions, /^directory = '\/absolute\/path\/to\/your-project\/\.qlty\/hermes-plugins'$/m);
   assert.ok(qltyInstructions.includes(`releases/tag/v${latest})`));
   assert.ok(qltyInstructions.includes('qlty sources fetch'));
