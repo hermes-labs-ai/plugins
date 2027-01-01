@@ -149,14 +149,15 @@
         "commit": "ed460aca65ac8f1ac87fe348596a973cd73ba23e"
       },
       "targets": [
-        "claude"
+        "claude",
+        "codex"
       ],
       "capabilities": [
         "skill"
       ],
       "compatibility": {
         "claude": "listed-unverified",
-        "codex": "unsupported",
+        "codex": "listed-unverified",
         "copilot": "unsupported"
       }
     },

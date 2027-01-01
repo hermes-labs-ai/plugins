@@ -187,15 +187,22 @@ An agent can lose track after its conversation is compacted, and a handoff note
 can leave out the condition that mattered. This skill checks a note or summary
 against the original text before a new session relies on it.
 
-Run this in your terminal. It needs Claude Code 2.1.292 or later, and it adds the
-marketplace if you do not have it yet.
+In Claude Code 2.1.292 or later, this command adds the marketplace if needed.
 
 ```bash
 claude plugin install langstate --marketplace hermes-labs-ai/plugins
 ```
 
-Restart Claude Code, then ask: "Check this handoff against the original", and
-give it both texts.
+In Codex CLI, add the marketplace once and install the same handoff skill.
+
+```bash
+codex plugin marketplace add hermes-labs-ai/plugins
+codex plugin add langstate@hermes-labs
+```
+
+Start a new session. In Codex, use `$langstate:langstate-handoff`. Give the
+agent both texts and ask it to check the handoff against the original.
+If you have only the summary, get the source before checking it.
 
 LangState looks up the phrases your agent picks from the original and lists the
 ones that are missing. Your agent then compares the meaning, because a note can

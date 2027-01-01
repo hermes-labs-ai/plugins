@@ -116,11 +116,14 @@ test('Agent Signage selects the native Copilot hook without moving its Claude bu
   assert.equal(copilotSignage.version, '0.2.1');
 });
 
-test('LangState installs its handoff skill in Claude Code and states what it cannot do', () => {
+test('LangState installs its handoff skill in Claude Code and Codex and states what it cannot do', () => {
   const entry = claude.plugins.find(({ name }) => name === 'langstate');
   assert.doesNotMatch(entry.source.sha, /^0{40}$/, 'replace the placeholder with the merged LangState commit');
   assert.equal(entry.source.path, 'claude-plugin');
-  for (const host of [codex, copilot]) assert.ok(!host.plugins.some(({ name }) => name === entry.name));
+  const codexEntry = codex.plugins.find(({ name }) => name === entry.name);
+  assert.deepEqual(codexEntry.source, entry.source);
+  assert.equal(codexEntry.version, entry.version);
+  assert.ok(!copilot.plugins.some(({ name }) => name === entry.name));
   assert.match(entry.description, /Cannot prevent or undo compaction/);
   const guide = readFileSync(resolve(root, 'README.md'), 'utf8');
   assert.ok(guide.includes(`claude plugin install ${entry.name} --marketplace hermes-labs-ai/plugins`));
