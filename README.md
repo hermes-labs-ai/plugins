@@ -39,6 +39,48 @@ one yourself.
 Then [check one tool call](https://github.com/hermes-labs-ai/.github#verify-the-connection).
 The example returns 20 missing cases and a pass rate between 72% and 92%.
 
+<!-- task-chooser:start -->
+### Choose a plugin by task
+
+**Only have a pasted report?** Use the [Claude directory editions](#claude-directory-editions) for redacted LintLang or SuperSearch summaries. They cannot scan local files or search live.
+
+**Only want to try a saved search comparison?** [Try the browser example](https://hermes-labs-ai.github.io/supersearch/START.html) without installing anything.
+
+Find your task, then replace `ID` in your host’s terminal command. Add the marketplace once. Skip that step if it already points here. Restart your client after installing.
+
+| Host | First setup | Install one plugin |
+|---|---|---|
+| Claude Code | `claude plugin marketplace add hermes-labs-ai/plugins` | `claude plugin install ID@hermes-labs` |
+| Codex | `codex plugin marketplace add hermes-labs-ai/plugins` | `codex plugin add ID@hermes-labs` |
+| Copilot CLI | `copilot plugin marketplace add hermes-labs-ai/plugins` | `copilot plugin install ID@hermes-labs-copilot` |
+
+These are [catalog listings](#capability-language). Runtime checks vary by host. Check prerequisites before installing. Share only inputs your model provider may see.
+
+| I want to… | Plugin ID | Listed hosts and plugin versions where they differ | What you need and what to expect |
+|---|---|---|---|
+| Scan local agent instructions | `lintlang` | Claude Code 1.0.1, Codex 1.0.1, Copilot CLI 0.1.0 | Python 3.10+ with LintLang CLI or uvx. See conflicting lines. Only Claude Code offers the post-edit hook, which needs the installed CLI. |
+| Find contradictions in a system prompt | `rule-audit` | Claude Code, Codex, Copilot CLI | rule-audit or uvx. See conflicting rules. Static checks cannot predict model behavior. |
+| Screen submitted prompts | `little-canary` | Claude Code, Codex | [Local service](#screen-prompts-in-claude-code-with-little-canary). Get a prompt verdict. Tool calls are outside scope. Codex skips screening until you trust the hook in /hooks. |
+| Search public sources | `supersearch` | Claude Code, Codex, Copilot CLI | SuperSearch CLI and network. See URLs and provider failures. Check the sources before citing them. |
+| Bound a pass rate with missing grades | `evidence-review` | Claude Code, Codex, Copilot CLI | Hosted MCP and shareable counts. Get best and worst cases. Missing grades stay unknown. |
+| Assess a document against evidence | `hermes-rubric` | Copilot CLI | Give the agent the artifact and criteria. Get cited findings. A score needs a model and cannot authorize release. |
+| Recover the first request | `hermes-blind` | Claude Code, Codex, Copilot CLI | CLI or uvx and a local Claude Code or Codex log. Check the recovered turn against later edits. Copilot logs are unsupported. |
+| Check a handoff for omissions | `langstate` | Claude Code, Codex | [Original and handoff](#check-a-handoff-with-langstate), uv or Python 3.10+. See missing phrases. Review meaning separately. |
+| Recall a saved decision | `fidelis` | Claude Code 0.3.0, Codex 0.2.2, Copilot CLI 0.2.2 | uvx and a local service. [Check permissions first](#recall-a-decision-with-fidelis). Claude Code can also write notes. Codex and Copilot plugins only read. |
+| Compare a spec with a repository | `intent-verify` | Claude Code, Codex, Copilot CLI | Markdown requirements and intent-verify or uvx. Review possible matches. A mention cannot prove implementation. |
+| Check Python changes | `quick-gate-python` | Claude Code, Codex, Copilot CLI | Python 3.10+, pygate-ci and project checks. Read the first failure. Later checks may not have run. |
+| Check JS or TypeScript changes | `quick-gate-js` | Claude Code, Codex, Copilot CLI | Node 18+, quick-gate and project dependencies. Get a verdict for configured checks only. |
+| Check completion evidence | `hermes-gate` | Claude Code, Codex, Copilot CLI | Adopted repo with a Gate profile and runner. Review receipts. Installation alone cannot confirm hook enforcement. |
+| Notice a checkout falling behind | `agent-signage` | Claude Code, Copilot CLI | Git upstream and Python 3.9+. Claude Code warns before file operations. Copilot needs the agent-signage package and reports after supported operations. Neither syncs. |
+| Start a first project | `agent-kickstart` | Claude Code, Copilot CLI | Empty folder and Node 18+. Pick a guided starting point. You still build and test it. |
+| Catch permanent shell deletes | `agent-trash-guard` | Claude Code, Copilot CLI | [Python 3 and hooks](#block-permanent-deletes-with-agent-trash-guard). Block common deletes and use recoverable trash. Keep backups. |
+| Keep an existing deletion hook | `claude-trash-guard` | Claude Code | Legacy Python 3 hook only. No trash skill. Never install both guard names. |
+| Review a refusal regression | `hermes-jailbench` | Claude Code, Codex, Copilot CLI | With saved benchmark reports, compare refusal labels. Keyword scoring can miss context. A clean run cannot certify safety. |
+| Get a warning when Claude stops | `hermeneutic-gate` | Claude Code | Skip this legacy hook. Current warning delivery is unsupported. Run the Hermeneutic CLI explicitly for a draft check. |
+<!-- task-chooser:end -->
+
+### Claude directory editions
+
 Claude Code includes the Anthropic plugin directory. Choose one source per
 plugin to avoid duplicate installs.
 
@@ -82,6 +124,8 @@ JS 0.3.2, while the Anthropic directory has 0.4.0.
 The Quick Gate JS skill describes 0.4.0 as a candidate. The
 [0.4.0 CLI is published](https://www.npmjs.com/package/quick-gate/v/0.4.0).
 Use `npx --no-install quick-gate --version` to check a project install.
+
+### Marketplace examples
 
 To recover the original request from a long session, choose one edition of
 Hermes Blind. If you install two, Claude Code keeps both enabled.

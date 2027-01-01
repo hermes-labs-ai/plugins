@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { updateChooser } from './task-chooser.mjs';
 import { access, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -200,6 +201,9 @@ for (const forbidden of ['marketplace.json', '.plugin/marketplace.json']) {
     if (error.code !== 'ENOENT') throw error;
   }
 }
+
+const guide = await readFile(resolve(root, 'README.md'), 'utf8');
+check(guide === updateChooser(guide, catalog), 'README.md task chooser is stale. Run npm run generate.');
 
 const generate = spawnSync(process.execPath, [resolve(root, 'scripts/generate.mjs')], {
   cwd: root,
