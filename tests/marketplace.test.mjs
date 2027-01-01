@@ -32,7 +32,7 @@ test('the complete host inventories are mapped once per host in catalog.json', (
     assert.equal(new Set(entries.map((plugin) => plugin.id)).size, entries.length);
   }
   assert.equal(claude.plugins.length, 18);
-  assert.equal(copilot.plugins.length, 14);
+  assert.equal(copilot.plugins.length, 15);
   assert.ok(claude.plugins.some(({ name }) => name === 'little-canary'));
   assert.ok(!copilot.plugins.some(({ name }) => name === 'little-canary'));
   assert.deepEqual(
@@ -43,6 +43,14 @@ test('the complete host inventories are mapped once per host in catalog.json', (
     copilot.plugins.map((plugin) => plugin.name),
     catalog.plugins.filter((plugin) => plugin.targets.includes('copilot')).map((plugin) => plugin.id),
   );
+});
+
+test('Copilot uses the same SuperSearch release as Claude Code and Codex', () => {
+  const releases = [claude, codex, copilot].map(host => host.plugins.find(entry => entry.name === 'supersearch'));
+  for (const entry of releases) {
+    assert.equal(entry.version, releases[0].version);
+    assert.deepEqual(entry.source, releases[0].source);
+  }
 });
 
 test('every catalog source is immutable and avoids organization SSH dependencies', () => {

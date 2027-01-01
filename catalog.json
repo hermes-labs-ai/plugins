@@ -603,7 +603,8 @@
       },
       "targets": [
         "claude",
-        "codex"
+        "codex",
+        "copilot"
       ],
       "capabilities": [
         "skill"
@@ -611,7 +612,7 @@
       "compatibility": {
         "claude": "listed-unverified",
         "codex": "listed-unverified",
-        "copilot": "unsupported"
+        "copilot": "listed-unverified"
       }
     },
     {

@@ -168,6 +168,19 @@ and install `evidence-review` from the catalog.
 In a Copilot chat, ask Evidence Review to assess 18 passes among 20 observed
 cases out of 25 planned. The possible pass rate across all 25 cases is 72–92%.
 
+### Check a saved search in Copilot CLI
+
+With the Hermes Labs marketplace added, install the SuperSearch skill.
+
+```bash
+copilot plugin install supersearch@hermes-labs-copilot
+```
+
+Use [SuperSearch 0.14.0](https://pypi.org/project/hermes-supersearch/0.14.0/)
+to inspect a saved receipt locally. Ask the skill to check provider coverage
+without running a live query. A completed search can have zero matches.
+A failed provider leaves a gap. Live searches send queries to public providers.
+
 ### Check a handoff with LangState
 
 An agent can lose track after its conversation is compacted, and a handoff note
