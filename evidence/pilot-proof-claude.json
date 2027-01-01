@@ -5,9 +5,9 @@
   "hostVersion": "2.1.358 (Claude Code)",
   "marketplace": {
     "ref": "hermes-labs-ai/plugins",
-    "resolvedRef": "hermes-labs-ai/plugins@claude/releases-0101-b",
-    "sourceRef": "claude/releases-0101-b",
-    "commit": "eb7980dc0b8c4c2da56ebfa3b6af709f15734671",
+    "resolvedRef": "hermes-labs-ai/plugins@claude/langstate-027",
+    "sourceRef": "claude/langstate-027",
+    "commit": "c52539d1888772646a25dcd4bdef858b947edbd6",
     "name": "hermes-labs",
     "transport": "https",
     "preexisting": false
@@ -218,14 +218,14 @@
     },
     {
       "id": "langstate",
-      "version": "0.2.6",
+      "version": "0.2.7",
       "declared": [
         "skill"
       ],
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/langstate",
-        "commit": "f4cf9806444198a64172cdf6fed779c3ffcbda25",
+        "commit": "7616ae05fab404fa1424608751fa6dbf60082a29",
         "path": "claude-plugin"
       },
       "observed": {
@@ -1526,7 +1526,7 @@
       "status": 0
     },
     {
-      "command": "claude plugin marketplace add hermes-labs-ai/plugins@claude/releases-0101-b",
+      "command": "claude plugin marketplace add hermes-labs-ai/plugins@claude/langstate-027",
       "status": 0
     },
     {

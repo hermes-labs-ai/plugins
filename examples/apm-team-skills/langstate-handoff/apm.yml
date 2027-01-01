@@ -5,4 +5,4 @@ targets:
   - codex
 dependencies:
   apm:
-    - hermes-labs-ai/langstate/.agents/skills/langstate-handoff#f4cf9806444198a64172cdf6fed779c3ffcbda25
+    - hermes-labs-ai/langstate/.agents/skills/langstate-handoff#7616ae05fab404fa1424608751fa6dbf60082a29
