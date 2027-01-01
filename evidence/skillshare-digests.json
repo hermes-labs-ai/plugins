@@ -8,12 +8,12 @@
     "sha256": "32ceaec832e14fe0a7893d3216f02ef1e6050295cea2d491df29a697fe211289"
   },
   "supersearch": {
-    "source": "https://github.com/hermes-labs-ai/supersearch/tree/ee47839a231f2e5c503cb428d51359f4e327adb1/skills/supersearch",
-    "sha256": "16938f9501031462e9dd8c372094b83318f79b2f62ec3ac3cf51aa4aa432b36e"
+    "source": "https://github.com/hermes-labs-ai/supersearch/tree/83df538bd2a183bc19189b70067c48ec883f1f2a/skills/supersearch",
+    "sha256": "03c42a436a60cb4e61799dc98f018105718bd59e51e123b27462a7b7c996aed6"
   },
   "hermes-blind": {
-    "source": "https://github.com/hermes-labs-ai/hermes-blind/tree/91e7ab9dcbd732f323b08a0d2f342cf5972300af/skills/hermes-blind",
-    "sha256": "34434a52a7bdcb4400850ec31aa7d622ca8dbb118d5327089019fa674ab1ce43"
+    "source": "https://github.com/hermes-labs-ai/hermes-blind/tree/5be7dfa9651e84141ba169b027c45ff9547ef85a/skills/hermes-blind",
+    "sha256": "1072af7a70208de5c87ba616561f623c99dafe17a7bd05d552b87a21851c03ff"
   },
   "hermes-rubric": {
     "source": "https://github.com/hermes-labs-ai/hermes-rubric/tree/9376f4b0c2a31dcc9f80fda154243c8e4ac1428f/skills/hermes-rubric",

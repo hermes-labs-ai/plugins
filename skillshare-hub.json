@@ -23,7 +23,7 @@
     {
       "name": "supersearch",
       "description": "Search public sources or inspect a saved search receipt to tell an empty result from a failed provider.",
-      "source": "https://github.com/hermes-labs-ai/supersearch/tree/ee47839a231f2e5c503cb428d51359f4e327adb1/skills/supersearch",
+      "source": "https://github.com/hermes-labs-ai/supersearch/tree/83df538bd2a183bc19189b70067c48ec883f1f2a/skills/supersearch",
       "tags": [
         "search",
         "research"
@@ -32,7 +32,7 @@
     {
       "name": "hermes-blind",
       "description": "Recover the first user request from a local Claude Code or Codex session log and check it against the original.",
-      "source": "https://github.com/hermes-labs-ai/hermes-blind/tree/91e7ab9dcbd732f323b08a0d2f342cf5972300af/skills/hermes-blind",
+      "source": "https://github.com/hermes-labs-ai/hermes-blind/tree/5be7dfa9651e84141ba169b027c45ff9547ef85a/skills/hermes-blind",
       "tags": [
         "workflow",
         "session-recovery"

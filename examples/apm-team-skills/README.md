@@ -6,8 +6,8 @@ for both tools using [Microsoft Agent Package Manager](https://microsoft.github.
 
 | Task | Manifest | Lockfile | Separate Python package used in the example |
 | --- | --- | --- | --- |
-| Check which search providers responded | [SuperSearch](supersearch/apm.yml) | [Lock](supersearch/apm.lock.yaml) | `hermes-supersearch==0.15.0` |
-| Recover the first request from a session | [Hermes Blind](hermes-blind/apm.yml) | [Lock](hermes-blind/apm.lock.yaml) | `hermes-blind==0.5.1` |
+| Check which search providers responded | [SuperSearch](supersearch/apm.yml) | [Lock](supersearch/apm.lock.yaml) | `hermes-supersearch==0.15.1` |
+| Recover the first request from a session | [Hermes Blind](hermes-blind/apm.yml) | [Lock](hermes-blind/apm.lock.yaml) | `hermes-blind==0.5.2` |
 | Read the evidence behind a saved score | [Hermes Rubric](hermes-rubric/apm.yml) | [Lock](hermes-rubric/apm.lock.yaml) | `hermes-rubric==1.3.3` |
 | Check what a handoff left out | [LangState](langstate-handoff/apm.yml) | [Lock](langstate-handoff/apm.lock.yaml) | `langstate==0.2.6` |
 

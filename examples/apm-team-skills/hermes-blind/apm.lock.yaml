@@ -7,8 +7,8 @@ dependencies:
 - repo_url: hermes-labs-ai/hermes-blind
   name: hermes-blind
   host: github.com
-  resolved_commit: 91e7ab9dcbd732f323b08a0d2f342cf5972300af
-  resolved_ref: 91e7ab9dcbd732f323b08a0d2f342cf5972300af
+  resolved_commit: 5be7dfa9651e84141ba169b027c45ff9547ef85a
+  resolved_ref: 5be7dfa9651e84141ba169b027c45ff9547ef85a
   version: unknown
   virtual_path: skills/hermes-blind
   is_virtual: true
@@ -22,10 +22,10 @@ dependencies:
   - .claude/skills/hermes-blind/SKILL.md
   deployed_file_hashes:
     .agents/skills/hermes-blind/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    .agents/skills/hermes-blind/SKILL.md: sha256:34434a52a7bdcb4400850ec31aa7d622ca8dbb118d5327089019fa674ab1ce43
+    .agents/skills/hermes-blind/SKILL.md: sha256:1072af7a70208de5c87ba616561f623c99dafe17a7bd05d552b87a21851c03ff
     .claude/skills/hermes-blind/LICENSE: sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    .claude/skills/hermes-blind/SKILL.md: sha256:34434a52a7bdcb4400850ec31aa7d622ca8dbb118d5327089019fa674ab1ce43
-  content_hash: sha256:5195708b379ab0c8f462c2f3b5eb33f6c0ebd13e245ec9ed2cec4508306733bc
+    .claude/skills/hermes-blind/SKILL.md: sha256:1072af7a70208de5c87ba616561f623c99dafe17a7bd05d552b87a21851c03ff
+  content_hash: sha256:b72be4820a340ee12237e2947cf0cfb80255e64c3696175331eb983504186cec
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -57,7 +57,7 @@ deployments:
   owners:
   - hermes-labs-ai/hermes-blind/skills/hermes-blind
   active_owner: hermes-labs-ai/hermes-blind/skills/hermes-blind
-  content_hash: sha256:34434a52a7bdcb4400850ec31aa7d622ca8dbb118d5327089019fa674ab1ce43
+  content_hash: sha256:1072af7a70208de5c87ba616561f623c99dafe17a7bd05d552b87a21851c03ff
 - kind: project-relative
   target: codex
   value: .agents/skills/hermes-blind
@@ -84,4 +84,4 @@ deployments:
   owners:
   - hermes-labs-ai/hermes-blind/skills/hermes-blind
   active_owner: hermes-labs-ai/hermes-blind/skills/hermes-blind
-  content_hash: sha256:34434a52a7bdcb4400850ec31aa7d622ca8dbb118d5327089019fa674ab1ce43
+  content_hash: sha256:1072af7a70208de5c87ba616561f623c99dafe17a7bd05d552b87a21851c03ff
