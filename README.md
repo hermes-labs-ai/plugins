@@ -548,14 +548,21 @@ skillshare sync -p
 Opt in to
 [LintLang 1.0.1](https://github.com/hermes-labs-ai/lintlang/releases/tag/v1.0.1)
 with Qlty 0.680.0. The checkout below pins the driver. The `version` setting
-selects the scanner. If you already use this driver, change that setting to
-`1.0.1` and rerun the checks below.
+selects the scanner.
 
-From your project root:
+**Upgrading from 0.10.0?** Findings can change. Compare results on the same
+files before using the check to block merges. See the
+[1.0 upgrade notes](https://github.com/hermes-labs-ai/lintlang/releases/tag/v1.0.0).
+In an existing checkout, replace the clone command below with
+`git -C .qlty/hermes-plugins fetch origin`. Run the checkout command to update
+the driver too, so `qlty plugins upgrade lintlang` keeps the new scanner.
+Update your existing `version` to `1.0.1` and rerun the checks.
+
+For a new installation, start from your project root.
 
 ```bash
 git clone https://github.com/hermes-labs-ai/plugins .qlty/hermes-plugins
-git -C .qlty/hermes-plugins checkout --detach b1f4345244c1043959b96792e2f5bcf894f3235b
+git -C .qlty/hermes-plugins checkout --detach 993e16f65311d7f69efad705e1e61d82106873f6
 printf '\n.qlty/hermes-plugins/\n' >> .gitignore
 (cd .qlty/hermes-plugins && pwd)
 ```
@@ -587,10 +594,16 @@ agent-instruction filenames, including `AGENTS.md`, `SKILL.md`, `.mcp.json`,
 `.windsurfrules` and `.md` files under `.kiro/steering/` or `.claude/agents/`.
 For a file outside these globs, run `lintlang scan PATH` directly.
 
-A scan that fails is reported as a Qlty error, not as a clean result. So is a
-scan with no findings that could not inspect some content. LintLang also errors
-when none of the selected files holds agent-facing content, which can happen
-when a change touches only an MCP client config such as
+With the setup above, Qlty exits 1 for findings. Malformed YAML or duplicate
+keys in `SKILL.md` front matter can stop the batch. Qlty exits 3 and may show only
+`LintLang exited with status 1`. Run `lintlang scan PATH` with LintLang 1.0.1
+on the affected directory to locate the file, line and column. Fix the YAML
+and rerun Qlty.
+
+The driver reports an error if a scan with no findings could not inspect
+some content. LintLang also errors when none of the selected files holds
+agent-facing content. This can happen when a change touches only an MCP
+client config such as
 `{"mcpServers": {...}}`. Exclude such files in `.qlty/qlty.toml`:
 
 ```toml
