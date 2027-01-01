@@ -26,12 +26,12 @@ test('migration preserves the two installed marketplace namespaces', () => {
 });
 
 test('the complete host inventories are mapped once per host in catalog.json', () => {
-  assert.equal(catalog.plugins.length, 21);
+  assert.equal(catalog.plugins.length, 22);
   for (const host of ['claude', 'codex', 'copilot']) {
     const entries = catalog.plugins.filter((plugin) => plugin.targets.includes(host));
     assert.equal(new Set(entries.map((plugin) => plugin.id)).size, entries.length);
   }
-  assert.equal(claude.plugins.length, 16);
+  assert.equal(claude.plugins.length, 17);
   assert.equal(copilot.plugins.length, 14);
   assert.ok(claude.plugins.some(({ name }) => name === 'little-canary'));
   assert.ok(!copilot.plugins.some(({ name }) => name === 'little-canary'));
@@ -107,6 +107,17 @@ test('Agent Signage selects the native Copilot hook without moving its Claude bu
   assert.equal(claudeSignage.source.path, 'claude-plugin');
   assert.equal(copilotSignage.source.path, 'integrations/copilot-cli');
   assert.equal(copilotSignage.version, '0.2.1');
+});
+
+test('LangState installs its handoff skill in Claude Code and states what it cannot do', () => {
+  const entry = claude.plugins.find(({ name }) => name === 'langstate');
+  assert.doesNotMatch(entry.source.sha, /^0{40}$/, 'replace the placeholder with the merged LangState commit');
+  assert.equal(entry.source.path, 'claude-plugin');
+  for (const host of [codex, copilot]) assert.ok(!host.plugins.some(({ name }) => name === entry.name));
+  assert.match(entry.description, /Cannot prevent or undo compaction/);
+  const guide = readFileSync(resolve(root, 'README.md'), 'utf8');
+  assert.ok(guide.includes(`claude plugin install ${entry.name} --marketplace hermes-labs-ai/plugins`));
+  assert.ok(guide.includes(`https://pypi.org/project/langstate/${entry.version}/`));
 });
 
 test('Fidelis writes only in Claude Code; Codex and Copilot stay on the read-only release', () => {

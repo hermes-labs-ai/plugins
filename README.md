@@ -165,6 +165,32 @@ and install `evidence-review` from the catalog.
 In a Copilot chat, ask Evidence Review to assess 18 passes among 20 observed
 cases out of 25 planned. The possible pass rate across all 25 cases is 72–92%.
 
+### Check a handoff with LangState
+
+An agent can lose track after its conversation is compacted, and a handoff note
+can leave out the condition that mattered. This skill checks a note or summary
+against the original text before a new session relies on it.
+
+Run this in your terminal. It needs Claude Code 2.1.292 or later, and it adds the
+marketplace if you do not have it yet.
+
+```bash
+claude plugin install langstate --marketplace hermes-labs-ai/plugins
+```
+
+Restart Claude Code, then ask: "Check this handoff against the original", and
+give it both texts.
+
+LangState looks up the phrases your agent picks from the original and lists the
+ones that are missing. Your agent then compares the meaning, because a note can
+keep every phrase and still say the opposite. The check cannot prevent or undo
+compaction, and it needs the original text.
+
+The skill uses [uv](https://docs.astral.sh/uv/), or Python 3.10 or later, to
+install [LangState 0.2.5](https://pypi.org/project/langstate/0.2.5/) from PyPI on
+the first run. The lookup runs locally and calls no extra model. Your agent reads
+both texts, so they go to your model provider.
+
 ### Recall a decision with Fidelis
 
 The version depends on the client.
