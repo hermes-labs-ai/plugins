@@ -5,4 +5,4 @@ targets:
   - codex
 dependencies:
   apm:
-    - hermes-labs-ai/supersearch/skills/supersearch#ed41192b9c8908a1faeda2095eaf012c99260752
+    - hermes-labs-ai/supersearch/skills/supersearch#ee47839a231f2e5c503cb428d51359f4e327adb1

@@ -42,7 +42,7 @@
     {
       "name": "supersearch",
       "description": "Search public sources or inspect a saved search receipt to tell an empty result from a failed provider.",
-      "source": "https://github.com/hermes-labs-ai/supersearch/tree/ed41192b9c8908a1faeda2095eaf012c99260752/skills/supersearch",
+      "source": "https://github.com/hermes-labs-ai/supersearch/tree/ee47839a231f2e5c503cb428d51359f4e327adb1/skills/supersearch",
       "tags": ["search", "research"]
     },
     {
@@ -593,14 +593,14 @@
     {
       "id": "supersearch",
       "description": "Search public web, code, community, and research sources. Batch several queries under one deadline and inspect which providers returned each URL.",
-      "version": "0.14.0",
+      "version": "0.15.0",
       "category": "productivity",
       "repository": "https://github.com/hermes-labs-ai/supersearch",
       "homepage": "https://github.com/hermes-labs-ai/supersearch",
       "source": {
         "path": ".",
-        "ref": "v0.14.0",
-        "commit": "ed41192b9c8908a1faeda2095eaf012c99260752"
+        "ref": "v0.15.0",
+        "commit": "ee47839a231f2e5c503cb428d51359f4e327adb1"
       },
       "targets": [
         "claude",

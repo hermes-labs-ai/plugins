@@ -23,7 +23,7 @@
     {
       "name": "supersearch",
       "description": "Search public sources or inspect a saved search receipt to tell an empty result from a failed provider.",
-      "source": "https://github.com/hermes-labs-ai/supersearch/tree/ed41192b9c8908a1faeda2095eaf012c99260752/skills/supersearch",
+      "source": "https://github.com/hermes-labs-ai/supersearch/tree/ee47839a231f2e5c503cb428d51359f4e327adb1/skills/supersearch",
       "tags": [
         "search",
         "research"
