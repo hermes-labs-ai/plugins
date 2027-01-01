@@ -76,6 +76,24 @@
       "repository": "https://github.com/hermes-labs-ai/rule-audit"
     },
     {
+      "name": "little-canary",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/hermes-labs-ai/little-canary.git",
+        "ref": "v0.6.0",
+        "sha": "27b18d8453f4f169c31c4cee7a4342b2ec506d3a",
+        "path": "plugins/claude-code"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Security",
+      "description": "Screens submitted prompts in Claude Code and Codex through a separately installed local Little Canary service. Codex skips the check until you trust its hook with /hooks.",
+      "version": "0.6.0",
+      "repository": "https://github.com/hermes-labs-ai/little-canary"
+    },
+    {
       "name": "hermes-jailbench",
       "source": {
         "source": "url",

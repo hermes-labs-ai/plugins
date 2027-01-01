@@ -26,12 +26,12 @@ test('migration preserves the two installed marketplace namespaces', () => {
 });
 
 test('the complete host inventories are mapped once per host in catalog.json', () => {
-  assert.equal(catalog.plugins.length, 22);
+  assert.equal(catalog.plugins.length, 23);
   for (const host of ['claude', 'codex', 'copilot']) {
     const entries = catalog.plugins.filter((plugin) => plugin.targets.includes(host));
     assert.equal(new Set(entries.map((plugin) => plugin.id)).size, entries.length);
   }
-  assert.equal(claude.plugins.length, 17);
+  assert.equal(claude.plugins.length, 18);
   assert.equal(copilot.plugins.length, 14);
   assert.ok(claude.plugins.some(({ name }) => name === 'little-canary'));
   assert.ok(!copilot.plugins.some(({ name }) => name === 'little-canary'));
@@ -89,9 +89,8 @@ test('Little Canary links to its Claude hook release and keeps a separate Skills
   const entry = claude.plugins.find(plugin => plugin.name === 'little-canary');
   assert.equal(entry.source.path, 'plugins/claude-code');
   assert.equal(entry.source.ref, `v${entry.version}`);
-  for (const host of [codex, copilot]) {
-    assert.equal(host.plugins.some(plugin => plugin.name === entry.name), false);
-  }
+  assert.deepEqual(codex.plugins.find(plugin => plugin.name === entry.name).source, entry.source);
+  assert.equal(copilot.plugins.some(plugin => plugin.name === entry.name), false);
   const guide = readFileSync(resolve(root, 'README.md'), 'utf8');
   const release = `https://github.com/hermes-labs-ai/little-canary/tree/${entry.source.ref}/${entry.source.path}`;
   assert.ok(guide.includes(`${release}#set-up`));
@@ -264,13 +263,35 @@ test('Hermes Gate remains pinned and listed-unverified for Codex', () => {
 
 test('Trash Guard selects its native Copilot package while preserving the Claude install', () => {
   const claudePlugin = catalog.plugins.find((candidate) => candidate.id === 'claude-trash-guard');
-  const copilotPlugin = catalog.plugins.find((candidate) => candidate.id === 'agent-trash-guard');
+  const copilotPlugin = catalog.plugins.find(({ id, targets }) => id === 'agent-trash-guard' && targets.includes('copilot'));
   assert.deepEqual(claudePlugin.targets, ['claude']);
   assert.deepEqual(copilotPlugin.targets, ['copilot']);
   assert.equal(claude.plugins.find((candidate) => candidate.name === claudePlugin.id).source.path, 'integrations/claude');
   assert.equal(copilot.plugins.find((candidate) => candidate.name === copilotPlugin.id).source.path, undefined);
   assert.deepEqual(copilotPlugin.capabilities, ['skill', 'hook']);
-  assert.equal(codex.plugins.some((candidate) => candidate.name === copilotPlugin.id), false);
+});
+
+test('agent-trash-guard keeps its name in Claude Code beside the older name', () => {
+  const entry = (id) => claude.plugins.find(({ name }) => name === id);
+  const guard = entry('agent-trash-guard');
+  // The root manifest loads the Claude hook and the skill.
+  assert.equal(guard.source.source, 'url');
+  for (const { version, source } of [guard, entry('claude-trash-guard')]) {
+    assert.equal(source.ref, `v${version}`);
+    assert.equal(source.sha, guard.source.sha);
+  }
+  const guide = readFileSync(resolve(root, 'README.md'), 'utf8');
+  assert.ok(guide.includes('claude plugin install agent-trash-guard@hermes-labs'));
+});
+
+test('the Codex guard is not listed before its next release', () => {
+  const listed = codex.plugins.find(({ name }) => name === 'agent-trash-guard');
+  assert.ok(!listed || listed.version !== '0.1.4');
+});
+
+test('Little Canary says that its Codex hook is off until it is trusted', () => {
+  const { description } = codex.plugins.find(({ name }) => name === 'little-canary');
+  assert.match(description, /Codex skips the check until you trust its hook with \/hooks/);
 });
 
 test('Copilot native manifest cannot be shadowed by a higher-precedence root path', async () => {
