@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "kind": "pilot-proof",
   "host": "claude",
-  "hostVersion": "2.1.346 (Claude Code)",
+  "hostVersion": "2.1.358 (Claude Code)",
   "marketplace": {
     "ref": "hermes-labs-ai/plugins",
-    "resolvedRef": "hermes-labs-ai/plugins@distribution/fidelis-stable-022",
-    "sourceRef": "distribution/fidelis-stable-022",
-    "commit": "f1988be03c6de66dba00b979c9c2bdf7bba08ef5",
+    "resolvedRef": "hermes-labs-ai/plugins@claude/catalog-supersearch-langstate",
+    "sourceRef": "claude/catalog-supersearch-langstate",
+    "commit": "3656a06152bda931aa25268e41b28d49fe199538",
     "name": "hermes-labs",
     "transport": "https",
     "preexisting": false
@@ -24,6 +24,8 @@
     ],
     "plugins": [
       "cc-plugin-agents-md@builtin",
+      "cc-plugin-flag-gate@builtin",
+      "cc-plugin-flag@builtin",
       "cc-plugin-plugin-authoring@builtin",
       "cc-plugin-privacy@builtin",
       "cc-plugin-telemetry@builtin",
@@ -41,6 +43,8 @@
     ],
     "plugins": [
       "cc-plugin-agents-md@builtin",
+      "cc-plugin-flag-gate@builtin",
+      "cc-plugin-flag@builtin",
       "cc-plugin-plugin-authoring@builtin",
       "cc-plugin-privacy@builtin",
       "cc-plugin-telemetry@builtin",
@@ -51,7 +55,7 @@
   "results": [
     {
       "id": "fidelis",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "declared": [
         "skill",
         "mcp"
@@ -59,7 +63,7 @@
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/fidelis",
-        "commit": "fec272d4cd163fc722cb0545d505bd5d7895edf5",
+        "commit": "c0f5780e1eefcb1883f98095a75cf6fef88a4533",
         "path": "claude-plugin"
       },
       "observed": {
@@ -134,14 +138,14 @@
     },
     {
       "id": "hermes-blind",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "declared": [
         "skill"
       ],
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/hermes-blind",
-        "commit": "f5225c9d4645e6d51ae90d54667fcaf04646ada6",
+        "commit": "56b39962666973a151d4c1710b7f4fb3feb4fa5c",
         "path": "claude-plugin"
       },
       "observed": {
@@ -213,8 +217,88 @@
       }
     },
     {
+      "id": "langstate",
+      "version": "0.2.5",
+      "declared": [
+        "skill"
+      ],
+      "compatibility": "listed-unverified",
+      "source": {
+        "repository": "https://github.com/hermes-labs-ai/langstate",
+        "commit": "ed460aca65ac8f1ac87fe348596a973cd73ba23e",
+        "path": "claude-plugin"
+      },
+      "observed": {
+        "inventory": {
+          "skills": {
+            "count": 1,
+            "names": [
+              "langstate-handoff"
+            ]
+          },
+          "agents": {
+            "count": 0,
+            "names": []
+          },
+          "hooks": {
+            "count": 0,
+            "names": []
+          },
+          "mcpServers": {
+            "count": 0,
+            "names": []
+          },
+          "lspServers": {
+            "count": 0,
+            "names": []
+          }
+        },
+        "installedTree": {
+          "resolved": true,
+          "skills": [
+            "langstate-handoff"
+          ],
+          "commands": []
+        }
+      },
+      "checks": [
+        {
+          "capability": "hook",
+          "declared": false,
+          "observed": false,
+          "status": "pass"
+        },
+        {
+          "capability": "mcp",
+          "declared": false,
+          "observed": false,
+          "status": "pass"
+        },
+        {
+          "capability": "skill",
+          "declared": true,
+          "observed": true,
+          "status": "pass",
+          "note": "host reports skills and commands in one Skills bucket; separated from the installed tree"
+        },
+        {
+          "capability": "command",
+          "declared": false,
+          "observed": false,
+          "status": "pass",
+          "note": "host reports skills and commands in one Skills bucket; separated from the installed tree"
+        }
+      ],
+      "verdict": "pass",
+      "lifecycle": {
+        "install": 0,
+        "details": 0,
+        "uninstall": 0
+      }
+    },
+    {
       "id": "lintlang",
-      "version": "0.10.0",
+      "version": "1.0.1",
       "declared": [
         "skill",
         "hook"
@@ -222,7 +306,7 @@
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/lintlang",
-        "commit": "cdc8a88c1fb212a5384728ab0a2f5e4ca74107c9",
+        "commit": "5bea0a6b6bdf3d51d8a20bc4d8b78c8e7706c888",
         "path": "integrations/claude-code"
       },
       "observed": {
@@ -458,14 +542,14 @@
     },
     {
       "id": "little-canary",
-      "version": "0.5.1",
+      "version": "0.6.0",
       "declared": [
         "hook"
       ],
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/little-canary",
-        "commit": "5587b5565e90057785c3f30a03f58337cfeadee6",
+        "commit": "27b18d8453f4f169c31c4cee7a4342b2ec506d3a",
         "path": "plugins/claude-code"
       },
       "observed": {
@@ -1184,14 +1268,14 @@
     },
     {
       "id": "supersearch",
-      "version": "0.13.2",
+      "version": "0.14.0",
       "declared": [
         "skill"
       ],
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/supersearch",
-        "commit": "7a9020f6eba331268cc8d13053b62240bd6a91f3",
+        "commit": "ed41192b9c8908a1faeda2095eaf012c99260752",
         "path": "."
       },
       "observed": {
@@ -1342,8 +1426,8 @@
     }
   ],
   "summary": {
-    "total": 16,
-    "pass": 16,
+    "total": 17,
+    "pass": 17,
     "fail": 0,
     "unresolved": 0
   },
@@ -1357,7 +1441,7 @@
       "status": 0
     },
     {
-      "command": "claude plugin marketplace add hermes-labs-ai/plugins@distribution/fidelis-stable-022",
+      "command": "claude plugin marketplace add hermes-labs-ai/plugins@claude/catalog-supersearch-langstate",
       "status": 0
     },
     {
@@ -1386,6 +1470,18 @@
     },
     {
       "command": "claude plugin uninstall hermes-blind@hermes-labs",
+      "status": 0
+    },
+    {
+      "command": "claude plugin install langstate@hermes-labs",
+      "status": 0
+    },
+    {
+      "command": "claude plugin details langstate@hermes-labs",
+      "status": 0
+    },
+    {
+      "command": "claude plugin uninstall langstate@hermes-labs",
       "status": 0
     },
     {
