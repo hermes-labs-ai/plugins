@@ -412,15 +412,24 @@ catalog fails with `Cannot add marketplace "hermes-labs"`, close your Claude Cod
 sessions and do both steps, one right after the other:
 
 1. In `~/.claude/settings.json`, find `hermes-labs` under
-   `extraKnownMarketplaces` and set its `repo` to `hermes-labs-ai/plugins`.
+   `extraKnownMarketplaces`. Note its old `source`, then replace the whole
+   `source` object with this one:
+
+   ```json
+   "source": { "source": "github", "repo": "hermes-labs-ai/plugins" }
+   ```
+
 2. Run `claude plugin marketplace add hermes-labs-ai/plugins`.
+
+If you do not have the plugin yet, also run
+`claude plugin install agent-trash-guard@hermes-labs`.
 
 **Between the two steps your `hermes-labs` plugins do not load, so deletes are not
 blocked.** After step 2 succeeds, `agent-trash-guard` blocks again without a new install.
 `claude plugin list` should show it as enabled. A note there about marketplace
 changes that are not applied is harmless for 0.1.4.
 
-If step 2 fails, put the old `repo` value back before you open Claude Code again.
+If step 2 fails, put the old `source` object back before you open Claude Code again.
 Before you go on working, check the guard with a file you do not need, as described
 above.
 
