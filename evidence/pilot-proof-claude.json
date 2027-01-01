@@ -5,9 +5,9 @@
   "hostVersion": "2.1.358 (Claude Code)",
   "marketplace": {
     "ref": "hermes-labs-ai/plugins",
-    "resolvedRef": "hermes-labs-ai/plugins@claude/catalog-supersearch-langstate",
-    "sourceRef": "claude/catalog-supersearch-langstate",
-    "commit": "3656a06152bda931aa25268e41b28d49fe199538",
+    "resolvedRef": "hermes-labs-ai/plugins@claude/trash-guard-claude-canary-codex",
+    "sourceRef": "claude/trash-guard-claude-canary-codex",
+    "commit": "dbd858e78d94e8f04abc6e83533b1af4189963f8",
     "name": "hermes-labs",
     "transport": "https",
     "preexisting": false
@@ -600,6 +600,89 @@
           "capability": "skill",
           "declared": false,
           "observed": false,
+          "status": "pass",
+          "note": "host reports skills and commands in one Skills bucket; separated from the installed tree"
+        },
+        {
+          "capability": "command",
+          "declared": false,
+          "observed": false,
+          "status": "pass",
+          "note": "host reports skills and commands in one Skills bucket; separated from the installed tree"
+        }
+      ],
+      "verdict": "pass",
+      "lifecycle": {
+        "install": 0,
+        "details": 0,
+        "uninstall": 0
+      }
+    },
+    {
+      "id": "agent-trash-guard",
+      "version": "0.1.4",
+      "declared": [
+        "skill",
+        "hook"
+      ],
+      "compatibility": "listed-unverified",
+      "source": {
+        "repository": "https://github.com/hermes-labs-ai/agent-trash-guard",
+        "commit": "e0c62aeca4bdf085970b1c1ce720335ecb02ab92",
+        "path": "."
+      },
+      "observed": {
+        "inventory": {
+          "skills": {
+            "count": 1,
+            "names": [
+              "agent-trash-guard"
+            ]
+          },
+          "agents": {
+            "count": 0,
+            "names": []
+          },
+          "hooks": {
+            "count": 1,
+            "names": [
+              "PreToolUse"
+            ]
+          },
+          "mcpServers": {
+            "count": 0,
+            "names": []
+          },
+          "lspServers": {
+            "count": 0,
+            "names": []
+          }
+        },
+        "installedTree": {
+          "resolved": true,
+          "skills": [
+            "agent-trash-guard"
+          ],
+          "commands": []
+        }
+      },
+      "checks": [
+        {
+          "capability": "hook",
+          "declared": true,
+          "observed": true,
+          "status": "pass"
+        },
+        {
+          "capability": "mcp",
+          "declared": false,
+          "observed": false,
+          "status": "pass"
+        },
+        {
+          "capability": "skill",
+          "declared": true,
+          "observed": true,
           "status": "pass",
           "note": "host reports skills and commands in one Skills bucket; separated from the installed tree"
         },
@@ -1426,8 +1509,8 @@
     }
   ],
   "summary": {
-    "total": 17,
-    "pass": 17,
+    "total": 18,
+    "pass": 18,
     "fail": 0,
     "unresolved": 0
   },
@@ -1441,7 +1524,7 @@
       "status": 0
     },
     {
-      "command": "claude plugin marketplace add hermes-labs-ai/plugins@claude/catalog-supersearch-langstate",
+      "command": "claude plugin marketplace add hermes-labs-ai/plugins@claude/trash-guard-claude-canary-codex",
       "status": 0
     },
     {
@@ -1530,6 +1613,18 @@
     },
     {
       "command": "claude plugin uninstall little-canary@hermes-labs",
+      "status": 0
+    },
+    {
+      "command": "claude plugin install agent-trash-guard@hermes-labs",
+      "status": 0
+    },
+    {
+      "command": "claude plugin details agent-trash-guard@hermes-labs",
+      "status": 0
+    },
+    {
+      "command": "claude plugin uninstall agent-trash-guard@hermes-labs",
       "status": 0
     },
     {
