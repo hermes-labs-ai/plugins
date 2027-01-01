@@ -9,7 +9,7 @@ const tasks = [
   ['hermes-rubric', 'Assess a document against evidence', 'Give the agent the artifact and criteria. Get cited findings. A score needs a model and cannot authorize release.'],
   ['hermes-blind', 'Recover the first request', 'CLI or uvx and a local Claude Code or Codex log. Check the recovered turn against later edits. Copilot logs are unsupported.'],
   ['langstate', 'Check a handoff for omissions', '[Original and handoff](#check-a-handoff-with-langstate), uv or Python 3.10+. See missing phrases. Review meaning separately.'],
-  ['fidelis', 'Recall a saved decision', 'uvx and a local service. [Check permissions first](#recall-a-decision-with-fidelis). Claude Code can also write notes. Codex and Copilot plugins only read.'],
+  ['fidelis', 'Recall a saved decision', 'uvx and a local service. [Check permissions first](#recall-a-decision-with-fidelis). Claude Code can also write notes. Codex and Copilot MCP tools only read. The skill can also write over HTTP with shell access.'],
   ['intent-verify', 'Compare a spec with a repository', 'Markdown requirements and intent-verify or uvx. Review possible matches. A mention cannot prove implementation.'],
   ['quick-gate-python', 'Check Python changes', 'Python 3.10+, pygate-ci and project checks. Read the first failure. Later checks may not have run.'],
   ['quick-gate-js', 'Check JS or TypeScript changes', 'Node 18+, quick-gate and project dependencies. Get a verdict for configured checks only.'],
@@ -18,7 +18,7 @@ const tasks = [
   ['agent-kickstart', 'Start a first project', 'Empty folder and Node 18+. Pick a guided starting point. You still build and test it.'],
   ['agent-trash-guard', 'Catch permanent shell deletes', '[Python 3 and hooks](#block-permanent-deletes-with-agent-trash-guard). Block common deletes and use recoverable trash. Keep backups.'],
   ['claude-trash-guard', 'Keep an existing deletion hook', 'Legacy Python 3 hook only. No trash skill. Never install both guard names.'],
-  ['hermes-jailbench', 'Review a refusal regression', 'With saved benchmark reports, compare refusal labels. Keyword scoring can miss context. A clean run cannot certify safety.'],
+  ['hermes-jailbench', 'Review a refusal regression', 'Compare refusal labels in saved reports. Live evaluation requires an authorized model endpoint and may need an API key. Keyword scoring can miss context. A clean run cannot certify safety.'],
   ['hermeneutic-gate', 'Get a warning when Claude stops', 'Skip this legacy hook. Current warning delivery is unsupported. Run the Hermeneutic CLI explicitly for a draft check.'],
 ];
 
@@ -59,7 +59,7 @@ export function taskChooser(catalog) {
     '**Only have a pasted report?** Use the [Claude directory editions](#claude-directory-editions) for redacted LintLang or SuperSearch summaries. They cannot scan local files or search live.', '',
     '**Only want to try a saved search comparison?** [Try the browser example](https://hermes-labs-ai.github.io/supersearch/START.html) without installing anything.',
     '',
-    'Find your task, then replace `ID` in your host’s terminal command. Add the marketplace once. Skip that step if it already points here. Restart your client after installing.',
+    'Find your task, then replace `ID` in your host’s terminal command. Add the marketplace once. If already added, refresh a stale catalog with `codex plugin marketplace upgrade hermes-labs` or `copilot plugin marketplace update hermes-labs-copilot` in the relevant client. Restart after installing.',
     '',
     '| Host | First setup | Install one plugin |',
     '|---|---|---|',

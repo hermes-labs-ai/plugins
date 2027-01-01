@@ -66,7 +66,10 @@ inputs and need no model or API key.
 
 ## Check a teammate's checkout
 
-Run `apm audit --ci` **before** reinstalling. A changed managed file
+For a fresh clone with just the manifest and lockfile, follow
+[Restore a clean project](#restore-a-clean-project) first.
+
+If the skills are already installed, run `apm audit --ci` **before** reinstalling. A changed managed file
 should fail the audit and leave the lockfile intact. Review the change
 and preserve the edited file outside the managed directory before
 restoring. Run `apm install --frozen` and then `apm audit --ci` again.

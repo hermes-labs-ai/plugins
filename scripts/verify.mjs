@@ -20,7 +20,11 @@ check(catalog.catalog?.namespaces?.claude === 'hermes-labs', 'Claude namespace m
 check(catalog.catalog?.namespaces?.codex === 'hermes-labs', 'Codex namespace must remain hermes-labs');
 check(catalog.catalog?.namespaces?.copilot === 'hermes-labs-copilot', 'Copilot namespace must remain hermes-labs-copilot');
 
-await syncDiscovery(catalog);
+try {
+  await syncDiscovery(catalog);
+} catch (error) {
+  errors.push(error.message);
+}
 const pins = JSON.parse(await readFile(resolve(root, 'evidence/skillshare-digests.json'), 'utf8'));
 const configuredSkills = catalog.portableSkills;
 const sourcePattern = /^https:\/\/github\.com\/hermes-labs-ai\/([a-zA-Z0-9][a-zA-Z0-9_.-]*)\/tree\/([0-9a-f]{40})\/(skills\/[a-z0-9][a-z0-9-]*)$/;
@@ -208,8 +212,12 @@ for (const forbidden of ['marketplace.json', '.plugin/marketplace.json']) {
   }
 }
 
-const guide = await readFile(resolve(root, 'README.md'), 'utf8');
-check(guide === updateChooser(guide, catalog), 'README.md task chooser is stale. Run npm run generate.');
+try {
+  const guide = await readFile(resolve(root, 'README.md'), 'utf8');
+  check(guide === updateChooser(guide, catalog), 'README.md task chooser is stale. Run npm run generate.');
+} catch (error) {
+  errors.push(error.message);
+}
 
 const generate = spawnSync(process.execPath, [resolve(root, 'scripts/generate.mjs')], {
   cwd: root,
@@ -234,7 +242,7 @@ if (network) {
           `${skill.name}: pinned SKILL.md name does not match`);
       }
     } catch (error) {
-      errors.push(`${skill.name}: could not fetch pinned skill: ${error.message}`);
+      errors.push(`${skill.name}: could not validate pinned skill: ${error.message}`);
     }
   }
 

@@ -130,7 +130,7 @@ test('LangState installs its handoff skill in Claude Code and Codex and states w
   assert.ok(guide.includes(`https://pypi.org/project/langstate/${entry.version}/`));
 });
 
-test('Fidelis writes only in Claude Code; Codex and Copilot stay on the read-only release', () => {
+test('Fidelis exposes write tools through MCP only in Claude Code', () => {
   const pins = {
     claude: ['0.3.0', 'c0f5780e1eefcb1883f98095a75cf6fef88a4533'],
     codex: ['0.2.2', 'fec272d4cd163fc722cb0545d505bd5d7895edf5'],
@@ -208,6 +208,8 @@ test('the generator is byte-for-byte deterministic', () => {
     '.agents/plugins/marketplace.json',
     '.github/plugin/marketplace.json',
     'skillshare-hub.json',
+    'README.md',
+    'llms.txt',
   ];
   const before = paths.map(digest);
   execFileSync(process.execPath, [resolve(root, 'scripts/generate.mjs')], { cwd: root });

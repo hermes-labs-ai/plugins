@@ -48,7 +48,7 @@ test('chooser preserves host limits and routes report-only and no-install tasks 
   assert.match(chooser, /browser example.*without installing/);
   assert.match(chooser, /claude-trash-guard.*Never install both/);
   assert.match(chooser, /hermeneutic-gate.*warning delivery is unsupported/);
-  assert.match(chooser, /fidelis.*Check permissions first.*only read/);
+  assert.match(chooser, /fidelis.*Check permissions first.*MCP tools only read.*write over HTTP with shell access/);
   assert.match(chooser, /little-canary.*trust the hook/);
   assert.match(chooser, /hermes-blind.*Copilot logs are unsupported/);
 });
