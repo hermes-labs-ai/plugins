@@ -1,0 +1,8 @@
+name: langstate-handoff-team
+version: 1.0.0
+targets:
+  - claude
+  - codex
+dependencies:
+  apm:
+    - hermes-labs-ai/langstate/.agents/skills/langstate-handoff#ed460aca65ac8f1ac87fe348596a973cd73ba23e

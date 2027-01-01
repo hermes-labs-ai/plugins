@@ -10,7 +10,7 @@ installable plugin root with a manifest and a primary-task acceptance test.
 Public installs must not depend on a developer checkout or an organization SSH
 key.
 
-Update only `catalog.json` by hand. Each entry must name:
+Edit the source entry in `catalog.json`. Each entry must name:
 
 - the stable plugin identifier;
 - the public product repository and plugin-root path;
@@ -18,7 +18,12 @@ Update only `catalog.json` by hand. Each entry must name:
 - the actual capability types;
 - the exact target hosts and an honest compatibility status for each host.
 
-Then run:
+For a new plugin ID, add a task in `scripts/task-chooser.mjs` with
+prerequisites, expected result and capability limits. For a new or updated
+Skillshare source, review the pinned `SKILL.md` and update its source URL
+and SHA-256 digest in `evidence/skillshare-digests.json`.
+
+Then run
 
 ```bash
 npm run generate
@@ -27,7 +32,8 @@ npm run verify
 npm run verify:network
 ```
 
-Commit the input and generated manifests together. Pull requests that edit a
+Commit the inputs with all generated changes to the three manifests,
+`README.md`, `llms.txt` and `skillshare-hub.json`. Pull requests that edit a
 generated manifest without the corresponding catalog change will fail.
 
 ## Compatibility claims

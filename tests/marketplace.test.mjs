@@ -32,7 +32,7 @@ test('the complete host inventories are mapped once per host in catalog.json', (
     assert.equal(new Set(entries.map((plugin) => plugin.id)).size, entries.length);
   }
   assert.equal(claude.plugins.length, 18);
-  assert.equal(copilot.plugins.length, 14);
+  assert.equal(copilot.plugins.length, 15);
   assert.ok(claude.plugins.some(({ name }) => name === 'little-canary'));
   assert.ok(!copilot.plugins.some(({ name }) => name === 'little-canary'));
   assert.deepEqual(
@@ -43,6 +43,14 @@ test('the complete host inventories are mapped once per host in catalog.json', (
     copilot.plugins.map((plugin) => plugin.name),
     catalog.plugins.filter((plugin) => plugin.targets.includes('copilot')).map((plugin) => plugin.id),
   );
+});
+
+test('Copilot uses the same SuperSearch release as Claude Code and Codex', () => {
+  const releases = [claude, codex, copilot].map(host => host.plugins.find(entry => entry.name === 'supersearch'));
+  for (const entry of releases) {
+    assert.equal(entry.version, releases[0].version);
+    assert.deepEqual(entry.source, releases[0].source);
+  }
 });
 
 test('every catalog source is immutable and avoids organization SSH dependencies', () => {
@@ -108,18 +116,21 @@ test('Agent Signage selects the native Copilot hook without moving its Claude bu
   assert.equal(copilotSignage.version, '0.2.1');
 });
 
-test('LangState installs its handoff skill in Claude Code and states what it cannot do', () => {
+test('LangState installs its handoff skill in Claude Code and Codex and states what it cannot do', () => {
   const entry = claude.plugins.find(({ name }) => name === 'langstate');
   assert.doesNotMatch(entry.source.sha, /^0{40}$/, 'replace the placeholder with the merged LangState commit');
   assert.equal(entry.source.path, 'claude-plugin');
-  for (const host of [codex, copilot]) assert.ok(!host.plugins.some(({ name }) => name === entry.name));
+  const codexEntry = codex.plugins.find(({ name }) => name === entry.name);
+  assert.deepEqual(codexEntry.source, entry.source);
+  assert.equal(codexEntry.version, entry.version);
+  assert.ok(!copilot.plugins.some(({ name }) => name === entry.name));
   assert.match(entry.description, /Cannot prevent or undo compaction/);
   const guide = readFileSync(resolve(root, 'README.md'), 'utf8');
   assert.ok(guide.includes(`claude plugin install ${entry.name} --marketplace hermes-labs-ai/plugins`));
   assert.ok(guide.includes(`https://pypi.org/project/langstate/${entry.version}/`));
 });
 
-test('Fidelis writes only in Claude Code; Codex and Copilot stay on the read-only release', () => {
+test('Fidelis exposes write tools through MCP only in Claude Code', () => {
   const pins = {
     claude: ['0.3.0', 'c0f5780e1eefcb1883f98095a75cf6fef88a4533'],
     codex: ['0.2.2', 'fec272d4cd163fc722cb0545d505bd5d7895edf5'],
@@ -197,6 +208,8 @@ test('the generator is byte-for-byte deterministic', () => {
     '.agents/plugins/marketplace.json',
     '.github/plugin/marketplace.json',
     'skillshare-hub.json',
+    'README.md',
+    'llms.txt',
   ];
   const before = paths.map(digest);
   execFileSync(process.execPath, [resolve(root, 'scripts/generate.mjs')], { cwd: root });

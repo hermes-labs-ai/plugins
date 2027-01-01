@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import { checkBytes, syncDiscovery } from './discovery.mjs';
+import { updateChooser } from './task-chooser.mjs';
 import { access, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -18,6 +20,12 @@ check(catalog.catalog?.namespaces?.claude === 'hermes-labs', 'Claude namespace m
 check(catalog.catalog?.namespaces?.codex === 'hermes-labs', 'Codex namespace must remain hermes-labs');
 check(catalog.catalog?.namespaces?.copilot === 'hermes-labs-copilot', 'Copilot namespace must remain hermes-labs-copilot');
 
+try {
+  await syncDiscovery(catalog);
+} catch (error) {
+  errors.push(error.message);
+}
+const pins = JSON.parse(await readFile(resolve(root, 'evidence/skillshare-digests.json'), 'utf8'));
 const configuredSkills = catalog.portableSkills;
 const sourcePattern = /^https:\/\/github\.com\/hermes-labs-ai\/([a-zA-Z0-9][a-zA-Z0-9_.-]*)\/tree\/([0-9a-f]{40})\/(skills\/[a-z0-9][a-z0-9-]*)$/;
 const portableSkills = Array.isArray(configuredSkills) ? configuredSkills.filter((skill) =>
@@ -37,6 +45,9 @@ if (configuredSkills !== undefined) {
       && new Set(skill.tags).size === skill.tags.length,
       `${skill.name}: expected one to three unique Skillshare tags`);
     check(!portableSkillNames.has(skill.name), `${skill.name}: duplicate Skillshare name`);
+    const pin = pins[skill.name];
+    check(pin?.source === skill.source && /^[a-f0-9]{64}$/.test(pin?.sha256),
+      skill.name + ' needs a reviewed SKILL.md digest for this source');
     portableSkillNames.add(skill.name);
   }
 }
@@ -92,7 +103,7 @@ for (const plugin of catalog.plugins) {
   }
 }
 
-const expectedCounts = { claude: 18, copilot: 14 };
+const expectedCounts = { claude: 18, copilot: 15 };
 for (const [host, expected] of Object.entries(expectedCounts)) {
   check(pluginsFor(catalog, host).length === expected, `${host}: expected preserved inventory of ${expected}`);
 }
@@ -201,6 +212,13 @@ for (const forbidden of ['marketplace.json', '.plugin/marketplace.json']) {
   }
 }
 
+try {
+  const guide = await readFile(resolve(root, 'README.md'), 'utf8');
+  check(guide === updateChooser(guide, catalog), 'README.md task chooser is stale. Run npm run generate.');
+} catch (error) {
+  errors.push(error.message);
+}
+
 const generate = spawnSync(process.execPath, [resolve(root, 'scripts/generate.mjs')], {
   cwd: root,
   encoding: 'utf8',
@@ -217,12 +235,14 @@ if (network) {
       const response = await fetch(url, { signal: AbortSignal.timeout(15_000) });
       check(response.ok, `${skill.name}: pinned skill returned HTTP ${response.status}`);
       if (response.ok) {
-        const text = await response.text();
+        const bytes = Buffer.from(await response.arrayBuffer());
+        checkBytes(skill, bytes, pins[skill.name]);
+        const text = bytes.toString('utf8');
         check(text.startsWith('---\n') && text.split('\n---', 1)[0].split('\n').includes(`name: ${skill.name}`),
           `${skill.name}: pinned SKILL.md name does not match`);
       }
     } catch (error) {
-      errors.push(`${skill.name}: could not fetch pinned skill: ${error.message}`);
+      errors.push(`${skill.name}: could not validate pinned skill: ${error.message}`);
     }
   }
 

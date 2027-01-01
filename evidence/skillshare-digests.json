@@ -1,0 +1,22 @@
+{
+  "lintlang": {
+    "source": "https://github.com/hermes-labs-ai/lintlang/tree/5bea0a6b6bdf3d51d8a20bc4d8b78c8e7706c888/skills/lintlang",
+    "sha256": "06a3bd2410d6a57f5e7ecd9f3b20477afd41931342368e45ab009e90b1cb1b57"
+  },
+  "little-canary": {
+    "source": "https://github.com/hermes-labs-ai/little-canary/tree/cdd4c1b672aa02c2db6487318b0bed620866558c/skills/little-canary",
+    "sha256": "32ceaec832e14fe0a7893d3216f02ef1e6050295cea2d491df29a697fe211289"
+  },
+  "supersearch": {
+    "source": "https://github.com/hermes-labs-ai/supersearch/tree/ed41192b9c8908a1faeda2095eaf012c99260752/skills/supersearch",
+    "sha256": "1639ff392cd347d8eba479749d39bb203ee7d7ff25e4a564fd22f985b56f7c61"
+  },
+  "hermes-blind": {
+    "source": "https://github.com/hermes-labs-ai/hermes-blind/tree/e8301bccdfed3de535c23a12bf93244f72a063b2/skills/hermes-blind",
+    "sha256": "434f02aae99eb6f9809cb1aedce04d3ac8a27117cdfe7fd67ee2361edb685b88"
+  },
+  "hermes-rubric": {
+    "source": "https://github.com/hermes-labs-ai/hermes-rubric/tree/9376f4b0c2a31dcc9f80fda154243c8e4ac1428f/skills/hermes-rubric",
+    "sha256": "fe9fc06d70262fca137231c074cb47a5177a4659b1eabdd87be8044ba866bfa2"
+  }
+}

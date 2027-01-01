@@ -1,0 +1,8 @@
+name: hermes-rubric-team
+version: 1.0.0
+targets:
+  - claude
+  - codex
+dependencies:
+  apm:
+    - hermes-labs-ai/hermes-rubric/skills/hermes-rubric#9376f4b0c2a31dcc9f80fda154243c8e4ac1428f

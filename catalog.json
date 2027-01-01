@@ -38,6 +38,24 @@
       "description": "Screen inbound text for prompt injection and report a routing decision with explicit coverage.",
       "source": "https://github.com/hermes-labs-ai/little-canary/tree/cdd4c1b672aa02c2db6487318b0bed620866558c/skills/little-canary",
       "tags": ["ai", "security"]
+    },
+    {
+      "name": "supersearch",
+      "description": "Search public sources or inspect a saved search receipt to tell an empty result from a failed provider.",
+      "source": "https://github.com/hermes-labs-ai/supersearch/tree/ed41192b9c8908a1faeda2095eaf012c99260752/skills/supersearch",
+      "tags": ["search", "research"]
+    },
+    {
+      "name": "hermes-blind",
+      "description": "Recover the first user request from a local Claude Code or Codex session log and check it against the original.",
+      "source": "https://github.com/hermes-labs-ai/hermes-blind/tree/e8301bccdfed3de535c23a12bf93244f72a063b2/skills/hermes-blind",
+      "tags": ["workflow", "session-recovery"]
+    },
+    {
+      "name": "hermes-rubric",
+      "description": "Render a saved assessment locally or score an artifact against cited evidence with a configured model backend.",
+      "source": "https://github.com/hermes-labs-ai/hermes-rubric/tree/9376f4b0c2a31dcc9f80fda154243c8e4ac1428f/skills/hermes-rubric",
+      "tags": ["evaluation", "code-review"]
     }
   ],
   "plugins": [
@@ -47,6 +65,7 @@
       "version": "0.3.0",
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/fidelis",
+      "homepage": "https://hermes-labs.ai/fidelis",
       "source": {
         "path": "claude-plugin",
         "ref": "v0.3.0",
@@ -71,6 +90,7 @@
       "version": "0.2.2",
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/fidelis",
+      "homepage": "https://github.com/hermes-labs-ai/fidelis/tree/fec272d4cd163fc722cb0545d505bd5d7895edf5/claude-plugin",
       "source": {
         "path": "claude-plugin",
         "ref": "v0.2.2",
@@ -96,6 +116,7 @@
       "version": "0.5.0",
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/hermes-blind",
+      "homepage": "https://hermes-labs.ai/hermes-blind",
       "source": {
         "path": "claude-plugin",
         "ref": "v0.5.0",
@@ -128,14 +149,15 @@
         "commit": "ed460aca65ac8f1ac87fe348596a973cd73ba23e"
       },
       "targets": [
-        "claude"
+        "claude",
+        "codex"
       ],
       "capabilities": [
         "skill"
       ],
       "compatibility": {
         "claude": "listed-unverified",
-        "codex": "unsupported",
+        "codex": "listed-unverified",
         "copilot": "unsupported"
       }
     },
@@ -145,6 +167,7 @@
       "version": "1.0.1",
       "category": "development",
       "repository": "https://github.com/hermes-labs-ai/lintlang",
+      "homepage": "https://hermes-labs.ai/lintlang",
       "source": {
         "path": "integrations/claude-code",
         "ref": "v1.0.1",
@@ -170,6 +193,7 @@
       "version": "0.1.0",
       "category": "development",
       "repository": "https://github.com/hermes-labs-ai/lintlang",
+      "homepage": "https://hermes-labs.ai/lintlang",
       "source": {
         "path": "integrations/copilot-cli",
         "ref": "v1.0.1",
@@ -193,6 +217,7 @@
       "version": "0.5.0",
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/rule-audit",
+      "homepage": "https://github.com/hermes-labs-ai/rule-audit",
       "source": {
         "path": ".",
         "ref": "v0.5.0",
@@ -219,6 +244,7 @@
       "version": "1.2.3",
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/hermes-rubric",
+      "homepage": "https://hermes-labs.ai/hermes-rubric",
       "source": {
         "path": ".",
         "ref": "v1.3.3",
@@ -242,6 +268,7 @@
       "version": "0.1.7",
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/hermeneutic",
+      "homepage": "https://github.com/hermes-labs-ai/hermeneutic/blob/7266a47d2ad6985c2dabf52207fae0ce42fbe0c3/integrations/claude-code.md#standalone-claude-plugin-stop-gate",
       "source": {
         "path": "claude-plugin",
         "ref": "main",
@@ -265,6 +292,7 @@
       "version": "0.6.0",
       "category": "security",
       "repository": "https://github.com/hermes-labs-ai/little-canary",
+      "homepage": "https://hermes-labs.ai/little-canary",
       "source": {
         "path": "plugins/claude-code",
         "ref": "v0.6.0",
@@ -289,6 +317,7 @@
       "version": "0.1.4",
       "category": "development",
       "repository": "https://github.com/hermes-labs-ai/agent-trash-guard",
+      "homepage": "https://github.com/hermes-labs-ai/agent-trash-guard",
       "source": {
         "path": ".",
         "ref": "v0.1.4",
@@ -313,6 +342,7 @@
       "version": "0.1.4",
       "category": "development",
       "repository": "https://github.com/hermes-labs-ai/agent-trash-guard",
+      "homepage": "https://github.com/hermes-labs-ai/agent-trash-guard",
       "source": {
         "path": ".",
         "ref": "main",
@@ -337,6 +367,7 @@
       "version": "0.1.4",
       "category": "development",
       "repository": "https://github.com/hermes-labs-ai/agent-trash-guard",
+      "homepage": "https://github.com/hermes-labs-ai/agent-trash-guard",
       "source": {
         "path": "integrations/claude",
         "ref": "v0.1.4",
@@ -573,7 +604,8 @@
       },
       "targets": [
         "claude",
-        "codex"
+        "codex",
+        "copilot"
       ],
       "capabilities": [
         "skill"
@@ -581,7 +613,7 @@
       "compatibility": {
         "claude": "listed-unverified",
         "codex": "listed-unverified",
-        "copilot": "unsupported"
+        "copilot": "listed-unverified"
       }
     },
     {

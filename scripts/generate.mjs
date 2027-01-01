@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 
-import { mkdir } from 'node:fs/promises';
+import { syncDiscovery } from './discovery.mjs';
+import { updateChooser } from './task-chooser.mjs';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import {
   externalSource,
@@ -90,6 +92,12 @@ const copilotCompatibility = {
 };
 
 if (!onlyCompat) {
+  await syncDiscovery(catalog, true);
+  const guide = resolve(root, 'README.md');
+  const current = await readFile(guide, 'utf8');
+  const updated = updateChooser(current, catalog);
+  if (updated !== current) await writeFile(guide, updated);
+
   await Promise.all([
     mkdir(resolve(root, '.claude-plugin'), { recursive: true }),
     mkdir(resolve(root, '.agents/plugins'), { recursive: true }),

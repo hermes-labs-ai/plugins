@@ -6,7 +6,7 @@ Canonical distribution catalog for Hermes Labs agent plugins. Product
 implementations, MCP servers, skills, hooks, and release workflows remain in
 their product repositories. This repository owns:
 
-- `catalog.json`, the single reviewed build input;
+- `catalog.json` for plugin metadata, `scripts/task-chooser.mjs` for task descriptions and `evidence/skillshare-digests.json` for reviewed skill hashes;
 - `scripts/generate.mjs`, which deterministically emits native host manifests;
 - `scripts/verify.mjs`, which checks identifiers, host claims, immutable pins,
   generated output, and optionally the pinned upstream manifests.
@@ -38,6 +38,48 @@ one yourself.
 
 Then [check one tool call](https://github.com/hermes-labs-ai/.github#verify-the-connection).
 The example returns 20 missing cases and a pass rate between 72% and 92%.
+
+<!-- task-chooser:start -->
+### Choose a plugin by task
+
+**Only have a pasted report?** Use the [Claude directory editions](#claude-directory-editions) for redacted LintLang or SuperSearch summaries. They cannot scan local files or search live.
+
+**Only want to try a saved search comparison?** [Try the browser example](https://hermes-labs-ai.github.io/supersearch/START.html) without installing anything.
+
+Find your task, then replace `ID` in your host’s terminal command. Add the marketplace once. If already added, refresh a stale catalog with `codex plugin marketplace upgrade hermes-labs` or `copilot plugin marketplace update hermes-labs-copilot` in the relevant client. Restart after installing.
+
+| Host | First setup | Install one plugin |
+|---|---|---|
+| Claude Code | `claude plugin marketplace add hermes-labs-ai/plugins` | `claude plugin install ID@hermes-labs` |
+| Codex | `codex plugin marketplace add hermes-labs-ai/plugins` | `codex plugin add ID@hermes-labs` |
+| Copilot CLI | `copilot plugin marketplace add hermes-labs-ai/plugins` | `copilot plugin install ID@hermes-labs-copilot` |
+
+These are [catalog listings](#capability-language). Runtime checks vary by host. Check prerequisites before installing. Share only inputs your model provider may see.
+
+| I want to… | Plugin ID | Listed hosts and plugin versions where they differ | What you need and what to expect |
+|---|---|---|---|
+| Scan local agent instructions | `lintlang` | Claude Code 1.0.1, Codex 1.0.1, Copilot CLI 0.1.0 | Python 3.10+ with LintLang CLI or uvx. See conflicting lines. Only Claude Code offers the post-edit hook, which needs the installed CLI. |
+| Find contradictions in a system prompt | `rule-audit` | Claude Code, Codex, Copilot CLI | rule-audit or uvx. See conflicting rules. Static checks cannot predict model behavior. |
+| Screen submitted prompts | `little-canary` | Claude Code, Codex | [Local service](#screen-prompts-in-claude-code-with-little-canary). Get a prompt verdict. Tool calls are outside scope. Codex skips screening until you trust the hook in /hooks. |
+| Search public sources | `supersearch` | Claude Code, Codex, Copilot CLI | SuperSearch CLI and network. See URLs and provider failures. Check the sources before citing them. |
+| Bound a pass rate with missing grades | `evidence-review` | Claude Code, Codex, Copilot CLI | Hosted MCP and shareable counts. Get best and worst cases. Missing grades stay unknown. |
+| Assess a document against evidence | `hermes-rubric` | Copilot CLI | Give the agent the artifact and criteria. Get cited findings. A score needs a model and cannot authorize release. |
+| Recover the first request | `hermes-blind` | Claude Code, Codex, Copilot CLI | CLI or uvx and a local Claude Code or Codex log. Check the recovered turn against later edits. Copilot logs are unsupported. |
+| Check a handoff for omissions | `langstate` | Claude Code, Codex | [Original and handoff](#check-a-handoff-with-langstate), uv or Python 3.10+. See missing phrases. Review meaning separately. |
+| Recall a saved decision | `fidelis` | Claude Code 0.3.0, Codex 0.2.2, Copilot CLI 0.2.2 | uvx and a local service. [Check permissions first](#recall-a-decision-with-fidelis). Claude Code can also write notes. Codex and Copilot MCP tools only read. The skill can also write over HTTP with shell access. |
+| Compare a spec with a repository | `intent-verify` | Claude Code, Codex, Copilot CLI | Markdown requirements and intent-verify or uvx. Review possible matches. A mention cannot prove implementation. |
+| Check Python changes | `quick-gate-python` | Claude Code, Codex, Copilot CLI | Python 3.10+, pygate-ci and project checks. Read the first failure. Later checks may not have run. |
+| Check JS or TypeScript changes | `quick-gate-js` | Claude Code, Codex, Copilot CLI | Node 18+, quick-gate and project dependencies. Get a verdict for configured checks only. |
+| Check completion evidence | `hermes-gate` | Claude Code, Codex, Copilot CLI | Adopted repo with a Gate profile and runner. Review receipts. Installation alone cannot confirm hook enforcement. |
+| Notice a checkout falling behind | `agent-signage` | Claude Code, Copilot CLI | Git upstream and Python 3.9+. Claude Code warns before file operations. Copilot needs the agent-signage package and reports after supported operations. Neither syncs. |
+| Start a first project | `agent-kickstart` | Claude Code, Copilot CLI | Empty folder and Node 18+. Pick a guided starting point. You still build and test it. |
+| Catch permanent shell deletes | `agent-trash-guard` | Claude Code, Copilot CLI | [Python 3 and hooks](#block-permanent-deletes-with-agent-trash-guard). Block common deletes and use recoverable trash. Keep backups. |
+| Keep an existing deletion hook | `claude-trash-guard` | Claude Code | Legacy Python 3 hook only. No trash skill. Never install both guard names. |
+| Review a refusal regression | `hermes-jailbench` | Claude Code, Codex, Copilot CLI | Compare refusal labels in saved reports. Live evaluation requires an authorized model endpoint and may need an API key. Keyword scoring can miss context. A clean run cannot certify safety. |
+| Get a warning when Claude stops | `hermeneutic-gate` | Claude Code | Skip this legacy hook. Current warning delivery is unsupported. Run the Hermeneutic CLI explicitly for a draft check. |
+<!-- task-chooser:end -->
+
+### Claude directory editions
 
 Claude Code includes the Anthropic plugin directory. Choose one source per
 plugin to avoid duplicate installs.
@@ -82,6 +124,8 @@ JS 0.3.2, while the Anthropic directory has 0.4.0.
 The Quick Gate JS skill describes 0.4.0 as a candidate. The
 [0.4.0 CLI is published](https://www.npmjs.com/package/quick-gate/v/0.4.0).
 Use `npx --no-install quick-gate --version` to check a project install.
+
+### Marketplace examples
 
 To recover the original request from a long session, choose one edition of
 Hermes Blind. If you install two, Claude Code keeps both enabled.
@@ -168,21 +212,41 @@ and install `evidence-review` from the catalog.
 In a Copilot chat, ask Evidence Review to assess 18 passes among 20 observed
 cases out of 25 planned. The possible pass rate across all 25 cases is 72–92%.
 
+### Check a saved search in Copilot CLI
+
+With the Hermes Labs marketplace added, install the SuperSearch skill.
+
+```bash
+copilot plugin install supersearch@hermes-labs-copilot
+```
+
+Use [SuperSearch 0.14.0](https://pypi.org/project/hermes-supersearch/0.14.0/)
+to inspect a saved receipt locally. Ask the skill to check provider coverage
+without running a live query. A completed search can have zero matches.
+A failed provider leaves a gap. Live searches send queries to public providers.
+
 ### Check a handoff with LangState
 
 An agent can lose track after its conversation is compacted, and a handoff note
 can leave out the condition that mattered. This skill checks a note or summary
 against the original text before a new session relies on it.
 
-Run this in your terminal. It needs Claude Code 2.1.292 or later, and it adds the
-marketplace if you do not have it yet.
+In Claude Code 2.1.292 or later, this command adds the marketplace if needed.
 
 ```bash
 claude plugin install langstate --marketplace hermes-labs-ai/plugins
 ```
 
-Restart Claude Code, then ask: "Check this handoff against the original", and
-give it both texts.
+In Codex CLI, add the marketplace once and install the same handoff skill.
+
+```bash
+codex plugin marketplace add hermes-labs-ai/plugins
+codex plugin add langstate@hermes-labs
+```
+
+Start a new session. In Codex, use `$langstate:langstate-handoff`. Give the
+agent both texts and ask it to check the handoff against the original.
+If you have only the summary, get the source before checking it.
 
 LangState looks up the phrases your agent picks from the original and lists the
 ones that are missing. Your agent then compares the meaning, because a note can
@@ -198,7 +262,7 @@ both texts, so they go to your model provider.
 
 The version depends on the client.
 
-| Host | Marketplace plugin | Tools |
+| Host | Marketplace plugin | MCP tools |
 |---|---|---|
 | Claude Code | [Fidelis 0.3.0](https://github.com/hermes-labs-ai/fidelis/tree/v0.3.0/claude-plugin) | four read, two write |
 | Codex and GitHub Copilot CLI | [Fidelis 0.2.2](https://github.com/hermes-labs-ai/fidelis/tree/v0.2.2/claude-plugin) | four, all read-only |
@@ -260,7 +324,7 @@ When the store has notes, use `fidelis_recall` to find a passage you know it
 contains, and check the result against the original wording and record ID.
 [0.3.0 tool reference](https://github.com/hermes-labs-ai/fidelis/blob/v0.3.0/docs/full-reference.md#mcp-contracts).
 
-#### Codex and GitHub Copilot CLI: read-only Fidelis 0.2.2
+#### Codex and GitHub Copilot CLI: Fidelis 0.2.2 with read-only MCP tools
 
 These two stay on 0.2.2. Codex can update a plugin by itself at the next session,
 and with its default settings it does not ask before 0.3.0 writes a note. We have
@@ -496,13 +560,34 @@ with the separately installed local service.
 
 GitHub documents the [marketplace registration and removal commands](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing).
 
+## Share one skill with a team
+
+Use a [Microsoft APM recipe](examples/apm-team-skills/README.md) to restore
+one pinned skill for both Claude Code and Codex from a project lockfile.
+Choose SuperSearch, Hermes Blind, Hermes Rubric or LangState. The product
+CLI is a separate install.
+
 ## Skillshare
 
 Use the [Hermes Labs Skillshare hub](https://raw.githubusercontent.com/hermes-labs-ai/plugins/main/skillshare-hub.json)
-to audit agent instructions with LintLang and try inbound screening with
-Little Canary. Both are on-demand skills. This setup requires Skillshare
-(tested with [0.38.4](https://github.com/runkids/skillshare/releases/tag/v0.38.4))
-and [uv](https://docs.astral.sh/uv/) with Python 3.10 or newer.
+to find on-demand skills. With [Skillshare 0.39.0](https://github.com/runkids/skillshare/releases/tag/v0.39.0),
+search the hub before installing anything.
+
+```bash
+skillshare search --hub https://raw.githubusercontent.com/hermes-labs-ai/plugins/main/skillshare-hub.json
+```
+
+| Task | Skill | What you need |
+| --- | --- | --- |
+| Find an empty tool description | `lintlang` | LintLang 1.0.1 |
+| Replay two recorded screening decisions | `little-canary` | Little Canary 0.5.1, the replay pin |
+| Distinguish an empty search from a failed provider | `supersearch` | SuperSearch 0.14.0 and a saved receipt. Live queries go to public providers. |
+| Recover a first request | `hermes-blind` | Hermes Blind 0.5.0 and a local Claude Code or Codex log. Verify the text against the original. |
+| Render a saved assessment with citations | `hermes-rubric` | Hermes Rubric 1.3.3 and assessment JSON. New scoring requires a model backend. |
+
+Skillshare installs the instructions. Install the matching CLI separately
+or use the skill's [uv](https://docs.astral.sh/uv/) route where available.
+The separate CLI checks used Python 3.12. Choose the install lines you need.
 
 In a fresh project, configure Codex and Claude Code as project targets. If
 only one host is needed, pass `--targets codex` or `--targets claude`.
@@ -511,10 +596,14 @@ only one host is needed, pass `--targets codex` or `--targets claude`.
 skillshare init -p --targets codex,claude
 skillshare install -p --yes -T high https://github.com/hermes-labs-ai/lintlang/tree/5bea0a6b6bdf3d51d8a20bc4d8b78c8e7706c888/skills/lintlang
 skillshare install -p --yes -T high https://github.com/hermes-labs-ai/little-canary/tree/cdd4c1b672aa02c2db6487318b0bed620866558c/skills/little-canary
+skillshare install -p --yes -T high https://github.com/hermes-labs-ai/supersearch/tree/ed41192b9c8908a1faeda2095eaf012c99260752/skills/supersearch
+skillshare install -p --yes -T high https://github.com/hermes-labs-ai/hermes-blind/tree/e8301bccdfed3de535c23a12bf93244f72a063b2/skills/hermes-blind
+skillshare install -p --yes -T high https://github.com/hermes-labs-ai/hermes-rubric/tree/9376f4b0c2a31dcc9f80fda154243c8e4ac1428f/skills/hermes-rubric
+skillshare audit -p -T high
 skillshare sync -p
 ```
 
-The install URLs pin the hub's skill files by commit. The skills use the
+The install URLs pin the hub's skill files by commit. To try the first two skills, use the
 released [LintLang 1.0.1](https://pypi.org/project/lintlang/1.0.1/) and
 [Little Canary 0.5.1](https://pypi.org/project/little-canary/0.5.1/) CLIs. The
 first run may fetch these packages. The scan and replay run locally without
@@ -535,13 +624,15 @@ Expect LintLang to exit `1` with `H1.1` on the seeded input and Little Canary
 to report `REPLAY VERIFIED`, with `PASS` for the clean case and `BLOCK` for
 the recorded contrast. These are checks of the supplied examples.
 
-To remove the skills from this project, confirm the uninstall when prompted
+To remove the first two skills, confirm the uninstall when prompted
 and then sync the change to both hosts.
 
 ```bash
 skillshare uninstall -p lintlang little-canary
 skillshare sync -p
 ```
+
+Substitute the names of any other skills you installed to remove them too.
 
 ## Qlty
 
@@ -684,8 +775,8 @@ Copilot CLI installs `agent-trash-guard@hermes-labs-copilot` from the product
 repository's root Agent Plugins bundle, which includes its native Copilot hook
 and recoverable-deletion skill. The Claude hook is not used as a Copilot hook.
 
-Fidelis installs 0.3.0 in Claude Code and the read-only 0.2.2 in Codex and
-Copilot CLI, from two catalog entries with one name.
+Fidelis installs 0.3.0 in Claude Code and 0.2.2 in Codex and Copilot CLI.
+The 0.2.2 MCP tools only read. Its skill describes separate shell writes.
 
 Agent Signage also keeps one install name across hosts. Copilot CLI resolves
 `agent-signage` to its native post-tool hook package, which adds context after
@@ -736,9 +827,17 @@ Codex and Copilot also install pinned sources, but neither host has the
 complete component inventory readback required by `pilot-proof.mjs`. Copilot's
 `skill list` can verify an installed skill, but it does not certify a hook.
 The pilot-proof pack refuses those hosts rather than imply evidence for every
-declared capability. The five Codex
-`verified` entries predate this pack; they are not downgraded here because that
-would assert a negative the pack cannot demonstrate either. Extending coverage
+declared capability. Earlier manual checks covered five Codex entries when the pack arrived.
+The catalog now reports these counts by host.
+
+<!-- distribution:start -->
+- Claude Code — 18 listed, 9 marked `verified`
+- Codex — 13 listed, 3 marked `verified`
+- GitHub Copilot CLI — 15 listed, 2 marked `verified`
+- [Skillshare hub](https://raw.githubusercontent.com/hermes-labs-ai/plugins/main/skillshare-hub.json) — 5 individually installable skills. Check each pinned source before installation.
+<!-- distribution:end -->
+
+Extending coverage
 means adding a host to `CERTIFIED_HOSTS` once a readback exists.
 
 Two further limits are deliberate. `claude plugin details` reports slash
@@ -760,7 +859,7 @@ npm run verify:network
 claude plugin validate .claude-plugin/marketplace.json --strict
 ```
 
-`verify:network` fetches every upstream plugin manifest at the exact 40-byte
+`verify:network` fetches every upstream plugin manifest at the exact 40-character
 commit recorded in `catalog.json` and checks its name and version. The normal
 verifier is offline and fails if generated files drift from the catalog.
 
@@ -769,14 +868,17 @@ verifier is offline and fails if generated files drift from the catalog.
 1. Complete and review the product change in its product repository.
 2. Record the immutable commit, released version, plugin root, capabilities,
    and host-specific compatibility in `catalog.json`.
-3. Run `npm run generate`.
-4. Commit and push the catalog plus generated marketplace manifests, then
+3. For a new ID, add its task and limits in `scripts/task-chooser.mjs`.
+   For a new or updated Skillshare source, review the upstream `SKILL.md`
+   and record the URL and SHA-256 of its exact bytes in
+   `evidence/skillshare-digests.json`.
+4. Run `npm run generate`. Review the changes to the three manifests,
+   `README.md`, `llms.txt` and `skillshare-hub.json`.
+5. Commit and push the inputs and generated changes together, then
    re-run `node scripts/pilot-proof.mjs --host claude` when the entry claims a
    `verified` host. The runner adds the pushed branch and refuses certification
    unless Claude's local marketplace clone resolves to that exact commit.
-5. Run the checks above.
-6. Commit `catalog.json`, all three generated manifests, and any updated
-   receipt together.
+6. Run the checks above and include any updated receipt in the same PR.
 
 Keep native adapters limited to host translation; do not copy product services
 or core implementations into this repository. Never replace a commit pin

@@ -18,7 +18,7 @@ jobs:
       - run: npm run verify
       - run: npm run verify:network
       - run: npm run generate
-      - run: git diff --exit-code -- catalog.json .claude-plugin/marketplace.json .agents/plugins/marketplace.json .github/plugin/marketplace.json
+      - run: git diff --exit-code -- catalog.json README.md llms.txt skillshare-hub.json .claude-plugin/marketplace.json .agents/plugins/marketplace.json .github/plugin/marketplace.json
 
   loki-adapter:
     runs-on: ubuntu-latest
