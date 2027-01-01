@@ -1,0 +1,87 @@
+lockfile_version: '4'
+apm_version: 1.0.2
+manifest_targets:
+- claude
+- codex
+dependencies:
+- repo_url: hermes-labs-ai/langstate
+  name: langstate-handoff
+  host: github.com
+  resolved_commit: ed460aca65ac8f1ac87fe348596a973cd73ba23e
+  resolved_ref: ed460aca65ac8f1ac87fe348596a973cd73ba23e
+  version: unknown
+  virtual_path: .agents/skills/langstate-handoff
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/langstate-handoff
+  - .agents/skills/langstate-handoff/LICENSE
+  - .agents/skills/langstate-handoff/SKILL.md
+  - .claude/skills/langstate-handoff
+  - .claude/skills/langstate-handoff/LICENSE
+  - .claude/skills/langstate-handoff/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/langstate-handoff/LICENSE: sha256:6f2434aa2d89c7709588a728dec10dda86d5b4243bd43fcfbdbd9ecb68eaa6ad
+    .agents/skills/langstate-handoff/SKILL.md: sha256:42161342ad05a9223cf1cec99da58dba21e5512c6c9567904af89be1e2d45b8a
+    .claude/skills/langstate-handoff/LICENSE: sha256:6f2434aa2d89c7709588a728dec10dda86d5b4243bd43fcfbdbd9ecb68eaa6ad
+    .claude/skills/langstate-handoff/SKILL.md: sha256:42161342ad05a9223cf1cec99da58dba21e5512c6c9567904af89be1e2d45b8a
+  content_hash: sha256:d7b62f04657ae3641af2d97ee4a528b3a7a8f803aa9a421bece312727844b249
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:6f2434aa2d89c7709588a728dec10dda86d5b4243bd43fcfbdbd9ecb68eaa6ad
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/skills/langstate-handoff
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/langstate/.agents/skills/langstate-handoff
+  active_owner: hermes-labs-ai/langstate/.agents/skills/langstate-handoff
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/langstate-handoff/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/langstate/.agents/skills/langstate-handoff
+  active_owner: hermes-labs-ai/langstate/.agents/skills/langstate-handoff
+  content_hash: sha256:6f2434aa2d89c7709588a728dec10dda86d5b4243bd43fcfbdbd9ecb68eaa6ad
+- kind: project-relative
+  target: claude
+  value: .claude/skills/langstate-handoff/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/langstate/.agents/skills/langstate-handoff
+  active_owner: hermes-labs-ai/langstate/.agents/skills/langstate-handoff
+  content_hash: sha256:42161342ad05a9223cf1cec99da58dba21e5512c6c9567904af89be1e2d45b8a
+- kind: project-relative
+  target: codex
+  value: .agents/skills/langstate-handoff
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/langstate/.agents/skills/langstate-handoff
+  active_owner: hermes-labs-ai/langstate/.agents/skills/langstate-handoff
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/langstate-handoff/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/langstate/.agents/skills/langstate-handoff
+  active_owner: hermes-labs-ai/langstate/.agents/skills/langstate-handoff
+  content_hash: sha256:6f2434aa2d89c7709588a728dec10dda86d5b4243bd43fcfbdbd9ecb68eaa6ad
+- kind: project-relative
+  target: codex
+  value: .agents/skills/langstate-handoff/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/langstate/.agents/skills/langstate-handoff
+  active_owner: hermes-labs-ai/langstate/.agents/skills/langstate-handoff
+  content_hash: sha256:42161342ad05a9223cf1cec99da58dba21e5512c6c9567904af89be1e2d45b8a

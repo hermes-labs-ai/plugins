@@ -560,6 +560,13 @@ with the separately installed local service.
 
 GitHub documents the [marketplace registration and removal commands](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing).
 
+## Share one skill with a team
+
+Use a [Microsoft APM recipe](examples/apm-team-skills/README.md) to restore
+one pinned skill for both Claude Code and Codex from a project lockfile.
+Choose SuperSearch, Hermes Blind, Hermes Rubric or LangState. The product
+CLI is a separate install.
+
 ## Skillshare
 
 Use the [Hermes Labs Skillshare hub](https://raw.githubusercontent.com/hermes-labs-ai/plugins/main/skillshare-hub.json)

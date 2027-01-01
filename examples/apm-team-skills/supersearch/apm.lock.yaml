@@ -1,0 +1,87 @@
+lockfile_version: '4'
+apm_version: 1.0.2
+manifest_targets:
+- claude
+- codex
+dependencies:
+- repo_url: hermes-labs-ai/supersearch
+  name: supersearch
+  host: github.com
+  resolved_commit: ed41192b9c8908a1faeda2095eaf012c99260752
+  resolved_ref: ed41192b9c8908a1faeda2095eaf012c99260752
+  version: unknown
+  virtual_path: skills/supersearch
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/supersearch
+  - .agents/skills/supersearch/LICENSE
+  - .agents/skills/supersearch/SKILL.md
+  - .claude/skills/supersearch
+  - .claude/skills/supersearch/LICENSE
+  - .claude/skills/supersearch/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/supersearch/LICENSE: sha256:6f2434aa2d89c7709588a728dec10dda86d5b4243bd43fcfbdbd9ecb68eaa6ad
+    .agents/skills/supersearch/SKILL.md: sha256:1639ff392cd347d8eba479749d39bb203ee7d7ff25e4a564fd22f985b56f7c61
+    .claude/skills/supersearch/LICENSE: sha256:6f2434aa2d89c7709588a728dec10dda86d5b4243bd43fcfbdbd9ecb68eaa6ad
+    .claude/skills/supersearch/SKILL.md: sha256:1639ff392cd347d8eba479749d39bb203ee7d7ff25e4a564fd22f985b56f7c61
+  content_hash: sha256:9e2492248abcd75e7b9b186d734afcbde0a3067dad9a729414dc4ae0d535203a
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:6f2434aa2d89c7709588a728dec10dda86d5b4243bd43fcfbdbd9ecb68eaa6ad
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/skills/supersearch
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/supersearch/skills/supersearch
+  active_owner: hermes-labs-ai/supersearch/skills/supersearch
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/supersearch/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/supersearch/skills/supersearch
+  active_owner: hermes-labs-ai/supersearch/skills/supersearch
+  content_hash: sha256:6f2434aa2d89c7709588a728dec10dda86d5b4243bd43fcfbdbd9ecb68eaa6ad
+- kind: project-relative
+  target: claude
+  value: .claude/skills/supersearch/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/supersearch/skills/supersearch
+  active_owner: hermes-labs-ai/supersearch/skills/supersearch
+  content_hash: sha256:1639ff392cd347d8eba479749d39bb203ee7d7ff25e4a564fd22f985b56f7c61
+- kind: project-relative
+  target: codex
+  value: .agents/skills/supersearch
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/supersearch/skills/supersearch
+  active_owner: hermes-labs-ai/supersearch/skills/supersearch
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/supersearch/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/supersearch/skills/supersearch
+  active_owner: hermes-labs-ai/supersearch/skills/supersearch
+  content_hash: sha256:6f2434aa2d89c7709588a728dec10dda86d5b4243bd43fcfbdbd9ecb68eaa6ad
+- kind: project-relative
+  target: codex
+  value: .agents/skills/supersearch/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/supersearch/skills/supersearch
+  active_owner: hermes-labs-ai/supersearch/skills/supersearch
+  content_hash: sha256:1639ff392cd347d8eba479749d39bb203ee7d7ff25e4a564fd22f985b56f7c61

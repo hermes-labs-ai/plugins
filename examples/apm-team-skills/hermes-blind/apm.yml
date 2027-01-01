@@ -1,0 +1,8 @@
+name: hermes-blind-team
+version: 1.0.0
+targets:
+  - claude
+  - codex
+dependencies:
+  apm:
+    - hermes-labs-ai/hermes-blind/skills/hermes-blind#e8301bccdfed3de535c23a12bf93244f72a063b2

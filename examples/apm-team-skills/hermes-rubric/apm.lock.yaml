@@ -1,0 +1,87 @@
+lockfile_version: '4'
+apm_version: 1.0.2
+manifest_targets:
+- claude
+- codex
+dependencies:
+- repo_url: hermes-labs-ai/hermes-rubric
+  name: hermes-rubric
+  host: github.com
+  resolved_commit: 9376f4b0c2a31dcc9f80fda154243c8e4ac1428f
+  resolved_ref: 9376f4b0c2a31dcc9f80fda154243c8e4ac1428f
+  version: unknown
+  virtual_path: skills/hermes-rubric
+  is_virtual: true
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/hermes-rubric
+  - .agents/skills/hermes-rubric/LICENSE
+  - .agents/skills/hermes-rubric/SKILL.md
+  - .claude/skills/hermes-rubric
+  - .claude/skills/hermes-rubric/LICENSE
+  - .claude/skills/hermes-rubric/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/hermes-rubric/LICENSE: sha256:7519e3f44c89f37a2a61e5907ce091656b060e75830e9ab67be482b633a904cf
+    .agents/skills/hermes-rubric/SKILL.md: sha256:fe9fc06d70262fca137231c074cb47a5177a4659b1eabdd87be8044ba866bfa2
+    .claude/skills/hermes-rubric/LICENSE: sha256:7519e3f44c89f37a2a61e5907ce091656b060e75830e9ab67be482b633a904cf
+    .claude/skills/hermes-rubric/SKILL.md: sha256:fe9fc06d70262fca137231c074cb47a5177a4659b1eabdd87be8044ba866bfa2
+  content_hash: sha256:221a0c371907c9d853e3e10e88e8e7946c44f53a6ac23d4e9209ad3c84ef1af7
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:7519e3f44c89f37a2a61e5907ce091656b060e75830e9ab67be482b633a904cf
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/skills/hermes-rubric
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/hermes-rubric/skills/hermes-rubric
+  active_owner: hermes-labs-ai/hermes-rubric/skills/hermes-rubric
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/hermes-rubric/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/hermes-rubric/skills/hermes-rubric
+  active_owner: hermes-labs-ai/hermes-rubric/skills/hermes-rubric
+  content_hash: sha256:7519e3f44c89f37a2a61e5907ce091656b060e75830e9ab67be482b633a904cf
+- kind: project-relative
+  target: claude
+  value: .claude/skills/hermes-rubric/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/hermes-rubric/skills/hermes-rubric
+  active_owner: hermes-labs-ai/hermes-rubric/skills/hermes-rubric
+  content_hash: sha256:fe9fc06d70262fca137231c074cb47a5177a4659b1eabdd87be8044ba866bfa2
+- kind: project-relative
+  target: codex
+  value: .agents/skills/hermes-rubric
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/hermes-rubric/skills/hermes-rubric
+  active_owner: hermes-labs-ai/hermes-rubric/skills/hermes-rubric
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/hermes-rubric/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/hermes-rubric/skills/hermes-rubric
+  active_owner: hermes-labs-ai/hermes-rubric/skills/hermes-rubric
+  content_hash: sha256:7519e3f44c89f37a2a61e5907ce091656b060e75830e9ab67be482b633a904cf
+- kind: project-relative
+  target: codex
+  value: .agents/skills/hermes-rubric/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - hermes-labs-ai/hermes-rubric/skills/hermes-rubric
+  active_owner: hermes-labs-ai/hermes-rubric/skills/hermes-rubric
+  content_hash: sha256:fe9fc06d70262fca137231c074cb47a5177a4659b1eabdd87be8044ba866bfa2
