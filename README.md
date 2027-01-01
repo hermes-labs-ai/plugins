@@ -820,9 +820,17 @@ Codex and Copilot also install pinned sources, but neither host has the
 complete component inventory readback required by `pilot-proof.mjs`. Copilot's
 `skill list` can verify an installed skill, but it does not certify a hook.
 The pilot-proof pack refuses those hosts rather than imply evidence for every
-declared capability. The five Codex
-`verified` entries predate this pack; they are not downgraded here because that
-would assert a negative the pack cannot demonstrate either. Extending coverage
+declared capability. Earlier manual checks covered five Codex entries when the pack arrived.
+The catalog now reports these counts by host.
+
+<!-- distribution:start -->
+- Claude Code — 18 listed, 9 marked `verified`
+- Codex — 13 listed, 3 marked `verified`
+- GitHub Copilot CLI — 15 listed, 2 marked `verified`
+- [Skillshare hub](https://raw.githubusercontent.com/hermes-labs-ai/plugins/main/skillshare-hub.json) — 5 individually installable skills. Check each pinned source before installation.
+<!-- distribution:end -->
+
+Extending coverage
 means adding a host to `CERTIFIED_HOSTS` once a readback exists.
 
 Two further limits are deliberate. `claude plugin details` reports slash

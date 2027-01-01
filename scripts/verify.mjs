@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { checkBytes, syncDiscovery } from './discovery.mjs';
 import { updateChooser } from './task-chooser.mjs';
 import { access, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -19,6 +20,8 @@ check(catalog.catalog?.namespaces?.claude === 'hermes-labs', 'Claude namespace m
 check(catalog.catalog?.namespaces?.codex === 'hermes-labs', 'Codex namespace must remain hermes-labs');
 check(catalog.catalog?.namespaces?.copilot === 'hermes-labs-copilot', 'Copilot namespace must remain hermes-labs-copilot');
 
+await syncDiscovery(catalog);
+const pins = JSON.parse(await readFile(resolve(root, 'evidence/skillshare-digests.json'), 'utf8'));
 const configuredSkills = catalog.portableSkills;
 const sourcePattern = /^https:\/\/github\.com\/hermes-labs-ai\/([a-zA-Z0-9][a-zA-Z0-9_.-]*)\/tree\/([0-9a-f]{40})\/(skills\/[a-z0-9][a-z0-9-]*)$/;
 const portableSkills = Array.isArray(configuredSkills) ? configuredSkills.filter((skill) =>
@@ -38,6 +41,9 @@ if (configuredSkills !== undefined) {
       && new Set(skill.tags).size === skill.tags.length,
       `${skill.name}: expected one to three unique Skillshare tags`);
     check(!portableSkillNames.has(skill.name), `${skill.name}: duplicate Skillshare name`);
+    const pin = pins[skill.name];
+    check(pin?.source === skill.source && /^[a-f0-9]{64}$/.test(pin?.sha256),
+      skill.name + ' needs a reviewed SKILL.md digest for this source');
     portableSkillNames.add(skill.name);
   }
 }
@@ -221,7 +227,9 @@ if (network) {
       const response = await fetch(url, { signal: AbortSignal.timeout(15_000) });
       check(response.ok, `${skill.name}: pinned skill returned HTTP ${response.status}`);
       if (response.ok) {
-        const text = await response.text();
+        const bytes = Buffer.from(await response.arrayBuffer());
+        checkBytes(skill, bytes, pins[skill.name]);
+        const text = bytes.toString('utf8');
         check(text.startsWith('---\n') && text.split('\n---', 1)[0].split('\n').includes(`name: ${skill.name}`),
           `${skill.name}: pinned SKILL.md name does not match`);
       }

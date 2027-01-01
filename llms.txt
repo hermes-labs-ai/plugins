@@ -6,9 +6,12 @@ Authoritative input: `catalog.json`.
 
 Generated outputs:
 
-- `.claude-plugin/marketplace.json` — Claude Code namespace `hermes-labs`
-- `.agents/plugins/marketplace.json` — Codex namespace `hermes-labs`
-- `.github/plugin/marketplace.json` — GitHub Copilot namespace `hermes-labs-copilot`
+<!-- distribution:start -->
+- `.claude-plugin/marketplace.json` — Claude Code namespace `hermes-labs` (18 listed, 9 marked `verified`)
+- `.agents/plugins/marketplace.json` — Codex namespace `hermes-labs` (13 listed, 3 marked `verified`)
+- `.github/plugin/marketplace.json` — GitHub Copilot CLI namespace `hermes-labs-copilot` (15 listed, 2 marked `verified`)
+- [Skillshare hub](https://raw.githubusercontent.com/hermes-labs-ai/plugins/main/skillshare-hub.json) — 5 individually installable skills. Check each pinned source before installation.
+<!-- distribution:end -->
 
 Product implementations remain in the repositories named by each catalog
 entry. Every source is HTTPS and pinned to a full commit. Compatibility

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { syncDiscovery } from './discovery.mjs';
 import { updateChooser } from './task-chooser.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -91,6 +92,7 @@ const copilotCompatibility = {
 };
 
 if (!onlyCompat) {
+  await syncDiscovery(catalog, true);
   const guide = resolve(root, 'README.md');
   const current = await readFile(guide, 'utf8');
   const updated = updateChooser(current, catalog);
