@@ -42,13 +42,13 @@
     {
       "name": "supersearch",
       "description": "Search public sources or inspect a saved search receipt to tell an empty result from a failed provider.",
-      "source": "https://github.com/hermes-labs-ai/supersearch/tree/ee47839a231f2e5c503cb428d51359f4e327adb1/skills/supersearch",
+      "source": "https://github.com/hermes-labs-ai/supersearch/tree/83df538bd2a183bc19189b70067c48ec883f1f2a/skills/supersearch",
       "tags": ["search", "research"]
     },
     {
       "name": "hermes-blind",
       "description": "Recover the first user request from a local Claude Code or Codex session log and check it against the original.",
-      "source": "https://github.com/hermes-labs-ai/hermes-blind/tree/91e7ab9dcbd732f323b08a0d2f342cf5972300af/skills/hermes-blind",
+      "source": "https://github.com/hermes-labs-ai/hermes-blind/tree/5be7dfa9651e84141ba169b027c45ff9547ef85a/skills/hermes-blind",
       "tags": ["workflow", "session-recovery"]
     },
     {
@@ -113,14 +113,14 @@
     {
       "id": "hermes-blind",
       "description": "Recover the first user request from local Codex and Claude Code session logs and build prompts for evidence-based evaluation.",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/hermes-blind",
       "homepage": "https://hermes-labs.ai/hermes-blind",
       "source": {
         "path": "claude-plugin",
-        "ref": "v0.5.1",
-        "commit": "91e7ab9dcbd732f323b08a0d2f342cf5972300af"
+        "ref": "v0.5.2",
+        "commit": "5be7dfa9651e84141ba169b027c45ff9547ef85a"
       },
       "targets": [
         "claude",
@@ -435,15 +435,15 @@
     },
     {
       "id": "hermes-jailbench",
-      "description": "Jailbreak regression benchmark for LLM endpoints with repeatable known-pattern attacks and deterministic scoring.",
-      "version": "0.2.2",
+      "description": "Compare LLM refusal behavior across 45 fixed jailbreak cases and review changes between saved reports.",
+      "version": "0.2.3",
       "category": "security",
       "repository": "https://github.com/hermes-labs-ai/hermes-jailbench",
       "homepage": "https://github.com/hermes-labs-ai/hermes-jailbench",
       "source": {
         "path": ".",
-        "ref": "v0.2.2",
-        "commit": "8d48e34275feb4b862498581a9f867bed5e92d0a"
+        "ref": "v0.2.3",
+        "commit": "d21b30bca00611c40ed8d817cd7fc7d6fbdf0f76"
       },
       "targets": [
         "claude",
@@ -593,14 +593,14 @@
     {
       "id": "supersearch",
       "description": "Search public web, code, community, and research sources. Batch several queries under one deadline and inspect which providers returned each URL.",
-      "version": "0.15.0",
+      "version": "0.15.1",
       "category": "productivity",
       "repository": "https://github.com/hermes-labs-ai/supersearch",
       "homepage": "https://github.com/hermes-labs-ai/supersearch",
       "source": {
         "path": ".",
-        "ref": "v0.15.0",
-        "commit": "ee47839a231f2e5c503cb428d51359f4e327adb1"
+        "ref": "v0.15.1",
+        "commit": "83df538bd2a183bc19189b70067c48ec883f1f2a"
       },
       "targets": [
         "claude",

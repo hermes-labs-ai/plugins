@@ -5,9 +5,9 @@
   "hostVersion": "2.1.358 (Claude Code)",
   "marketplace": {
     "ref": "hermes-labs-ai/plugins",
-    "resolvedRef": "hermes-labs-ai/plugins@claude/trash-guard-claude-canary-codex",
-    "sourceRef": "claude/trash-guard-claude-canary-codex",
-    "commit": "dbd858e78d94e8f04abc6e83533b1af4189963f8",
+    "resolvedRef": "hermes-labs-ai/plugins@claude/releases-0101-b",
+    "sourceRef": "claude/releases-0101-b",
+    "commit": "eb7980dc0b8c4c2da56ebfa3b6af709f15734671",
     "name": "hermes-labs",
     "transport": "https",
     "preexisting": false
@@ -138,14 +138,14 @@
     },
     {
       "id": "hermes-blind",
-      "version": "0.4.2",
+      "version": "0.5.2",
       "declared": [
         "skill"
       ],
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/hermes-blind",
-        "commit": "56b39962666973a151d4c1710b7f4fb3feb4fa5c",
+        "commit": "5be7dfa9651e84141ba169b027c45ff9547ef85a",
         "path": "claude-plugin"
       },
       "observed": {
@@ -218,14 +218,14 @@
     },
     {
       "id": "langstate",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "declared": [
         "skill"
       ],
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/langstate",
-        "commit": "ed460aca65ac8f1ac87fe348596a973cd73ba23e",
+        "commit": "f4cf9806444198a64172cdf6fed779c3ffcbda25",
         "path": "claude-plugin"
       },
       "observed": {
@@ -859,22 +859,23 @@
     },
     {
       "id": "hermes-jailbench",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "declared": [
         "skill"
       ],
       "compatibility": "verified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/hermes-jailbench",
-        "commit": "8d48e34275feb4b862498581a9f867bed5e92d0a",
+        "commit": "d21b30bca00611c40ed8d817cd7fc7d6fbdf0f76",
         "path": "."
       },
       "observed": {
         "inventory": {
           "skills": {
-            "count": 1,
+            "count": 2,
             "names": [
-              "hermes-jailbench"
+              "hermes-jailbench",
+              "jailbench-diff"
             ]
           },
           "agents": {
@@ -897,7 +898,8 @@
         "installedTree": {
           "resolved": true,
           "skills": [
-            "hermes-jailbench"
+            "hermes-jailbench",
+            "jailbench-diff"
           ],
           "commands": []
         }
@@ -1351,14 +1353,14 @@
     },
     {
       "id": "supersearch",
-      "version": "0.14.0",
+      "version": "0.15.1",
       "declared": [
         "skill"
       ],
       "compatibility": "listed-unverified",
       "source": {
         "repository": "https://github.com/hermes-labs-ai/supersearch",
-        "commit": "ed41192b9c8908a1faeda2095eaf012c99260752",
+        "commit": "83df538bd2a183bc19189b70067c48ec883f1f2a",
         "path": "."
       },
       "observed": {
@@ -1524,7 +1526,7 @@
       "status": 0
     },
     {
-      "command": "claude plugin marketplace add hermes-labs-ai/plugins@claude/trash-guard-claude-canary-codex",
+      "command": "claude plugin marketplace add hermes-labs-ai/plugins@claude/releases-0101-b",
       "status": 0
     },
     {
