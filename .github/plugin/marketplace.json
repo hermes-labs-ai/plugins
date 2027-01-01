@@ -22,7 +22,8 @@
         "path": "claude-plugin"
       },
       "category": "developer-tools",
-      "repository": "https://github.com/hermes-labs-ai/fidelis"
+      "repository": "https://github.com/hermes-labs-ai/fidelis",
+      "homepage": "https://github.com/hermes-labs-ai/fidelis/tree/fec272d4cd163fc722cb0545d505bd5d7895edf5/claude-plugin"
     },
     {
       "name": "hermes-blind",
@@ -36,7 +37,8 @@
         "path": "claude-plugin"
       },
       "category": "developer-tools",
-      "repository": "https://github.com/hermes-labs-ai/hermes-blind"
+      "repository": "https://github.com/hermes-labs-ai/hermes-blind",
+      "homepage": "https://hermes-labs.ai/hermes-blind"
     },
     {
       "name": "lintlang",
@@ -50,7 +52,8 @@
         "path": "integrations/copilot-cli"
       },
       "category": "development",
-      "repository": "https://github.com/hermes-labs-ai/lintlang"
+      "repository": "https://github.com/hermes-labs-ai/lintlang",
+      "homepage": "https://hermes-labs.ai/lintlang"
     },
     {
       "name": "rule-audit",
@@ -63,7 +66,8 @@
         "sha": "015a25f678ed6daf10de289732a166085e78b29d"
       },
       "category": "developer-tools",
-      "repository": "https://github.com/hermes-labs-ai/rule-audit"
+      "repository": "https://github.com/hermes-labs-ai/rule-audit",
+      "homepage": "https://github.com/hermes-labs-ai/rule-audit"
     },
     {
       "name": "hermes-rubric",
@@ -76,7 +80,8 @@
         "sha": "ab6b945636951adac7defddb93cf1c3e0c380ad9"
       },
       "category": "developer-tools",
-      "repository": "https://github.com/hermes-labs-ai/hermes-rubric"
+      "repository": "https://github.com/hermes-labs-ai/hermes-rubric",
+      "homepage": "https://hermes-labs.ai/hermes-rubric"
     },
     {
       "name": "agent-trash-guard",
@@ -89,7 +94,8 @@
         "sha": "e0c62aeca4bdf085970b1c1ce720335ecb02ab92"
       },
       "category": "development",
-      "repository": "https://github.com/hermes-labs-ai/agent-trash-guard"
+      "repository": "https://github.com/hermes-labs-ai/agent-trash-guard",
+      "homepage": "https://github.com/hermes-labs-ai/agent-trash-guard"
     },
     {
       "name": "agent-signage",

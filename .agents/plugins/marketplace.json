@@ -20,7 +20,8 @@
       "category": "Developer Tools",
       "description": "Recall prior decisions from a local Fidelis service with four read-only MCP tools and a memory workflow skill. Requires uvx and a running service. The skill also describes separate HTTP writes.",
       "version": "0.2.2",
-      "repository": "https://github.com/hermes-labs-ai/fidelis"
+      "repository": "https://github.com/hermes-labs-ai/fidelis",
+      "homepage": "https://github.com/hermes-labs-ai/fidelis/tree/fec272d4cd163fc722cb0545d505bd5d7895edf5/claude-plugin"
     },
     {
       "name": "hermes-blind",
@@ -38,7 +39,8 @@
       "category": "Developer Tools",
       "description": "Recover the first user request from local Codex and Claude Code session logs and build prompts for evidence-based evaluation.",
       "version": "0.5.0",
-      "repository": "https://github.com/hermes-labs-ai/hermes-blind"
+      "repository": "https://github.com/hermes-labs-ai/hermes-blind",
+      "homepage": "https://hermes-labs.ai/hermes-blind"
     },
     {
       "name": "lintlang",
@@ -56,7 +58,8 @@
       "category": "Development",
       "description": "Lint agent instructions such as AGENTS.md and CLAUDE.md, system prompts and tool descriptions. Runs the local LintLang CLI on demand as a skill, with a separate automatic post-edit hook for Claude Code.",
       "version": "1.0.1",
-      "repository": "https://github.com/hermes-labs-ai/lintlang"
+      "repository": "https://github.com/hermes-labs-ai/lintlang",
+      "homepage": "https://hermes-labs.ai/lintlang"
     },
     {
       "name": "rule-audit",
@@ -73,7 +76,8 @@
       "category": "Developer Tools",
       "description": "On-demand static analysis of AI system prompts for contradictions, coverage gaps, priority ambiguities, and meta-paradoxes.",
       "version": "0.5.0",
-      "repository": "https://github.com/hermes-labs-ai/rule-audit"
+      "repository": "https://github.com/hermes-labs-ai/rule-audit",
+      "homepage": "https://github.com/hermes-labs-ai/rule-audit"
     },
     {
       "name": "little-canary",
@@ -91,7 +95,8 @@
       "category": "Security",
       "description": "Screens submitted prompts in Claude Code and Codex through a separately installed local Little Canary service. Codex skips the check until you trust its hook with /hooks.",
       "version": "0.6.0",
-      "repository": "https://github.com/hermes-labs-ai/little-canary"
+      "repository": "https://github.com/hermes-labs-ai/little-canary",
+      "homepage": "https://hermes-labs.ai/little-canary"
     },
     {
       "name": "hermes-jailbench",
