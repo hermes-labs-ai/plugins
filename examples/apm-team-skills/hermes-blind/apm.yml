@@ -5,4 +5,4 @@ targets:
   - codex
 dependencies:
   apm:
-    - hermes-labs-ai/hermes-blind/skills/hermes-blind#e8301bccdfed3de535c23a12bf93244f72a063b2
+    - hermes-labs-ai/hermes-blind/skills/hermes-blind#91e7ab9dcbd732f323b08a0d2f342cf5972300af

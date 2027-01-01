@@ -48,7 +48,7 @@
     {
       "name": "hermes-blind",
       "description": "Recover the first user request from a local Claude Code or Codex session log and check it against the original.",
-      "source": "https://github.com/hermes-labs-ai/hermes-blind/tree/e8301bccdfed3de535c23a12bf93244f72a063b2/skills/hermes-blind",
+      "source": "https://github.com/hermes-labs-ai/hermes-blind/tree/91e7ab9dcbd732f323b08a0d2f342cf5972300af/skills/hermes-blind",
       "tags": ["workflow", "session-recovery"]
     },
     {
@@ -113,14 +113,14 @@
     {
       "id": "hermes-blind",
       "description": "Recover the first user request from local Codex and Claude Code session logs and build prompts for evidence-based evaluation.",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "category": "developer-tools",
       "repository": "https://github.com/hermes-labs-ai/hermes-blind",
       "homepage": "https://hermes-labs.ai/hermes-blind",
       "source": {
         "path": "claude-plugin",
-        "ref": "v0.5.0",
-        "commit": "e8301bccdfed3de535c23a12bf93244f72a063b2"
+        "ref": "v0.5.1",
+        "commit": "91e7ab9dcbd732f323b08a0d2f342cf5972300af"
       },
       "targets": [
         "claude",
